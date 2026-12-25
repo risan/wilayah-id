@@ -7,9 +7,10 @@ import { DATA_DATE } from '../lib/data.js';
 import { formatDate } from '../lib/format.js';
 import { LOCALES, localizeHref, unlocalizedPath } from '../lib/i18n.js';
 import { icon } from '../lib/icons.js';
+import { buildRelease } from '../vendor/ooops/upload-maps.mjs';
 import * as m from '../paraglide/messages.js';
 
-const { title, description = m.site_description(), section, indexable = true, isWide = false, alternatePath } = Astro.props;
+const { title, description = m.site_description(), section, indexable = true, isWide = false, missing = false, alternatePath } = Astro.props;
 
 const locale = Astro.currentLocale ?? 'id';
 const pagePath = unlocalizedPath(Astro.url.pathname);
@@ -43,7 +44,7 @@ const themeLabel = (mode) => m.theme_label({ mode });
 ---
 
 <!doctype html>
-<html lang={locale}>
+<html lang={locale} data-release={buildRelease()}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -61,6 +62,9 @@ const themeLabel = (mode) => m.theme_label({ mode });
         }
       } catch {}
     </script>
+    <script>
+      import '../lib/errors.js';
+    </script>
     {indexable && <link rel="canonical" href={absoluteUrl(locale)} />}
     {indexable && LOCALES.map((alternate) => <link rel="alternate" hreflang={alternate} href={absoluteUrl(alternate)} />)}
     {indexable && <link rel="alternate" hreflang="x-default" href={absoluteUrl('id')} />}
@@ -68,6 +72,19 @@ const themeLabel = (mode) => m.theme_label({ mode });
     <link rel="icon" href={`data:image/svg+xml,${encodeURIComponent(faviconSvg)}`} />
     <link rel="preload" href={mainFont} as="font" type="font/woff2" crossorigin />
     <title>{title === undefined ? m.site_name() : `${title} · ${m.site_name()}`}</title>
+    {
+      // Not `defer`: the scripts of the page would then wait for it.
+      import.meta.env.PROD && (
+        <script
+          is:inline
+          async
+          src="https://stats.risanb.com/script.js"
+          data-site="wilayah.risanb.com"
+          data-auto={missing ? 'false' : undefined}
+          data-missing={missing ? '' : undefined}
+        />
+      )
+    }
   </head>
   <body>
     <a class="skip-link" href="#main">{m.skip_to_content()}</a>

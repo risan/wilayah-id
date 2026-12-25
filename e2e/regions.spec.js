@@ -37,6 +37,26 @@ test('every level shows its regions, and the address keeps the level, the words 
   await expect(firstRow(page)).toHaveAttribute('href', /^\/en\/kode\/65\.\d\d\/#65\.\d\d\.4\d{4}$/);
 });
 
+for (const path of ['/', '/daftar/']) {
+  test(`words typed before the scripts start are searched on ${path}`, async ({ page }) => {
+    let start;
+    const typed = new Promise((resolve) => {
+      start = resolve;
+    });
+
+    await page.route(/\/_astro\/(Map)?Explorer[^/]*\.js$/, async (route) => {
+      await typed;
+      await route.continue();
+    });
+    await page.goto(path, { waitUntil: 'commit' });
+    await page.locator('#q').fill('40135');
+    start();
+    await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
+    await expect(page.locator('#q')).toHaveValue('40135');
+    await expect(page.getByRole('option').first()).toContainText('40135');
+  });
+}
+
 test('a failed download of the villages can be tried again', async ({ page }) => {
   await page.route('**/explorer/villages.json', (route) => route.abort());
   await page.goto('/daftar/?level=district');

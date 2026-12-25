@@ -40,7 +40,7 @@ const downloads = listDownloads().sort((a, b) => Object.keys(CONTENTS).indexOf(a
     <ul class="archive-grid">
       {downloads.map((file) => (
         <li class="archive-card">
-          <a class="archive-download" href={file.href} download>
+          <a class="archive-download" href={file.href} download data-pagepulse-click="Download data">
             <span class="archive-filename mono">{file.name}</span>
             <span class="download-mark" aria-hidden="true"><Fragment set:html={downloadIcon} /></span>
           </a>

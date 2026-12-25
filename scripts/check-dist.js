@@ -1,4 +1,4 @@
-import { existsSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
 
 // Cloudflare's free plan allows 20,000 files per deployment and 25 MiB per file.
@@ -23,6 +23,7 @@ function listFiles(dir) {
 }
 
 const files = listFiles(DIST_DIR);
+const sourceMaps = files.filter((file) => file.endsWith('.map'));
 const oversized = files.filter((file) => statSync(file).size > MAX_FILE_BYTES);
 
 console.log(`${DIST_DIR}/ has ${files.length} files (limit ${MAX_FILES}).`);
@@ -40,6 +41,36 @@ for (const notFoundPage of ['404.html', 'en/404.html']) {
     console.error(`${DIST_DIR}/${notFoundPage} is missing.`);
     process.exit(1);
   }
+}
+
+// Pagepulse counts each page once, and lists the broken links that lead to a 404 page.
+for (const file of files.filter((name) => name.endsWith('.html'))) {
+  const html = readFileSync(file, 'utf8');
+  const tags = html.match(/<script[^>]*stats\.risanb\.com[^>]*>/g) ?? [];
+  const isMissing = path.basename(file) === '404.html';
+
+  if (
+    tags.length !== 1 ||
+    !tags[0].includes('data-site="wilayah.risanb.com"') ||
+    tags[0].includes('data-missing') !== isMissing ||
+    tags[0].includes('data-auto="false"') !== isMissing
+  ) {
+    console.error(`${file} does not have the right Pagepulse script.`);
+    process.exit(1);
+  }
+
+  const downloads = html.match(/<a\s[^>]*href="\/(?:api|csv|download)\/[^"]+\.(?:csv|json|zip)"[^>]*>/g) ?? [];
+  const uncounted = downloads.find((link) => !link.includes('data-pagepulse-click="Download data"'));
+
+  if (uncounted) {
+    console.error(`${file} has a download that Pagepulse does not count: ${uncounted}`);
+    process.exit(1);
+  }
+}
+
+if (sourceMaps.length > 0) {
+  console.error(`Source maps must not be public:\n${sourceMaps.join('\n')}`);
+  process.exit(1);
 }
 
 if (oversized.length > 0) {

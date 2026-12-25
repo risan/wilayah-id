@@ -321,8 +321,13 @@ onMounted(async () => {
       map.setTheme(theme.value);
     }
   } catch (error) {
-    // Without WebGL there is no map, but the list and the search work.
-    console.warn(error);
+    // Without WebGL there is no map, but the list and the search work. Any other reason is a defect.
+    if (error.name === 'GPUInitializationError') {
+      console.warn(error);
+    } else {
+      reportError(error);
+    }
+
     noMap.value = true;
   }
 });
