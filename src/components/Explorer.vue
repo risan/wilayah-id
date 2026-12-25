@@ -326,6 +326,7 @@ onUnmounted(() => {
             id="export"
             class="btn"
             type="button"
+            data-pagepulse-click="Download data"
             :title="labels.csvTitle"
             :aria-label="labels.csvTitle"
             :disabled="!filtered.length"

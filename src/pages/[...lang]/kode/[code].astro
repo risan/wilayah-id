@@ -74,7 +74,7 @@ const description = isProvince
       <Fragment set:html={icon('map-pin', { size: 15 })} />
       {m.open_map()}
     </a>
-    <a class="btn" href={isProvince ? `/api/regencies/${code}.json` : `/api/districts/${code}.json`}>
+    <a class="btn" href={isProvince ? `/api/regencies/${code}.json` : `/api/districts/${code}.json`} data-pagepulse-click="Download data">
       <Fragment set:html={icon('braces', { size: 15 })} />
       JSON
     </a>

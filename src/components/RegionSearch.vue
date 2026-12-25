@@ -1,4 +1,5 @@
 <script setup>
+import { nextTick, onMounted } from 'vue';
 import { ComboboxAnchor, ComboboxContent, ComboboxInput, ComboboxItem, ComboboxPortal, ComboboxRoot } from 'reka-ui';
 import { icon } from '../lib/icons.js';
 
@@ -11,6 +12,26 @@ defineProps({
 });
 const emit = defineEmits(['wake', 'pick']);
 const query = defineModel({ type: String, required: true });
+// On a slow phone, a reader can type before Vue starts, which then empties the box.
+const typed = import.meta.env.SSR ? '' : (document.querySelector('#q')?.value ?? '');
+
+onMounted(async () => {
+  // The page first reads its address. A browser can restore the same words after a reload.
+  await nextTick();
+
+  if (typed && typed !== query.value) {
+    const input = document.querySelector('#q');
+
+    input.value = typed;
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+});
+
+// A reader can be in the box before Vue starts, and then no focus event comes.
+function search(words) {
+  query.value = words;
+  emit('wake');
+}
 
 function pick(code) {
   if (code) {
@@ -40,7 +61,7 @@ function pick(code) {
         autocomplete="off"
         spellcheck="false"
         @focus="emit('wake')"
-        @update:model-value="query = $event"
+        @update:model-value="search"
       />
       <button
         v-if="query"

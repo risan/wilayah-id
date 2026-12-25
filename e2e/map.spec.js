@@ -24,9 +24,11 @@ test('a reader goes from the country to a village, and back', async ({ page }) =
 });
 
 test('a click on the map opens the region under the pointer', async ({ page }) => {
+  // A click while the map still moves would stop it halfway.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/?kode=51');
   await expect(heading(page)).toHaveText('Bali');
-  // The map moves to Bali first. Its middle is on the island then.
+  // The middle of the map is on the island, as soon as the borders are there.
   await expect(async () => {
     const box = await page.locator('.maplibregl-canvas').boundingBox();
 
@@ -136,19 +138,25 @@ test('a search says when its data did not load, also when only one file failed',
 });
 
 test('the tip of a region near the bottom stays inside the map', async ({ page }) => {
-  await page.goto('/?kode=51');
-  await expect(heading(page)).toHaveText('Bali');
+  // Yogyakarta is as high as the map.
+  await page.goto('/?kode=34');
+  await expect(heading(page)).toContainText('Yogyakarta');
   const tip = page.locator('.map-tip');
   const box = await page.locator('.map-view').boundingBox();
 
-  // Zoomed in, Bali fills the map.
   await expect(async () => {
-    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
-    await page.mouse.wheel(0, -400);
-    await page.mouse.move(box.x + box.width / 2, box.y + box.height - 40);
-    await expect(tip).toBeVisible({ timeout: 500 });
+    for (const part of [0.4, 0.5, 0.6, 0.7]) {
+      await page.mouse.move(box.x + box.width * part, box.y + box.height - 80);
+
+      if (await tip.isVisible()) {
+        return;
+      }
+    }
+
+    throw new Error('No region is under the pointer yet.');
   }).toPass();
   const { y, height } = await tip.boundingBox();
 
+  expect(y).toBeLessThan(box.y + box.height - 80);
   expect(y + height).toBeLessThanOrEqual(box.y + box.height);
 });
