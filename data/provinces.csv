@@ -1,0 +1,39 @@
+code,name,capital,timezone,area_km2,population,bps_code,lat,lng
+11,Aceh,Banda Aceh,Asia/Jakarta,56835.019,5623479,11,5.02018,96.80079
+12,Sumatera Utara,Medan,Asia/Jakarta,72437.755,15640905,12,2.24677,98.95259
+13,Sumatera Barat,Padang,Asia/Jakarta,42107.674,5820359,13,-0.6821,100.49383
+14,Riau,Pekanbaru,Asia/Jakarta,89900.78,7099297,14,0.45308,101.67783
+15,Jambi,Jambi,Asia/Jakarta,49023.037,3834439,15,-1.75585,102.40898
+16,Sumatera Selatan,Palembang,Asia/Jakarta,86771.918,9064690,16,-3.48173,104.10756
+17,Bengkulu,Bengkulu,Asia/Jakarta,20122.21,2127957,17,-3.65243,102.50377
+18,Lampung,Bandar Lampung,Asia/Jakarta,33570.758,9144263,18,-5.10257,105.06796
+19,Kepulauan Bangka Belitung,Pangkal Pinang,Asia/Jakarta,16670.225,1549562,19,-2.18047,106.11867
+21,Kepulauan Riau,Tanjung Pinang,Asia/Jakarta,8170.375,2271890,21,0.99964,104.47433
+31,Daerah Khusus Ibukota Jakarta,Jakarta,Asia/Jakarta,661.53,11038216,31,-6.19984,106.83208
+32,Jawa Barat,Bandung,Asia/Jakarta,37053.331,51316378,32,-6.87893,107.80048
+33,Jawa Tengah,Semarang,Asia/Jakarta,34347.428,38430645,33,-7.29892,110.19038
+34,Daerah Istimewa Yogyakarta,Yogyakarta,Asia/Jakarta,3170.363,3743365,34,-7.86309,110.38702
+35,Jawa Timur,Surabaya,Asia/Jakarta,48055.876,41919906,35,-7.61332,112.45558
+36,Banten,Serang,Asia/Jakarta,9355.763,12881374,36,-6.28312,106.22668
+51,Bali,Denpasar,Asia/Makassar,5582.827,4375263,51,-8.43294,115.20116
+52,Nusa Tenggara Barat,Mataram,Asia/Makassar,19631.991,5751295,52,-8.59463,116.58432
+53,Nusa Tenggara Timur,Kupang,Asia/Makassar,46378.105,5700772,53,-8.73505,122.21734
+61,Kalimantan Barat,Pontianak,Asia/Jakarta,147018.063,5646268,61,0.14026,110.66403
+62,Kalimantan Tengah,Palangkaraya,Asia/Jakarta,153430.363,2825290,62,-1.89369,113.78047
+63,Kalimantan Selatan,Banjarmasin,Asia/Makassar,37125.426,4305281,63,-2.95564,115.21598
+64,Kalimantan Timur,Samarinda,Asia/Makassar,126951.758,4123303,64,-0.32114,116.66444
+65,Kalimantan Utara,Tanjung Selor,Asia/Makassar,69900.886,770627,65,3.63747,116.63307
+71,Sulawesi Utara,Manado,Asia/Makassar,14488.429,2645291,71,1.22969,124.80167
+72,Sulawesi Tengah,Palu,Asia/Makassar,61496.983,3219494,72,-1.14362,121.31167
+73,Sulawesi Selatan,Makassar,Asia/Makassar,45323.975,9528276,73,-4.31429,119.96388
+74,Sulawesi Tenggara,Kendari,Asia/Makassar,36139.303,2824589,74,-4.2285,122.31644
+75,Gorontalo,Gorontalo,Asia/Makassar,12024.982,1250960,75,0.59719,122.87757
+76,Sulawesi Barat,Mamuju,Asia/Makassar,16590.667,1466741,76,-2.99728,119.21669
+81,Maluku,Ambon,Asia/Jayapura,46133.832,1935586,81,-4.50727,129.89753
+82,Maluku Utara,Sofifi,Asia/Jayapura,31465.977,1394231,82,0.77593,127.63575
+91,Papua,Jayapura,Asia/Jayapura,81383.315,1102360,94,-1.85701,136.55901
+92,Papua Barat,Manokwari,Asia/Jayapura,60308.59,576255,91,-1.72865,133.81143
+93,Papua Selatan,Kabupaten Merauke,Asia/Jayapura,117858.969,562220,95,-6.27694,139.50347
+94,Papua Tengah,Kabupaten Nabire,Asia/Jayapura,61079.587,1369112,96,-3.80595,136.99463
+95,Papua Pegunungan,Kabupaten Jayawijaya,Asia/Jayapura,52508.656,1470518,97,-3.99281,138.83135
+96,Papua Barat Daya,Kota Sorong,Asia/Jayapura,39103.058,623186,92,-1.17948,132.14247

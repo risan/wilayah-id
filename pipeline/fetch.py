@@ -1,0 +1,131 @@
+"""Download every source into raw/. Files that are already there are kept, so an interrupted run can continue."""
+
+import html
+import json
+import re
+import sys
+import time
+import urllib.parse
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
+
+from common import RAW, write_json
+
+AGENT = {'User-Agent': 'wilayah-id/1.0'}
+DECREE = (
+    'https://upload.wikimedia.org/wikipedia/commons/5/51/'
+    'Keputusan_Menteri_Dalam_Negeri_Nomor_300.2.2-2138_Tahun_2025.pdf'
+)
+POS = 'https://kodepos.posindonesia.co.id/CariKodepos'
+BPS = 'https://sig.bps.go.id/api/v1/kode-relasi/download/xlsx?'
+DUKCAPIL = 'https://gis.dukcapil.kemendagri.go.id/arcgis/rest/services/AGR_VISUAL_KEL_FIX/MapServer/0/query'
+ARCHIVE = 'https://raw.githubusercontent.com/cahyadsn/wilayah/6d4cd58/db/archive/'
+
+DUKCAPIL_IDS = range(1335825, 1419314, 5000)
+DUKCAPIL_FIELDS = 'objectid,no_prop,no_kab,no_kec,no_kel,nama_kec,nama_kel,jumlah_penduduk'
+
+
+def request(url, data=None, timeout=60, tries=4):
+    body = urllib.parse.urlencode(data).encode() if data else None
+
+    for attempt in range(tries):
+        try:
+            return urllib.request.urlopen(urllib.request.Request(url, body, AGENT), timeout=timeout).read()
+        except OSError:
+            if attempt == tries - 1:
+                raise
+
+            time.sleep(3 * (attempt + 1))
+
+
+def save(path, content):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_name(path.name + '.tmp')
+    temporary.write_bytes(content)
+    temporary.rename(path)
+
+
+def cell_rows(page):
+    for row in re.findall(r'<tr[^>]*>(.*?)</tr>', page, re.S):
+        cells = [html.unescape(re.sub('<[^>]+>', '', cell)).strip() for cell in re.findall(r'<td[^>]*>(.*?)</td>', row, re.S)]
+
+        if len(cells) == 6:
+            yield cells[1:]
+
+
+def fetch_postal(prefix):
+    path = RAW / 'pos' / f'{prefix}.json'
+
+    if path.exists():
+        return
+
+    # The search also finds the two digits inside a code. build.py removes the repeated rows.
+    rows = list(cell_rows(request(POS, {'kodepos': prefix}).decode('utf-8', 'replace')))
+
+    if not rows:
+        raise RuntimeError(f'Pos Indonesia returned no rows for {prefix}')
+
+    write_json(path, rows)
+
+
+def fetch_bps(code):
+    path = RAW / 'bps' / f'{code}.xlsx'
+
+    if not path.exists():
+        query = {'periode_bps': '2025_1', 'periode_pum': '2025', 'view_mode': 'regency_full', 'code': code}
+        save(path, request(BPS + urllib.parse.urlencode(query)))
+
+
+def fetch_dukcapil(first):
+    path = RAW / 'dukcapil' / f'{first}.json'
+
+    if path.exists():
+        return
+
+    # The server scans the whole table for every query (about 40 seconds), so ask for few and large pages.
+    result = json.loads(
+        request(
+            DUKCAPIL,
+            {
+                'where': f'objectid between {first} and {first + 4999}',
+                'outFields': DUKCAPIL_FIELDS,
+                'returnGeometry': 'true',
+                'maxAllowableOffset': '0.002',
+                'geometryPrecision': 5,
+                'outSR': 4326,
+                'f': 'json',
+            },
+            timeout=300,
+        )
+    )
+
+    if 'features' not in result or result.get('exceededTransferLimit'):
+        raise RuntimeError(f'Dukcapil page {first} is not complete')
+
+    write_json(path, result['features'])
+
+
+def run(task, items, workers):
+    with ThreadPoolExecutor(workers) as pool:
+        list(pool.map(task, items))
+
+
+def main():
+    decree = RAW / 'decree-2138.pdf'
+
+    if not decree.exists():
+        save(decree, request(DECREE, timeout=300))
+
+    for year in (2016, 2018, 2020, 2022, 2023):
+        path = RAW / 'archive' / f'wilayah_{year}.sql'
+
+        if not path.exists():
+            save(path, request(f'{ARCHIVE}wilayah_{year}.sql'))
+
+    run(fetch_postal, range(10, 100), 2)
+    run(fetch_bps, (RAW.parent / 'pipeline' / 'bps-regencies.txt').read_text().split(), 3)
+    run(fetch_dukcapil, DUKCAPIL_IDS, 3)
+
+
+if __name__ == '__main__':
+    sys.exit(main())
