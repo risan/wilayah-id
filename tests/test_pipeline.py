@@ -4,6 +4,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'pipeline'))
 
+import bps
 import check
 import decree
 import history
@@ -48,6 +49,20 @@ class Decree(unittest.TestCase):
         )
         self.assertEqual((island['name'], island['lat'], island['lng']), ('Pulau Contoh', -5.5, 105.26))
         self.assertEqual((island['area'], island['status']), (3.1566, 'TBP'))
+
+    def test_keeps_the_mark_of_an_outermost_island(self):
+        row = {'code': '18.04.40002', 'body': 'Pulau Bertuah 05°53\'31.99" S 104°26\'34.00" T 0.6283 TBP (PPKT)'}
+        self.assertEqual(decree.parse_island(row)['note'], '(PPKT)')
+
+        with self.assertRaises(ValueError):
+            decree.parse_island(row | {'body': row['body'] + ' unknown'})
+
+    def test_continues_a_note_from_the_page_before(self):
+        village = ('detail', {'code': '11.01.03.2010', 'desa': '10 Contoh', 'note': 'Surat No. 1'})
+        more = ('continued', {'note': 'tgl 14 Oktober'})
+        moved = ('other', {'desa': 'Naca', 'note': 'Pindah'})
+        self.assertEqual(decree.collect([village, more])[0]['11.01.03.2010']['note'], 'Surat No. 1 tgl 14 Oktober')
+        self.assertEqual(decree.collect([village, moved, more])[0]['11.01.03.2010']['note'], 'Surat No. 1')
 
     def test_rejects_an_island_without_coordinates(self):
         with self.assertRaises(ValueError):
@@ -94,6 +109,50 @@ class Postal(unittest.TestCase):
         self.assertNotIn('92.02.03.2001', found)
 
 
+    def test_never_mixes_two_numbers(self):
+        self.assertEqual(postal.number_key('Tempang Tiga'), postal.number_key('Tempang III'))
+        self.assertIsNone(postal.closest(postal.number_key('Tempang II'), [postal.number_key('Tempang Tiga')]))
+        found = self.match(('98352', 'Mokwan III', 'Warmare'), ('98353', 'Meyes', 'Warmare'))
+        self.assertNotIn('92.02.03.2003', found)
+
+    def test_does_not_give_one_district_to_two_names(self):
+        found = self.match(('98352', 'Meyes', 'Warmare'), ('98360', 'Madrat', 'Warmares'))
+        self.assertNotEqual(found.get('92.02.03.2002'), ('98360', 'exact'))
+
+
+class Bps(unittest.TestCase):
+    regions = {code: {'name': name} for code, name in {
+        '74.08.13': 'Katoi', '74.08.13.2003': 'Katoi', '74.08.13.2004': 'Simbula',
+        '74.08.15': 'Tolala', '74.08.15.2003': 'Tolala', '74.08.15.2004': 'Bahari',
+        '53.03.09': 'Insana Utara', '53.03.09.2009': 'Humusu Oekolo', '53.03.09.2010': 'Humusu Wini',
+        '92.02.03': 'Warmare', '92.02.04': 'Prafi',
+    }.items()}
+
+    def test_repairs_a_whole_crossed_district(self):
+        found = bps.match(self.regions, [
+            ('7408021', 'KATOI', '74.08.15'), ('7408062', 'TOLALA', '74.08.13'),
+            ('7408021002', 'KATOI', '74.08.15.2003'), ('7408062003', 'TOLALA', '74.08.13.2003'),
+            ('7408021003', 'SIMBULA', '74.08.15.2004'), ('7408062004', 'BAHARI', '74.08.13.2004'),
+        ])
+        self.assertEqual(found, {
+            '74.08.13': '7408021', '74.08.13.2003': '7408021002', '74.08.13.2004': '7408021003',
+            '74.08.15': '7408062', '74.08.15.2003': '7408062003', '74.08.15.2004': '7408062004',
+        })
+
+    def test_drops_a_contradiction_that_it_cannot_repair(self):
+        found = bps.match(self.regions, [
+            ('5305041', 'INSANA UTARA', '53.03.09'),
+            ('5305041010', 'HUMUSU WINI', '53.03.09.2009'), ('5305041008', 'HUMUSU B', '53.03.09.2010'),
+        ])
+        self.assertEqual(found, {'53.03.09': '5305041'})
+
+    def test_keeps_one_code_that_covers_two_regions(self):
+        found = bps.match(self.regions, [
+            ('9105110', 'WARMARE', '92.02.03'), ('9105120', 'PRAFI', '92.02.03'), ('9105120', 'PRAFI', '92.02.04'),
+        ])
+        self.assertEqual(found, {'92.02.03': '9105110 9105120', '92.02.04': '9105120'})
+
+
 class History(unittest.TestCase):
     def test_follows_a_village_into_a_new_province(self):
         old = {'91': 'PAPUA', '91.01': 'KAB. MERAUKE', '91.01.01': 'Merauke', '91.01.01.1001': 'Maro', '91.01.01.1002': 'Gone'}
@@ -118,6 +177,24 @@ class History(unittest.TestCase):
             list(history.compare(old, new)),
             [('recoded', '92.01', '96.01'), ('recoded', '92.71', '96.71'), ('added', '', '96')],
         )
+
+    def test_follows_names_that_changed_places(self):
+        old = {'74.08.13': 'Tolala', '74.08.13.2001': 'Loka', '74.08.15': 'Katoi', '74.08.15.2001': 'Lambuno'}
+        new = {'74.08.13': 'Katoi', '74.08.13.2001': 'Lambuno', '74.08.15': 'Tolala', '74.08.15.2001': 'Loka'}
+        self.assertEqual(list(history.compare(old, new)), [
+            ('recoded', '74.08.13', '74.08.15'), ('recoded', '74.08.13.2001', '74.08.15.2001'),
+            ('recoded', '74.08.15', '74.08.13'), ('recoded', '74.08.15.2001', '74.08.13.2001'),
+        ])
+
+    def test_does_not_call_a_reused_code_a_new_name(self):
+        old = {'73.10.05': 'A', '73.10.05.1003': 'Tonasa', '73.10.05.1004': 'Majannang'}
+        new = {'73.10.05': 'A', '73.10.05.1003': 'Kassi', '73.10.05.1004': 'Tonasa'}
+        self.assertEqual([change for change, *_ in history.compare(old, new)], ['removed', 'added'] * 2)
+
+    def test_keeps_a_district_that_still_has_its_villages(self):
+        old = {'14.71.06': 'Rumbai', '14.71.06.1001': 'A', '14.71.12': 'Rumbai Pesisir', '14.71.12.1001': 'B'}
+        new = {'14.71.06': 'Rumbai Barat', '14.71.06.1001': 'A', '14.71.12': 'Rumbai', '14.71.12.1001': 'B'}
+        self.assertEqual([change for change, *_ in history.compare(old, new)], ['renamed', 'renamed'])
 
     def test_does_not_guess_between_two_equal_names(self):
         old = {'11': 'A', '11.01': 'B', '11.01.01': 'C', '11.01.01.2001': 'Same'}
@@ -160,7 +237,8 @@ class Data(unittest.TestCase):
         cls.tables = {name: check.load(name) for name in check.TOTALS}
 
     def test_has_no_problems(self):
-        self.assertEqual(list(check.problems(self.tables)), [])
+        for find in (check.problems, check.bps_problems, check.island_problems):
+            self.assertEqual(list(find(self.tables)), [])
 
     def test_keeps_the_last_zero_of_a_code(self):
         self.assertIn('11.10', {row['code'] for row in self.tables['regencies']})
@@ -173,6 +251,18 @@ class Data(unittest.TestCase):
     def test_check_finds_a_missing_village(self):
         broken = self.tables | {'villages': self.tables['villages'][1:]}
         self.assertTrue(any('83761 rows' in problem for problem in check.problems(broken)))
+        self.assertEqual(
+            list(check.summary_problems({'villages': [{'code': '11.01.01.2001', 'type': 'desa'}]}, {'11.01': {'kelurahan': 0, 'desa': 2}})),
+            ['11.01: 1 desa, the decree says 2'],
+        )
+
+    def test_check_finds_a_regency_without_bps_codes(self):
+        villages = [row | {'bps_code': ''} if row['code'].startswith('73.72') else row for row in self.tables['villages']]
+        self.assertEqual(len(list(check.bps_problems(self.tables | {'villages': villages}))), 1)
+
+    def test_check_finds_an_island_near_another_region(self):
+        islands = [{'code': '82.04.40451', 'lat': '-0.002972', 'lng': '109.914842'}]
+        self.assertEqual(len(list(check.island_problems(self.tables | {'islands': islands}))), 1)
 
 
 if __name__ == '__main__':

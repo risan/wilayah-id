@@ -89,11 +89,24 @@ def read_pages(numbers):
         else:
             kind, columns, pattern = 'detail', DETAIL_COLUMNS, REGION_CODE
 
+        first = True
+
         for row in page_rows(page, columns):
             if pattern.fullmatch(row.get('code', '')):
                 found.append((kind, row))
             elif kind == 'summary' and re.fullmatch(r'[IVXL]+ \d\d', row.get('code', '')):
                 found.append((kind, {**row, 'code': row['code'].split()[1]}))
+            elif first and kind == 'detail' and set(row) == {'note'}:
+                found.append(('continued', row))
+                continue
+            elif first and ('code' in row or re.fullmatch(r'[\d.]+', ' '.join(row.values()))):
+                # The title, the header of the table and the page number.
+                continue
+            else:
+                # A region that moved away. It has no code any more.
+                found.append(('other', row))
+
+            first = False
 
     return found
 
@@ -134,14 +147,23 @@ def parse_island(row):
     degrees = [float(part.replace(',', '.')) for part in match.group(1, 2, 3, 5, 6, 7)]
     south = -1 if match[4] in ('S', 'LS') else 1
     rest = match[8].split()
+    area = next((float(part) for part in rest if re.fullmatch(r'[\d.]+', part)), None)
+    status = next((part for part in rest if part in ('BP', 'TBP')), '')
+    note = row.get('note', '')
+
+    for part in rest:
+        if part == '(PPKT)':
+            note = f'{part} {note}'.strip()
+        elif part != status and not re.fullmatch(r'[\d.]+', part):
+            raise ValueError(f'Unknown text for island {row["code"]}: {part}')
 
     return {
         'name': body[: match.start()].strip(),
         'lat': round(south * (degrees[0] + degrees[1] / 60 + degrees[2] / 3600), 6),
         'lng': round(degrees[3] + degrees[4] / 60 + degrees[5] / 3600, 6),
-        'area': next((float(part) for part in rest if re.fullmatch(r'[\d.]+', part)), None),
-        'status': next((part for part in rest if part in ('BP', 'TBP')), ''),
-        'note': row.get('note', ''),
+        'area': area,
+        'status': status,
+        'note': note,
     }
 
 
@@ -153,10 +175,27 @@ def read():
     with Pool(2) as pool:
         rows = [row for part in pool.map(read_pages, chunks, chunksize=1) for row in part]
 
+    return collect(rows)
+
+
+def collect(rows):
     regions, summary, islands = {}, {}, {}
+    last = None
 
     for kind, row in rows:
-        code = row['code']
+        code = row.get('code')
+
+        if kind == 'continued':
+            # A note that started at the bottom of the page before.
+            if last:
+                regions[last]['note'] = f'{regions[last]["note"]} {row["note"]}'.strip()
+
+            continue
+
+        last = code if kind == 'detail' else None
+
+        if kind == 'other':
+            continue
 
         if kind == 'detail':
             regions[code] = parse_region(code, row)

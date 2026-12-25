@@ -407,9 +407,11 @@ Permendagri 137/2017,renamed,11.07.15.2040,Meunasah Raya,11.07.15.2040,Raya Krue
 Permendagri 137/2017,renamed,11.07.15.2041,Meunasah Sukon,11.07.15.2041,Sukon Krueng Seumideun
 Permendagri 137/2017,renamed,11.07.15.2043,Meunasah Blang,11.07.15.2043,Blang Krueng Seumideun
 Permendagri 137/2017,renamed,11.07.15.2044,Meunasah Krumbok,11.07.15.2044,Keurumbok
-Permendagri 137/2017,renamed,11.07.15.2046,Meunasah Kabat,11.07.15.2046,Kabat
+Permendagri 137/2017,removed,11.07.15.2046,Meunasah Kabat,,
+Permendagri 137/2017,added,,,11.07.15.2046,Kabat
 Permendagri 137/2017,renamed,11.07.15.2049,Kampong Blang Seupeng,11.07.15.2049,Blang Seupeng
-Permendagri 137/2017,renamed,11.07.15.2050,Kabat,11.07.15.2050,Gampong
+Permendagri 137/2017,removed,11.07.15.2050,Kabat,,
+Permendagri 137/2017,added,,,11.07.15.2050,Gampong
 Permendagri 137/2017,renamed,11.07.16.2012,Ulee Ceue Klibeut,11.07.16.2012,Ulee Ceue
 Permendagri 137/2017,renamed,11.07.16.2017,Keunire,11.07.16.2017,Keuniree
 Permendagri 137/2017,renamed,11.07.16.2021,Labue,11.07.16.2021,Labui
@@ -1974,8 +1976,8 @@ Permendagri 137/2017,renamed,33.74.09.1007,Petampon,33.74.09.1007,Petompon
 Permendagri 137/2017,renamed,33.74.16.1001,Jrakah,33.74.16.1001,Jerakah
 Permendagri 137/2017,renamed,34,DAERAH ISTIMEWA,34,DAERAH ISTIMEWA YOGYAKARTA
 Permendagri 137/2017,renamed,34.02.16.2001,Bangujiwo,34.02.16.2001,Bangunjiwo
-Permendagri 137/2017,renamed,34.04.05.2003,Margomulyo,34.04.05.2003,Margokaton
-Permendagri 137/2017,renamed,34.04.05.2004,Margokaton,34.04.05.2004,Margomulyo
+Permendagri 137/2017,recoded,34.04.05.2003,Margomulyo,34.04.05.2004,Margomulyo
+Permendagri 137/2017,recoded,34.04.05.2004,Margokaton,34.04.05.2003,Margokaton
 Permendagri 137/2017,renamed,35.01.03.2002,Sooko,35.01.03.2002,Sooka
 Permendagri 137/2017,renamed,35.01.04.1012,Pucungsewu,35.01.04.1012,Pucangsewu
 Permendagri 137/2017,renamed,35.01.04.2020,Semantren,35.01.04.2020,Semanten
@@ -2744,16 +2746,18 @@ Permendagri 137/2017,renamed,72.01.04.1035,Mangkio Baru,72.01.04.1035,Mangkio Ba
 Permendagri 137/2017,renamed,72.04.03.2015,Ogowele,72.04.03.2015,Ogowele Buga
 Permendagri 137/2017,renamed,72.04.03.2016,Lobou,72.04.03.2016,Lobuo
 Permendagri 137/2017,renamed,72.04.04.2007,Ogosipaf,72.04.04.2007,Ogosipat
-Permendagri 137/2017,renamed,73.04.01.1004,Pallantikang,73.04.01.1004,Bontorannu
-Permendagri 137/2017,renamed,73.04.01.2005,Bonto Rannu,73.04.01.2005,Pallantikang
+Permendagri 137/2017,recoded,73.04.01.1004,Pallantikang,73.04.01.2005,Pallantikang
+Permendagri 137/2017,recoded,73.04.01.2005,Bonto Rannu,73.04.01.1004,Bontorannu
 Permendagri 137/2017,renamed,73.04.01.2013,Gunung Sinalu,73.04.01.2013,Gunung Silanu
-Permendagri 137/2017,renamed,73.04.03.1012,Sapanang,73.04.03.1012,Bontoa
-Permendagri 137/2017,renamed,73.04.03.2013,Bontoa,73.04.03.2013,Sapanang
+Permendagri 137/2017,recoded,73.04.03.1012,Sapanang,73.04.03.2013,Sapanang
+Permendagri 137/2017,recoded,73.04.03.2013,Bontoa,73.04.03.1012,Bontoa
 Permendagri 137/2017,renamed,73.04.07.2003,Balumbungang,73.04.07.2003,Balumbungan
 Permendagri 137/2017,recoded,73.06.11.2002,Tonrorita,73.06.11.1002,Tonrorita
-Permendagri 137/2017,renamed,73.08.03.2009,Angku,73.08.03.2009,Ancu
+Permendagri 137/2017,removed,73.08.03.2009,Angku,,
+Permendagri 137/2017,added,,,73.08.03.2009,Ancu
 Permendagri 137/2017,renamed,73.08.03.2013,Loppabosse,73.08.03.2013,Lappabosse
-Permendagri 137/2017,renamed,73.08.03.2016,Ancu,73.08.03.2016,Angkue
+Permendagri 137/2017,removed,73.08.03.2016,Ancu,,
+Permendagri 137/2017,added,,,73.08.03.2016,Angkue
 Permendagri 137/2017,renamed,73.08.13.2002,Matampa Walie,73.08.13.2002,Mattampa Walie
 Permendagri 137/2017,renamed,73.08.18.2009,Allamung Patue,73.08.18.2009,Allamungeng Patue
 Permendagri 137/2017,renamed,73.08.19.2014,Pada Cengnga,73.08.19.2014,Padacenga
@@ -2947,19 +2951,23 @@ Permendagri 137/2017,renamed,74.03.16.1006,Mangga Kuning,74.03.16.1006,Foo Kuni
 Permendagri 137/2017,renamed,74.03.17.2004,Bone Balano,74.03.17.2004,Ghone Bhaleno
 Permendagri 137/2017,renamed,74.03.18.2002,Bolo,74.03.18.2002,Maabholu
 Permendagri 137/2017,renamed,74.03.18.2006,Wabintingi,74.03.18.2006,Loghiya
-Permendagri 137/2017,renamed,74.03.19.2001,Wakadia,74.03.19.2001,Lakapodo
-Permendagri 137/2017,renamed,74.03.19.2002,Wakapodo,74.03.19.2002,Wakadia
+Permendagri 137/2017,removed,74.03.19.2001,Wakadia,,
+Permendagri 137/2017,added,,,74.03.19.2001,Lakapodo
+Permendagri 137/2017,removed,74.03.19.2002,Wakapodo,,
+Permendagri 137/2017,added,,,74.03.19.2002,Wakadia
 Permendagri 137/2017,renamed,74.03.19.2005,Lakauduma,74.03.19.2005,Bhangkali Barat
 Permendagri 137/2017,renamed,74.03.20.2005,Mabodo,74.03.20.2005,Maabhodo
 Permendagri 137/2017,renamed,74.03.24.2001,Tanjung Batu,74.03.24.2001,Lamunu
 Permendagri 137/2017,renamed,74.03.25.2012,Wakumoro,74.03.25.2012,Kosundano
 Permendagri 137/2017,renamed,74.03.26.2007,Bone Kacintala,74.03.26.2007,Bhone Kainsetala
-Permendagri 137/2017,renamed,74.03.27.2003,Laghontoghe,74.03.27.2003,Lamorende
-Permendagri 137/2017,renamed,74.03.27.2004,Lamorende,74.03.27.2004,Laghontoghe
-Permendagri 137/2017,renamed,74.03.27.2009,Matanooe,74.03.27.2009,Laanosandara
+Permendagri 137/2017,recoded,74.03.27.2003,Laghontoghe,74.03.27.2004,Laghontoghe
+Permendagri 137/2017,recoded,74.03.27.2004,Lamorende,74.03.27.2003,Lamorende
+Permendagri 137/2017,removed,74.03.27.2009,Matanooe,,
+Permendagri 137/2017,added,,,74.03.27.2009,Laanosandara
 Permendagri 137/2017,renamed,74.03.27.2014,Lapadindi,74.03.27.2014,Oeno Kandoli
 Permendagri 137/2017,renamed,74.03.27.2015,Oempu,74.03.27.2015,Walengkabhola
-Permendagri 137/2017,renamed,74.03.27.2017,Tanjung,74.03.27.2017,Matanooe
+Permendagri 137/2017,removed,74.03.27.2017,Tanjung,,
+Permendagri 137/2017,added,,,74.03.27.2017,Matanooe
 Permendagri 137/2017,renamed,74.03.28.2001,Oenggumora,74.03.28.2001,Kogholifano
 Permendagri 137/2017,renamed,74.03.28.2002,Koholifano,74.03.28.2002,Pola
 Permendagri 137/2017,renamed,74.03.30.2002,Lembo,74.03.30.2002,Karoo
@@ -2969,8 +2977,10 @@ Permendagri 137/2017,renamed,74.03.32.2002,Waleale,74.03.32.2002,Waale-ale
 Permendagri 137/2017,renamed,74.03.32.2003,Kalidawa,74.03.32.2003,Kulidawa
 Permendagri 137/2017,renamed,74.03.32.2005,Watondo,74.03.32.2005,Owe Waungka
 Permendagri 137/2017,renamed,74.03.37.2005,Bahari,74.03.37.2005,Bhontu-Bhontu
-Permendagri 137/2017,renamed,74.04.11.1005,Wasaga,74.04.11.1005,Wakoko
-Permendagri 137/2017,renamed,74.04.11.1006,Kahulungaya,74.04.11.1006,Wasaga
+Permendagri 137/2017,removed,74.04.11.1005,Wasaga,,
+Permendagri 137/2017,added,,,74.04.11.1005,Wakoko
+Permendagri 137/2017,removed,74.04.11.1006,Kahulungaya,,
+Permendagri 137/2017,added,,,74.04.11.1006,Wasaga
 Permendagri 137/2017,renamed,74.04.11.1020,Wagola,74.04.11.1020,Holimombo
 Permendagri 137/2017,renamed,74.04.11.2002,Wangu Angu,74.04.11.2002,Waangu-angu
 Permendagri 137/2017,renamed,74.04.22.2014,Mambulugo,74.04.22.2014,Mabulugo
@@ -3023,20 +3033,20 @@ Permendagri 137/2017,renamed,74.06.17,Kep. Masaloka Raya  5,74.06.17,Kep. Masalo
 Permendagri 137/2017,added,,,74.07.05.2031,Liya Bahari Indah
 Permendagri 137/2017,removed,74.07.07.2010,Palahidu Barat,,
 Permendagri 137/2017,removed,74.07.08.2006,Togo Binongko,,
-Permendagri 137/2017,renamed,74.08.13,Tolala,74.08.13,Katoi
-Permendagri 137/2017,renamed,74.08.13.2001,Lawaki Jaya,74.08.13.2001,Lanipa - Nipa
-Permendagri 137/2017,renamed,74.08.13.2002,Patikala,74.08.13.2002,Ujung Tobaku
-Permendagri 137/2017,renamed,74.08.13.2003,Tolala,74.08.13.2003,Katoi
-Permendagri 137/2017,renamed,74.08.13.2004,Bahari,74.08.13.2004,Simbula
-Permendagri 137/2017,renamed,74.08.13.2005,Leleulu,74.08.13.2005,Maruge
-Permendagri 137/2017,renamed,74.08.13.2006,Loka,74.08.13.2006,Lambuno
-Permendagri 137/2017,renamed,74.08.15,Katoi,74.08.15,Tolala
-Permendagri 137/2017,renamed,74.08.15.2001,Lanipa - Nipa,74.08.15.2001,Lawaki Jaya
-Permendagri 137/2017,renamed,74.08.15.2002,Ujung Tobaku,74.08.15.2002,Patikala
-Permendagri 137/2017,renamed,74.08.15.2003,Katoi,74.08.15.2003,Tolala
-Permendagri 137/2017,renamed,74.08.15.2004,Simbula,74.08.15.2004,Bahari
-Permendagri 137/2017,renamed,74.08.15.2005,Maruge,74.08.15.2005,Leleulu
-Permendagri 137/2017,renamed,74.08.15.2006,Lambuno,74.08.15.2006,Loka
+Permendagri 137/2017,recoded,74.08.13,Tolala,74.08.15,Tolala
+Permendagri 137/2017,recoded,74.08.13.2001,Lawaki Jaya,74.08.15.2001,Lawaki Jaya
+Permendagri 137/2017,recoded,74.08.13.2002,Patikala,74.08.15.2002,Patikala
+Permendagri 137/2017,recoded,74.08.13.2003,Tolala,74.08.15.2003,Tolala
+Permendagri 137/2017,recoded,74.08.13.2004,Bahari,74.08.15.2004,Bahari
+Permendagri 137/2017,recoded,74.08.13.2005,Leleulu,74.08.15.2005,Leleulu
+Permendagri 137/2017,recoded,74.08.13.2006,Loka,74.08.15.2006,Loka
+Permendagri 137/2017,recoded,74.08.15,Katoi,74.08.13,Katoi
+Permendagri 137/2017,recoded,74.08.15.2001,Lanipa - Nipa,74.08.13.2001,Lanipa - Nipa
+Permendagri 137/2017,recoded,74.08.15.2002,Ujung Tobaku,74.08.13.2002,Ujung Tobaku
+Permendagri 137/2017,recoded,74.08.15.2003,Katoi,74.08.13.2003,Katoi
+Permendagri 137/2017,recoded,74.08.15.2004,Simbula,74.08.13.2004,Simbula
+Permendagri 137/2017,recoded,74.08.15.2005,Maruge,74.08.13.2005,Maruge
+Permendagri 137/2017,recoded,74.08.15.2006,Lambuno,74.08.13.2006,Lambuno
 Permendagri 137/2017,renamed,74.09.02.2012,Macumelewe,74.09.02.2012,Wacumelewe
 Permendagri 137/2017,renamed,74.09.02.2020,Wawosangi,74.09.02.2020,Wawonsangi
 Permendagri 137/2017,renamed,74.09.02.2021,Wawontoaha,74.09.02.2021,Wawontoaho
@@ -3205,7 +3215,8 @@ Permendagri 137/2017,removed,91.20.02.2015,Faria,,
 Permendagri 137/2017,removed,91.20.06.2008,Sawai,,
 Permendagri 137/2017,renamed,91.22.01.2001,Elilem,91.22.01.2001,Elelim
 Permendagri 137/2017,renamed,91.22.01.2012,Ohobam,91.22.01.2012,Ohoam
-Permendagri 137/2017,renamed,91.22.02.2004,Ilirek,91.22.02.2004,Yarema
+Permendagri 137/2017,removed,91.22.02.2004,Ilirek,,
+Permendagri 137/2017,added,,,91.22.02.2004,Yarema
 Permendagri 137/2017,renamed,91.22.02.2007,Suweli,91.22.02.2007,Suwewili
 Permendagri 137/2017,renamed,91.22.02.2011,Hinongkoambut,91.22.02.2011,Hinanggoambut
 Permendagri 137/2017,renamed,91.22.02.2015,Suerelihim,91.22.02.2015,Suerlihim
@@ -3215,7 +3226,8 @@ Permendagri 137/2017,renamed,91.22.02.2025,Tembut,91.22.02.2025,Temput
 Permendagri 137/2017,renamed,91.22.02.2028,Kengggembun,91.22.02.2028,Kengkenbun
 Permendagri 137/2017,renamed,91.22.02.2031,Humalen,91.22.02.2031,Humalem
 Permendagri 137/2017,recoded,91.22.02.2034,Somohi,91.22.03.2108,Somohi
-Permendagri 137/2017,renamed,91.22.02.2035,Yarema Satu,91.22.02.2035,Ilirek
+Permendagri 137/2017,removed,91.22.02.2035,Yarema Satu,,
+Permendagri 137/2017,added,,,91.22.02.2035,Ilirek
 Permendagri 137/2017,renamed,91.22.02.2036,Filiyahik,91.22.02.2036,Filiahik
 Permendagri 137/2017,renamed,91.22.02.2038,Babtekma,91.22.02.2038,Baptekma
 Permendagri 137/2017,renamed,91.22.02.2042,Nasinena,91.22.02.2042,Nasinema
@@ -5438,15 +5450,19 @@ Kepmendagri 100.1.1-6117/2022,renamed,73.06.13,Pattalasang,73.06.13,Pattallasang
 Kepmendagri 100.1.1-6117/2022,renamed,73.07.02.1001,Sangianseri,73.07.02.1001,Sangiaseri
 Kepmendagri 100.1.1-6117/2022,renamed,73.07.03.1001,Semataring,73.07.03.1001,Samataring
 Kepmendagri 100.1.1-6117/2022,renamed,73.08.02.2020,Manggenrang,73.08.02.2020,Maggenrang
-Kepmendagri 100.1.1-6117/2022,renamed,73.08.20.1001,Ujung Tanah,73.08.20.1001,Cenrana
-Kepmendagri 100.1.1-6117/2022,renamed,73.08.20.2007,Cenrana,73.08.20.2007,Cakkeware
+Kepmendagri 100.1.1-6117/2022,removed,73.08.20.1001,Ujung Tanah,,
+Kepmendagri 100.1.1-6117/2022,added,,,73.08.20.1001,Cenrana
+Kepmendagri 100.1.1-6117/2022,removed,73.08.20.2007,Cenrana,,
+Kepmendagri 100.1.1-6117/2022,added,,,73.08.20.2007,Cakkeware
 Kepmendagri 100.1.1-6117/2022,renamed,73.09.05.2002,Pajukukang,73.09.05.2002,Pajjukukang
 Kepmendagri 100.1.1-6117/2022,renamed,73.09.14.1002,Bori Bellaya,73.09.14.1002,Boribellayya
 Kepmendagri 100.1.1-6117/2022,renamed,73.10.01.2008,Kapoposan Bali,73.10.01.2008,Kapoposang Bali
 Kepmendagri 100.1.1-6117/2022,renamed,73.10.02.1001,Kalukuang,73.10.02.1001,Kalu-Kalukuang
 Kepmendagri 100.1.1-6117/2022,renamed,73.10.05.1001,Balleanging,73.10.05.1001,Balleangin
-Kepmendagri 100.1.1-6117/2022,renamed,73.10.05.1003,Tonasa,73.10.05.1003,Kassi
-Kepmendagri 100.1.1-6117/2022,renamed,73.10.05.1004,Majannang,73.10.05.1004,Tonasa
+Kepmendagri 100.1.1-6117/2022,removed,73.10.05.1003,Tonasa,,
+Kepmendagri 100.1.1-6117/2022,added,,,73.10.05.1003,Kassi
+Kepmendagri 100.1.1-6117/2022,removed,73.10.05.1004,Majannang,,
+Kepmendagri 100.1.1-6117/2022,added,,,73.10.05.1004,Tonasa
 Kepmendagri 100.1.1-6117/2022,renamed,73.10.07.2005,Pattalassang,73.10.07.2005,Patallassang
 Kepmendagri 100.1.1-6117/2022,renamed,73.12.07.2004,Enrekang,73.12.07.2004,Enrekeng
 Kepmendagri 100.1.1-6117/2022,renamed,73.15.01,Matirro Sompe,73.15.01,Mattiro Sompe
@@ -5510,10 +5526,12 @@ Kepmendagri 100.1.1-6117/2022,renamed,74.03.18.2002,Maabholu,74.03.18.2002,Mabol
 Kepmendagri 100.1.1-6117/2022,renamed,74.03.20.2005,Maabhodo,74.03.20.2005,Madodo
 Kepmendagri 100.1.1-6117/2022,renamed,74.03.24.2001,Lamunu,74.03.24.2001,Lamanu
 Kepmendagri 100.1.1-6117/2022,renamed,74.03.25.2012,Kosundano,74.03.25.2012,Wakumoro
-Kepmendagri 100.1.1-6117/2022,renamed,74.03.27.2009,Laano Sandana,74.03.27.2009,Matano Oe
+Kepmendagri 100.1.1-6117/2022,removed,74.03.27.2009,Laano Sandana,,
+Kepmendagri 100.1.1-6117/2022,added,,,74.03.27.2009,Matano Oe
 Kepmendagri 100.1.1-6117/2022,renamed,74.03.27.2014,Oeno Kandoli,74.03.27.2014,Lapadindi
 Kepmendagri 100.1.1-6117/2022,renamed,74.03.27.2015,Walengkabhola,74.03.27.2015,Oempu
-Kepmendagri 100.1.1-6117/2022,renamed,74.03.27.2017,Matano Oe,74.03.27.2017,Tanjung
+Kepmendagri 100.1.1-6117/2022,removed,74.03.27.2017,Matano Oe,,
+Kepmendagri 100.1.1-6117/2022,added,,,74.03.27.2017,Tanjung
 Kepmendagri 100.1.1-6117/2022,renamed,74.05.01.2020,Moolo Indah,74.05.01.2020,Molo Indah
 Kepmendagri 100.1.1-6117/2022,renamed,74.05.05.2009,Matabenua /,74.05.05.2009,Watabenua
 Kepmendagri 100.1.1-6117/2022,renamed,74.05.06.2020,Aoroo,74.05.06.2020,Aoreo
@@ -11442,8 +11460,10 @@ Kepmendagri 300.2.2-2138/2025,renamed,74.02.40.2003,Lakome,74.02.40.2003,Lakomea
 Kepmendagri 300.2.2-2138/2025,renamed,74.02.40.2010,Pusawa Jaya,74.02.40.2010,Pusawah Jaya
 Kepmendagri 300.2.2-2138/2025,renamed,74.02.41.2008,Ambuwiu,74.02.41.2008,Ambuuwiu
 Kepmendagri 300.2.2-2138/2025,renamed,74.02.41.2009,Linonggasay,74.02.41.2009,Linonggasai
-Kepmendagri 300.2.2-2138/2025,renamed,74.03.27.2003,Lamorende,74.03.27.2003,Lahontohe
-Kepmendagri 300.2.2-2138/2025,renamed,74.03.27.2004,Laghontoghe,74.03.27.2004,Lamorende
+Kepmendagri 300.2.2-2138/2025,removed,74.03.27.2003,Lamorende,,
+Kepmendagri 300.2.2-2138/2025,added,,,74.03.27.2003,Lahontohe
+Kepmendagri 300.2.2-2138/2025,removed,74.03.27.2004,Laghontoghe,,
+Kepmendagri 300.2.2-2138/2025,added,,,74.03.27.2004,Lamorende
 Kepmendagri 300.2.2-2138/2025,renamed,74.03.30.2002,Karoo,74.03.30.2002,Lembo
 Kepmendagri 300.2.2-2138/2025,renamed,74.03.30.2006,Laghorio,74.03.30.2006,Lahorio
 Kepmendagri 300.2.2-2138/2025,renamed,74.03.32.1001,Katumpu,74.03.32.1001,Lawama

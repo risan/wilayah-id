@@ -3,8 +3,7 @@
 import csv
 from collections import defaultdict
 
-import openpyxl
-
+import bps
 import decree
 import history
 import points
@@ -18,6 +17,8 @@ TIMEZONES = {
     'Asia/Jayapura': '81 82 91 92 93 94 95 96',
 }
 TIMEZONE = {code: zone for zone, codes in TIMEZONES.items() for code in codes.split()}
+# The decree puts these islands of Halmahera Selatan near Kalimantan, 1,900 km from the regency.
+MISPLACED_ISLANDS = ('82.04.40451', '82.04.40458', '82.04.40463')
 STATUS = {'BP': 'yes', 'TBP': 'no', '': ''}
 
 
@@ -28,22 +29,6 @@ def write_csv(name, header, rows):
         writer = csv.writer(file, lineterminator='\n')
         writer.writerow(header)
         writer.writerows(rows)
-
-
-def read_bps():
-    """Return {decree code: BPS code}. Several BPS codes for one region are joined with a space."""
-    found = defaultdict(set)
-
-    for path in sorted((RAW / 'bps').glob('*.xlsx')):
-        for sheet in openpyxl.load_workbook(path, read_only=True):
-            for _, bps, _, code, *_ in sheet.iter_rows(min_row=2, values_only=True):
-                if code:
-                    # A region that BPS did not map yet has the code 0.
-                    found[str(code)].add(str(bps))
-
-    found.pop('0', None)
-
-    return {code: ' '.join(sorted(codes)) for code, codes in found.items()}
 
 
 def regency_type(name):
@@ -72,15 +57,21 @@ def main():
 
         island['name'], island['area'] = name, area
 
+    for code in MISPLACED_ISLANDS:
+        for field in ('lat', 'lng'):
+            corrections.append([code, field, islands[code][field], ''])
+            islands[code][field] = ''
+
     postal_codes = postal.match(regions, postal.read_rows())
-    bps = read_bps()
+    bps_codes = bps.match(regions, bps.read_rows())
+    changes = list(history.changes({code: region['name'] for code, region in regions.items()}))
     all_points, people = points.read(regions)
     good_points, wrong_points = points.drop_outliers(all_points)
     centre = {depth: points.centres(good_points, depth) for depth in (0, 1, 2)}
     empty = ('', '')
 
     # BPS uses the first four digits of a district code for its regency.
-    bps_regency = {parent(code): value[:4] for code, value in bps.items() if level(code) == 2}
+    bps_regency = {parent(code): value[:4] for code, value in bps_codes.items() if level(code) == 2}
     bps_province = {parent(code): value[:2] for code, value in bps_regency.items()}
     children = defaultdict(int)
 
@@ -119,7 +110,7 @@ def main():
         'districts.csv',
         ['code', 'regency_code', 'name', 'villages', 'bps_code', 'lat', 'lng'],
         [
-            [code, parent(code), regions[code]['name'], children[code], bps.get(code, ''), *centre[2].get(code, empty)]
+            [code, parent(code), regions[code]['name'], children[code], bps_codes.get(code, ''), *centre[2].get(code, empty)]
             for code in codes[2]
         ],
     )
@@ -129,7 +120,7 @@ def main():
         [
             [
                 code, parent(code), regions[code]['name'], VILLAGE_TYPES[code[9]], *postal_codes.get(code, empty),
-                people.get(code, ''), bps.get(code, ''), *good_points.get(code, empty),
+                people.get(code, ''), bps_codes.get(code, ''), *good_points.get(code, empty),
             ]
             for code in codes[3]
         ],
@@ -151,7 +142,7 @@ def main():
     write_csv(
         'code-changes.csv',
         ['decree', 'change', 'old_code', 'old_name', 'new_code', 'new_name'],
-        history.changes({code: region['name'] for code, region in regions.items()}),
+        changes,
     )
     # Not published. The counts of the decree are the checksum for check.py.
     write_json(RAW / 'summary.json', summary)

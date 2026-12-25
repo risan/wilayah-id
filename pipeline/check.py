@@ -1,18 +1,28 @@
-"""Check data/ on its own, and against the totals that the decree states. Needs only the standard library."""
+"""Check data/ on its own, and against the totals that the decree states."""
 
 import csv
 import re
 import sys
-from collections import Counter
+from collections import Counter, defaultdict
 
 from common import DATA, RAW, VILLAGE_TYPES, level, parent, read_json
+from points import distance
 
 # The totals in part A of Kepmendagri 300.2.2-2430/2025. Its 17,380 islands include 6 main islands without a code.
 TOTALS = {'provinces': 38, 'regencies': 514, 'districts': 7285, 'villages': 83762, 'islands': 17374}
 TYPES = {'kabupaten': 416, 'kota': 98, 'kelurahan': 8496, 'desa': 75252, 'desa_adat': 14}
 POPULATION = 284973643
 AREA = 1890179.784
+# These files have no total in the decree. A rebuild with fewer rows has lost something.
+LEAST = {'notes': 30000, 'corrections': 90, 'code-changes': 12000}
 MINIMUM = {'postal_code': 0.99, 'population': 0.98, 'bps_code': 0.999, 'lat': 0.99}
+
+# A small island can be far from the villages of its regency. Only this one is farther than FAR_ISLAND_KM.
+FAR_ISLAND_KM = 300
+REMOTE_ISLANDS = {'81.03.40086'}
+
+# BPS puts at least half of the villages of these districts in another district than the decree.
+OTHER_BPS_DISTRICT = {'81.01.09', '94.03.04', '94.03.06', '94.03.18', '94.03.21'}
 
 
 def load(name):
@@ -91,6 +101,51 @@ def problems(tables):
             yield f'regencies: the villages of {row["code"]} have {people[row["code"]]} people, the decree says {row["population"]}'
 
 
+def bps_problems(tables):
+    for name in ('provinces', 'regencies', 'districts'):
+        for row in tables[name]:
+            if not row['bps_code']:
+                yield f'{name}: {row["code"]} has no BPS code'
+
+    districts = {row['code']: row['bps_code'].split() for row in tables['districts']}
+    total, empty, elsewhere = Counter(), Counter(), Counter()
+
+    for row in tables['villages']:
+        code = row['district_code']
+        total.update((code, code[:5]))
+
+        if not row['bps_code']:
+            empty[code[:5]] += 1
+        elif not any(bps[:7] in districts[code] for bps in row['bps_code'].split()):
+            elsewhere[code] += 1
+
+    for code, count in empty.items():
+        if count > 0.1 * total[code]:
+            yield f'villages: {count} of {total[code]} in {code} have no BPS code'
+
+    for code, count in elsewhere.items():
+        if count >= 0.5 * total[code] and code not in OTHER_BPS_DISTRICT:
+            yield f'villages: {count} of {total[code]} in {code} have a BPS code of another district'
+
+
+def island_problems(tables):
+    villages = defaultdict(list)
+
+    for row in tables['villages']:
+        if row['lat']:
+            point = (float(row['lat']), float(row['lng']))
+            villages[row['code'][:5]].append(point)
+            # Islands with a code like 35.00.40001 belong to a province only.
+            villages[f'{row["code"][:2]}.00'].append(point)
+
+    for row in tables['islands']:
+        if row['lat'] and row['code'] not in REMOTE_ISLANDS:
+            island = (float(row['lat']), float(row['lng']))
+
+            if all(distance(island, point) > FAR_ISLAND_KM for point in villages[row['code'][:5]]):
+                yield f'islands: {row["code"]} is more than {FAR_ISLAND_KM} km from its regency'
+
+
 def summary_problems(tables, summary):
     """Compare the number of villages in every district, regency and province with the number in the decree."""
     counted = Counter()
@@ -110,10 +165,16 @@ def summary_problems(tables, summary):
 
 def main():
     tables = {name: load(name) for name in TOTALS}
-    found = list(problems(tables))
+    found = [*problems(tables), *bps_problems(tables), *island_problems(tables)]
+
+    for name, least in LEAST.items():
+        if (count := len(load(name))) < least:
+            found.append(f'{name}: {count} rows, expected at least {least}')
 
     if (RAW / 'summary.json').exists():
         found += summary_problems(tables, read_json(RAW / 'summary.json'))
+    else:
+        print('The counts per district are not compared with the decree: run build.py first')
 
     for problem in found[:50]:
         print(problem)

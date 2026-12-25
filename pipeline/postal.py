@@ -8,7 +8,11 @@ from common import RAW, key, level, parent, read_json
 
 PROVINCES = {'dkijakarta': '31', 'daerahistimewayogyakarta': '34'}
 REGENCIES = {'kabpahuwato': '75.04', 'kabpangkajenekepulauan': '73.10', 'kabkepseribu': '31.01'}
-NUMERALS = {numeral: str(number) for number, numeral in enumerate('i ii iii iv v vi vii viii ix x'.split(), 1)}
+NUMERALS = {
+    word: str(number)
+    for words in ('i ii iii iv v vi vii viii ix x', 'satu dua tiga empat lima enam tujuh delapan sembilan sepuluh')
+    for number, word in enumerate(words.split(), 1)
+}
 
 
 def regency_key(name):
@@ -19,11 +23,14 @@ def regency_key(name):
 
 
 def number_key(name):
-    return key(re.sub(r'\b[ivx]+\b', lambda match: NUMERALS.get(match[0], match[0]), name.lower()))
+    """Like key, but 'Mokwan II', 'Mokwan 2' and 'Mokwan Dua' are equal."""
+    return key(re.sub(r'[a-z]+', lambda match: NUMERALS.get(match[0], match[0]), name.lower()))
 
 
 def closest(name, candidates):
-    """Return the one candidate that is clearly the most similar, or None."""
+    """Return the one candidate that is clearly the most similar, or None. Other numbers are never similar."""
+    numbers = re.findall(r'\d+', name)
+    candidates = [other for other in candidates if re.findall(r'\d+', other) == numbers]
     scores = sorted(((difflib.SequenceMatcher(None, name, other).ratio(), other) for other in candidates), reverse=True)
 
     if not scores or scores[0][0] < 0.8 or (len(scores) > 1 and scores[0][0] - scores[1][0] <= 0.04):
@@ -46,7 +53,7 @@ class Matcher:
                 self.regencies[(parent(code), regency_key(region['name']))] = code
                 self.regencies_by_name[regency_key(region['name'])].append(code)
             elif level(code) == 2:
-                self.districts[parent(code)][key(region['name'])] = code
+                self.districts[parent(code)][number_key(region['name'])] = code
             elif level(code) == 3:
                 self.villages[parent(code)][key(region['name'])].append(code)
 
@@ -60,11 +67,18 @@ class Matcher:
 
         return code
 
-    def district(self, regency, name, rows):
-        districts = self.districts[regency]
-        found = key(name) if key(name) in districts else closest(key(name), districts)
+    def district(self, regency, name, rows, listed):
+        """Find a district. listed has the names of all districts that Pos Indonesia gives for the regency."""
+        name = number_key(name)
 
-        if found:
+        if name in self.districts[regency]:
+            return self.districts[regency][name]
+
+        # A district that is in the list under its own name cannot also be another one.
+        districts = {other: code for other, code in self.districts[regency].items() if other not in listed}
+        found = closest(name, districts)
+
+        if found and sum(closest(other, districts) == found for other in listed) == 1:
             return districts[found]
 
         # Another name for the same district: most of its villages are the same.
@@ -93,8 +107,13 @@ def match(regions, rows):
     in_district = defaultdict(set)
     unmatched = defaultdict(list)
 
+    listed = defaultdict(set)
+
+    for regency, name in groups:
+        listed[regency].add(number_key(name))
+
     for (regency, name), members in groups.items():
-        district = matcher.district(regency, name, members)
+        district = matcher.district(regency, name, members, listed[regency])
 
         if not district:
             continue
@@ -114,7 +133,7 @@ def match(regions, rows):
         numbers = {number_key(regions[codes[0]]['name']): name for name, codes in free.items()}
 
         for postal, village in members:
-            name = numbers.get(number_key(village)) or closest(key(village), free)
+            name = numbers.get(number_key(village)) or numbers.get(closest(number_key(village), numbers))
 
             for code in free.pop(name, []):
                 found[code]['similar'].add(postal)

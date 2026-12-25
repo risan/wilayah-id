@@ -17,10 +17,10 @@
 
 ## Postal Codes
 
-Pos Indonesia lists 82,248 villages with exactly the same name and district as the decree. The postal code differs for 37,842 of them (46%).
+82,263 villages have an `exact` match in the list of Pos Indonesia (see the README for what that means). The postal code differs for 37,851 of them (46%).
 
 - 21,720 villages have a postal code that Pos Indonesia does not list at all.
-- The differences are largest outside Java, for example 92% in Maluku and 91% in Gorontalo. Jakarta has 1%, Jawa Timur 11%.
+- The differences are largest outside Java, for example 93% in Maluku and 92% in Gorontalo. Jakarta has 1%, Jawa Timur 11%.
 - Example: Lenteng Agung in Jakarta Selatan has 12630. Pos Indonesia gives 12610.
 
 ## Names
@@ -74,6 +74,7 @@ Five codes were saved as numbers, so they lost or gained a zero: `11.1`, `12.1`,
 `data/` corrects these. Every change is in [data/corrections.csv](data/corrections.csv).
 
 - **Areas of 17 large islands.** The decree has a `0` where the thousands separator belongs: Madura is printed as 40471.1777 km² and is 4,471.1777 km². The same is true for every island above 1,000 km².
+- **Coordinates of three islands** of Halmahera Selatan: Siloyang, Tapiola and Waitenger (82.04.40451, 40458 and 40463). The decree puts them at 109° east, near Kalimantan. The regency is at about 127° east. They are empty in `data/`.
 - **82 names with typing defects**, such as `A m m a t`, `Soka"an` or a word that is broken over two lines.
 
 These are reported but not changed, because only the ministry can decide them:

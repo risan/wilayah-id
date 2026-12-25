@@ -1,13 +1,15 @@
 """Download every source into raw/. Files that are already there are kept, so an interrupted run can continue."""
 
 import html
+import io
 import json
 import re
-import sys
 import time
 import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
+
+import openpyxl
 
 from common import RAW, save, write_json
 
@@ -21,7 +23,8 @@ BPS = 'https://sig.bps.go.id/api/v1/kode-relasi/download/xlsx?'
 DUKCAPIL = 'https://gis.dukcapil.kemendagri.go.id/arcgis/rest/services/AGR_VISUAL_KEL_FIX/MapServer/0/query'
 ARCHIVE = 'https://raw.githubusercontent.com/cahyadsn/wilayah/6d4cd58/db/archive/'
 
-DUKCAPIL_IDS = range(1335825, 1419314, 5000)
+DUKCAPIL_LAST = 1419313
+DUKCAPIL_IDS = range(1335825, DUKCAPIL_LAST + 1, 5000)
 DUKCAPIL_FIELDS = 'objectid,no_prop,no_kab,no_kec,no_kel,nama_kec,nama_kel,jumlah_penduduk'
 
 
@@ -66,7 +69,15 @@ def fetch_bps(code):
 
     if not path.exists():
         query = {'periode_bps': '2025_1', 'periode_pum': '2025', 'view_mode': 'regency_full', 'code': code}
-        save(path, request(BPS + urllib.parse.urlencode(query)))
+        content = request(BPS + urllib.parse.urlencode(query))
+
+        for sheet in openpyxl.load_workbook(io.BytesIO(content), read_only=True):
+            codes = [str(row[1]) for row in sheet.iter_rows(min_row=2, values_only=True)]
+
+            if not codes or not all(found.startswith(code) for found in codes):
+                raise RuntimeError(f'BPS gave a wrong or empty table for {code}')
+
+        save(path, content)
 
 
 def fetch_dukcapil(first):
@@ -92,7 +103,10 @@ def fetch_dukcapil(first):
         )
     )
 
-    if 'features' not in result or result.get('exceededTransferLimit'):
+    # The ids have no gaps.
+    expected = min(5000, DUKCAPIL_LAST - first + 1)
+
+    if len(result.get('features', [])) != expected:
         raise RuntimeError(f'Dukcapil page {first} is not complete')
 
     write_json(path, result['features'])
@@ -104,10 +118,21 @@ def run(task, items, workers):
 
 
 def main():
+    kept = [path.stat().st_mtime for path in RAW.glob('*/*')]
+
+    if kept:
+        oldest = time.strftime('%d %B %Y', time.localtime(min(kept)))
+        print(f'Keeping {len(kept)} files in raw/, the oldest from {oldest}. Remove raw/ to get new data.')
+
     decree = RAW / 'decree-2138.pdf'
 
     if not decree.exists():
-        save(decree, request(DECREE, timeout=300))
+        content = request(DECREE, timeout=300)
+
+        if not content.startswith(b'%PDF'):
+            raise RuntimeError('The decree is not a PDF')
+
+        save(decree, content)
 
     for year in (2016, 2018, 2020, 2022, 2023):
         path = RAW / 'archive' / f'wilayah_{year}.sql'
@@ -121,4 +146,4 @@ def main():
 
 
 if __name__ == '__main__':
-    sys.exit(main())
+    main()

@@ -7,8 +7,8 @@ from statistics import median
 from shapely.geometry import Polygon
 from shapely.ops import unary_union
 
-from common import RAW, key, level, parent, read_json
-from postal import closest
+from common import RAW, level, parent, read_json
+from postal import closest, number_key
 
 # Dukcapil still numbers the villages of Papua Barat Daya in another way than the decree. Match them by name.
 RENUMBERED = '96'
@@ -54,7 +54,7 @@ def by_name(regions):
     for code, region in regions.items():
         if code.startswith(RENUMBERED) and level(code) == 3:
             district = parent(code)
-            names[(parent(district), key(regions[district]['name']))][key(region['name'])] = code
+            names[(parent(district), number_key(regions[district]['name']))][number_key(region['name'])] = code
 
     return names
 
@@ -65,8 +65,8 @@ def find_code(attributes, regions, names):
     if not code or not code.startswith(RENUMBERED):
         return code if code in regions else None
 
-    villages = names.get((code[:5], key(attributes['nama_kec'])), {})
-    name = key(attributes['nama_kel'])
+    villages = names.get((code[:5], number_key(attributes['nama_kec'])), {})
+    name = number_key(attributes['nama_kel'])
 
     return villages.get(name) or villages.get(closest(name, villages))
 
