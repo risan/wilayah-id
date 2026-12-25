@@ -2,6 +2,7 @@
 import '@fontsource-variable/schibsted-grotesk';
 import '@fontsource/fragment-mono/400.css';
 import '../styles/global.css';
+import '../styles/theme.css';
 import mainFont from '@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2?url';
 import { DATA_DATE } from '../lib/data.js';
 import { formatDate } from '../lib/format.js';
@@ -37,7 +38,7 @@ const CREDITS = [
 // Four ellipses around a point: the kawung motif, drawn on a 24 x 24 grid.
 const KAWUNG_SHAPES = '<ellipse cx="12" cy="6.5" rx="3.6" ry="5"/><ellipse cx="12" cy="17.5" rx="3.6" ry="5"/><ellipse cx="6.5" cy="12" rx="5" ry="3.6"/><ellipse cx="17.5" cy="12" rx="5" ry="3.6"/>';
 const logoMark = `<svg class="logo-mark" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">${KAWUNG_SHAPES}<circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/></svg>`;
-const faviconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="4" fill="#2e3a8c"/><g transform="translate(4 4)" fill="none" stroke="#dc9a66" stroke-width="1.7">${KAWUNG_SHAPES}<circle cx="12" cy="12" r="1.4" fill="#dc9a66" stroke="none"/></g></svg>`;
+const faviconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="4" fill="#b93e0b"/><g transform="translate(4 4)" fill="none" stroke="#fbe6d8" stroke-width="1.7">${KAWUNG_SHAPES}<circle cx="12" cy="12" r="1.4" fill="#fbe6d8" stroke="none"/></g></svg>`;
 
 const themeLabel = (mode) => m.theme_label({ mode });
 ---
