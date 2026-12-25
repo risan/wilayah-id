@@ -43,7 +43,7 @@ for (const notFoundPage of ['404.html', 'en/404.html']) {
   }
 }
 
-// Pagepulse counts each page once, and lists the broken links that lead to a 404 page.
+// Pagepulse counts each page once, without holding up the other scripts, and lists the broken links that lead to a 404 page.
 for (const file of files.filter((name) => name.endsWith('.html'))) {
   const html = readFileSync(file, 'utf8');
   const tags = html.match(/<script[^>]*stats\.risanb\.com[^>]*>/g) ?? [];
@@ -51,6 +51,7 @@ for (const file of files.filter((name) => name.endsWith('.html'))) {
 
   if (
     tags.length !== 1 ||
+    !/\sasync\b/.test(tags[0]) ||
     !tags[0].includes('data-site="wilayah.risanb.com"') ||
     tags[0].includes('data-missing') !== isMissing ||
     tags[0].includes('data-auto="false"') !== isMissing
@@ -59,7 +60,10 @@ for (const file of files.filter((name) => name.endsWith('.html'))) {
     process.exit(1);
   }
 
-  const downloads = html.match(/<a\s[^>]*href="\/(?:api|csv|download)\/[^"]+\.(?:csv|json|zip)"[^>]*>/g) ?? [];
+  const downloads =
+    html.match(
+      /<a\s[^>]*href="\/(?:api|csv|download)\/[^"]+\.(?:csv|json|zip)"[^>]*>|<button[^>]*id="export"[^>]*>/g,
+    ) ?? [];
   const uncounted = downloads.find((link) => !link.includes('data-pagepulse-click="Download data"'));
 
   if (uncounted) {

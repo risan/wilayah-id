@@ -26,5 +26,5 @@ export function startErrorReports({
   });
 }
 
-// On import, so that it runs before any island starts.
+// On import, so that it runs as early as a module can.
 startErrorReports();

@@ -37,25 +37,58 @@ test('every level shows its regions, and the address keeps the level, the words 
   await expect(firstRow(page)).toHaveAttribute('href', /^\/en\/kode\/65\.\d\d\/#65\.\d\d\.4\d{4}$/);
 });
 
-for (const path of ['/', '/daftar/']) {
-  test(`words typed before the scripts start are searched on ${path}`, async ({ page }) => {
-    let start;
-    const typed = new Promise((resolve) => {
-      start = resolve;
-    });
+// Holds back the scripts of the page until the returned function is called.
+async function holdScripts(page) {
+  let start;
+  const started = new Promise((resolve) => {
+    start = resolve;
+  });
 
-    await page.route(/\/_astro\/(Map)?Explorer[^/]*\.js$/, async (route) => {
-      await typed;
-      await route.continue();
-    });
-    await page.goto(path, { waitUntil: 'commit' });
-    await page.locator('#q').fill('40135');
+  await page.route(/\/_astro\/(Map)?Explorer[^/]*\.js$/, async (route) => {
+    await started;
+    await route.continue();
+  });
+
+  return async () => {
+    await expect(page.locator('astro-island[ssr]')).toHaveCount(1);
     start();
     await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
+  };
+}
+
+for (const path of ['/', '/daftar/']) {
+  test(`words typed before the scripts start are searched on ${path}`, async ({ page }) => {
+    const start = await holdScripts(page);
+
+    await page.goto(path, { waitUntil: 'commit' });
+    await page.locator('#q').fill('40135');
+    await start();
     await expect(page.locator('#q')).toHaveValue('40135');
     await expect(page.getByRole('option').first()).toContainText('40135');
   });
 }
+
+test('a reader who is in the search box before the scripts start can search', async ({ page }) => {
+  const start = await holdScripts(page);
+
+  await page.goto('/', { waitUntil: 'commit' });
+  await page.locator('#q').focus();
+  await start();
+  await page.keyboard.type('40135');
+  await expect(page.getByRole('option').first()).toContainText('40135');
+});
+
+test('words that the browser restores with the address do not open the menu', async ({ page }) => {
+  const start = await holdScripts(page);
+
+  await page.goto('/daftar/?level=island&q=sebatik', { waitUntil: 'commit' });
+  await page.locator('#q').evaluate((input) => {
+    input.value = 'sebatik';
+  });
+  await start();
+  await expect(firstRow(page)).toHaveText(/Sebatik/);
+  await expect(page.locator('.search-menu')).toHaveCount(0);
+});
 
 test('a failed download of the villages can be tried again', async ({ page }) => {
   await page.route('**/explorer/villages.json', (route) => route.abort());
