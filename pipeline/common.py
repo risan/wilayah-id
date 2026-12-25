@@ -26,7 +26,13 @@ def read_json(path):
     return json.loads(Path(path).read_text(encoding='utf-8'))
 
 
-def write_json(path, value):
-    path = Path(path)
+def save(path, content):
+    """Write the whole file or nothing, because fetch.py never downloads a file again that exists."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(value, ensure_ascii=False), encoding='utf-8')
+    temporary = path.with_name(path.name + '.tmp')
+    temporary.write_bytes(content)
+    temporary.rename(path)
+
+
+def write_json(path, value):
+    save(Path(path), json.dumps(value, ensure_ascii=False).encode())

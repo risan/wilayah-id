@@ -9,7 +9,7 @@ import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
-from common import RAW, write_json
+from common import RAW, save, write_json
 
 AGENT = {'User-Agent': 'wilayah-id/1.0'}
 DECREE = (
@@ -36,13 +36,6 @@ def request(url, data=None, timeout=60, tries=4):
                 raise
 
             time.sleep(3 * (attempt + 1))
-
-
-def save(path, content):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = path.with_name(path.name + '.tmp')
-    temporary.write_bytes(content)
-    temporary.rename(path)
 
 
 def cell_rows(page):
