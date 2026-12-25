@@ -2,3 +2,10 @@ raw/
 .venv
 __pycache__/
 *.tmp
+node_modules
+dist/
+.astro/
+.wrangler/
+.cloudflare/
+src/paraglide/
+test-results/

@@ -2,6 +2,8 @@
 
 Every province, regency, district, village and island of Indonesia, with official codes, postal codes, BPS codes and coordinates. Plain CSV files, read directly from the government decree and checked against its own totals.
 
+**[wilayah.risanb.com](https://wilayah.risanb.com)** finds a region by its name, region code or postal code, and serves the same data as a free JSON API.
+
 The codes follow Kepmendagri 300.2.2-2138/2025 (25 April 2025) and its amendment 300.2.2-2430/2025 (23 June 2025).
 
 ## What's Included
@@ -16,6 +18,23 @@ The codes follow Kepmendagri 300.2.2-2138/2025 (25 April 2025) and its amendment
 | `data/code-changes.csv` | 12,834 | Codes that were added, removed, renamed or replaced by each decree since 2017 |
 | `data/notes.csv` | 30,226 | The remark that the decree gives for a region: a new name, a split, the law behind it |
 | `data/corrections.csv` | 105 | Every value that differs from the printed decree, with the original |
+
+## API
+
+Static JSON files with open CORS. No key and no login.
+
+| Path | Contents |
+|---|---|
+| `/api/provinces.json` | All provinces |
+| `/api/regencies.json` | All regencies and cities |
+| `/api/regencies/32.json` | The regencies and cities of one province |
+| `/api/districts/32.73.json` | The districts of one regency or city |
+| `/api/villages/32.73.02.json` | The villages of one district |
+| `/api/islands/65.03.json` | The islands of one regency or city, or `35.00` for those that only have a province |
+| `/csv/villages.csv` | One table of `data/` |
+| `/download/wilayah.zip` | All tables and this file |
+
+The fields have the names of the CSV columns. An empty value is `null`, `inhabited` is `true`, `false` or `null`, and `outermost` is `true` or `null`. An unknown code gives a 404, and so does a regency without islands.
 
 ## Before You Use It
 
@@ -69,6 +88,27 @@ python3 -m venv .venv
 ```
 
 `fetch.py` keeps the files that are already in `raw/`. Remove that folder first to get new data.
+
+## Run the Site
+
+Needs the Node version in `.node-version`. The site only reads `data/`, so it does not need Python.
+
+```sh
+npm ci
+npm run dev
+npm run build     # also checks the limits of Cloudflare
+npm test
+npm run test:e2e  # tests the built site in Chromium: npx playwright install chromium
+```
+
+Cloudflare Workers Builds deploys `main` as static files, without a Worker script.
+
+The design is the same as in [saham-id](https://github.com/risan/saham-id), [reksadana-id](https://github.com/risan/reksadana-id) and [fx](https://github.com/risan/fx). These files are equal in all four, so change them in all four:
+
+- `src/styles/global.css` and `src/styles/grid.css`
+- `src/lib/use-grid.js`
+- `GridIntro`, `StatStrip`, `SegFilter`, `SortPicker`, `GridSelect`, `GridPager` and `SortButton` in `src/components/`
+- `playwright.config.js`, `e2e/fixtures.js` and `e2e/grid.spec.js`
 
 ## Sources
 
