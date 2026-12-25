@@ -1,0 +1,515 @@
+code,province_code,name,type,capital,area_km2,population,bps_code,lat,lng
+11.01,11,Kabupaten Aceh Selatan,kabupaten,Tapaktuan,4174.211,239629,1103,3.25265,97.27193
+11.02,11,Kabupaten Aceh Tenggara,kabupaten,Kutacane,4179.123,235589,1104,3.44498,97.8386
+11.03,11,Kabupaten Aceh Timur,kabupaten,Idi Rayeuk,5409.158,461391,1105,4.92114,97.7261
+11.04,11,Kabupaten Aceh Tengah,kabupaten,Takengon,4468.417,232606,1106,4.61632,96.78871
+11.05,11,Kabupaten Aceh Barat,kabupaten,Meulaboh,2782.606,209220,1107,4.3218,96.09648
+11.06,11,Kabupaten Aceh Besar,kabupaten,Jantho,2891.227,442987,1108,5.48841,95.39107
+11.07,11,Kabupaten Pidie,kabupaten,Sigli,3177.063,451076,1109,5.31686,95.94826
+11.08,11,Kabupaten Aceh Utara,kabupaten,Lhoksukon,2705.045,641007,1111,5.09028,97.25815
+11.09,11,Kabupaten Simeulue,kabupaten,Sinabang,1828.851,96812,1101,2.59158,96.1766
+11.10,11,Kabupaten Aceh Singkil,kabupaten,Singkil,1851.615,140461,1102,2.39558,97.96103
+11.11,11,Kabupaten Bireuen,kabupaten,Bireun,1796.959,468696,1110,5.19791,96.70461
+11.12,11,Kabupaten Aceh Barat Daya,kabupaten,Blangpidie,1882.054,156128,1112,3.72823,96.83958
+11.13,11,Kabupaten Gayo Lues,kabupaten,Blangkejeren,5541.285,107506,1113,4.02367,97.27199
+11.14,11,Kabupaten Aceh Jaya,kabupaten,Calang,3870.566,101407,1116,4.78826,95.543
+11.15,11,Kabupaten Nagan Raya,kabupaten,Suka Makmue,3523.283,181103,1115,4.19426,96.35223
+11.16,11,Kabupaten Aceh Tamiang,kabupaten,Karang Baru,2187.817,312061,1114,4.33554,98.07434
+11.17,11,Kabupaten Bener Meriah,kabupaten,Simpang Tiga Redelong,1907.399,181376,1117,4.76079,96.87396
+11.18,11,Kabupaten Pidie Jaya,kabupaten,Meureundu,938.868,166517,1118,5.22964,96.2504
+11.71,11,Kota Banda Aceh,kota,Banda Aceh,56.835,265310,1171,5.54964,95.32245
+11.72,11,Kota Sabang,kota,Sabang,121.867,42793,1172,5.86672,95.32973
+11.73,11,Kota Lhokseumawe,kota,Lhokseumawe,132.966,198705,1174,5.17037,97.13078
+11.74,11,Kota Langsa,kota,Langsa,224.203,183914,1173,4.47262,97.97487
+11.75,11,Kota Subulussalam,kota,Subulussalam,1183.601,107185,1175,2.65748,97.90801
+12.01,12,Kabupaten Tapanuli Tengah,kabupaten,Sibolga,2307.716,369482,1204,1.89216,98.64893
+12.02,12,Kabupaten Tapanuli Utara,kabupaten,Tarutung,3895.604,331475,1205,2.01851,99.00299
+12.03,12,Kabupaten Tapanuli Selatan,kabupaten,Padang Sidempuan,4201.354,324565,1203,1.46221,99.29716
+12.04,12,Kabupaten Nias,kabupaten,Gido,902.599,147989,1201,1.07401,97.7031
+12.05,12,Kabupaten Langkat,kabupaten,Stabat,6142.072,1120709,1213,3.7546,98.35281
+12.06,12,Kabupaten Karo,kabupaten,Kabanjahe,2206.876,422495,1211,3.11359,98.41684
+12.07,12,Kabupaten Deli Serdang,kabupaten,Lubuk Pakam,2581.482,2080408,1212,3.47779,98.70232
+12.08,12,Kabupaten Simalungun,kabupaten,Raya,4601.477,1004303,1209,2.97389,99.09045
+12.09,12,Kabupaten Asahan,kabupaten,Kisaran,3738.42,799451,1208,2.9109,99.62205
+12.10,12,Kabupaten Labuhanbatu,kabupaten,Rantauprapat,2772.346,513010,1207,2.10168,99.95373
+12.11,12,Kabupaten Dairi,kabupaten,Sidikalang,2083.604,333335,1210,2.83627,98.24711
+12.12,12,Kabupaten Toba,kabupaten,Balige,2291.616,220508,1206,2.38392,99.1574
+12.13,12,Kabupaten Mandailing Natal,kabupaten,Panyabungan,6546.567,501618,1202,0.7249,99.52756
+12.14,12,Kabupaten Nias Selatan,kabupaten,Teluk Dalam,2531.59,369817,1214,0.76551,97.78006
+12.15,12,Kabupaten Pakpak Bharat,kabupaten,Salak,1365.607,57280,1216,2.59429,98.31397
+12.16,12,Kabupaten Humbang Hasundutan,kabupaten,Dolok Sanggul,2351.514,211022,1215,2.26166,98.70378
+12.17,12,Kabupaten Samosir,kabupaten,Pangururan,1850.035,149875,1217,2.54834,98.75324
+12.18,12,Kabupaten Serdang Bedagai,kabupaten,Sei Rampah,1949.978,696845,1218,3.36598,99.03107
+12.19,12,Kabupaten Batu Bara,kabupaten,Lima Puluh,888.676,474832,1219,3.22512,99.45718
+12.20,12,Kabupaten Padang Lawas Utara,kabupaten,Gunung Tua,3914.413,273586,1220,1.63023,99.62321
+12.21,12,Kabupaten Padang Lawas,kabupaten,Sibuhuan,3914.413,271274,1221,1.09451,99.77485
+12.22,12,Kabupaten Labuhanbatu Selatan,kabupaten,Kotapinang,3079.61,332459,1222,1.9019,100.08061
+12.23,12,Kabupaten Labuhanbatu Utara,kabupaten,Aek Kanopan,3687.179,399306,1223,2.34952,99.79504
+12.24,12,Kabupaten Nias Utara,kabupaten,Lotu,1239.502,153338,1224,1.36443,97.38369
+12.25,12,Kabupaten Nias Barat,kabupaten,Lahomi,464.65,97526,1225,1.02366,97.47607
+12.71,12,Kota Medan,kota,Medan,279.239,2546452,1275,3.58428,98.68472
+12.72,12,Kota Pematangsiantar,kota,Pematang Siantar,75.919,279772,1273,2.95749,99.0656
+12.73,12,Kota Sibolga,kota,Sibolga,12.645,100282,1271,1.73619,98.78789
+12.74,12,Kota Tanjungbalai,kota,Tanjungbalai,60.072,187939,1272,2.97057,99.80109
+12.75,12,Kota Binjai,kota,Binjai,93.77,315609,1276,3.60607,98.4911
+12.76,12,Kota Tebing Tinggi,kota,Kota Tebing Tinggi,39.17,184064,1274,3.32686,99.15764
+12.77,12,Kota Padangsidimpuan,kota,Padangsidimpuan,159.298,231982,1277,1.39004,99.28035
+12.78,12,Kota Gunungsitoli,kota,Gunungsitoli,208.742,138297,1278,1.25779,97.60465
+13.01,13,Kabupaten Pesisir Selatan,kabupaten,Painan,6045.676,533786,1302,-1.70744,100.76255
+13.02,13,Kabupaten Solok,kabupaten,Arosuka,3590.404,413075,1303,-0.8656,100.67577
+13.03,13,Kabupaten Sijunjung,kabupaten,Muaro Sijunjung,3150.58,247323,1304,-0.71115,100.99154
+13.04,13,Kabupaten Tanah Datar,kabupaten,Batusangkar,1377.186,382674,1305,-0.4409,100.53649
+13.05,13,Kabupaten Padang Pariaman,kabupaten,Parik Malintang,1341.879,458310,1306,-0.59344,100.21609
+13.06,13,Kabupaten Agam,kabupaten,Lubuk Basung,2225.34,533254,1307,-0.29668,100.32195
+13.07,13,Kabupaten Lima Puluh Kota,kabupaten,Sarilamak,3273.405,402788,1308,-0.15801,100.58846
+13.08,13,Kabupaten Pasaman,kabupaten,Lubuk Sikaping,3902.444,313837,1309,0.36053,100.05562
+13.09,13,Kabupaten Kepulauan Mentawai,kabupaten,Tuapejat,5973.917,97837,1301,-2.08495,99.57444
+13.10,13,Kabupaten Dharmasraya,kabupaten,Pulau Punjung,2920.925,242192,1311,-1.06379,101.69083
+13.11,13,Kabupaten Solok Selatan,kabupaten,Padang Aro,3282.144,181525,1310,-1.45826,101.14201
+13.12,13,Kabupaten Pasaman Barat,kabupaten,Simpang Empat,3851.883,454053,1312,0.15582,99.75246
+13.71,13,Kota Padang,kota,Kototangah,694.315,946982,1371,-0.9426,100.38257
+13.72,13,Kota Solok,kota,Solok,58.72,85553,1372,-0.79209,100.65535
+13.73,13,Kota Sawahlunto,kota,Sawahlunto,231.945,68559,1373,-0.67477,100.76688
+13.74,13,Kota Padang Panjang,kota,Padang Panjang,23.56,63895,1374,-0.46625,100.40254
+13.75,13,Kota Bukittinggi,kota,Bukittinggi,24.173,141804,1375,-0.30386,100.37733
+13.76,13,Kota Payakumbuh,kota,Payakumbuh,74.552,149077,1376,-0.22366,100.62919
+13.77,13,Kota Pariaman,kota,Pariaman,64.626,103835,1377,-0.61882,100.13475
+14.01,14,Kabupaten Kampar,kabupaten,Bangkinang,10352.803,898973,1406,0.35513,101.12109
+14.02,14,Kabupaten Indragiri Hulu,kabupaten,Rengat,7871.85,487039,1402,-0.45854,102.25398
+14.03,14,Kabupaten Bengkalis,kabupaten,Bengkalis,8604.179,681884,1408,1.39556,101.9689
+14.04,14,Kabupaten Indragiri Hilir,kabupaten,Tembilahan,13518.47,713294,1403,-0.29487,103.27267
+14.05,14,Kabupaten Pelalawan,kabupaten,Pangkalan Kerinci,13256.104,446439,1404,0.20865,102.11627
+14.06,14,Kabupaten Rokan Hulu,kabupaten,Pasir Pengarairan,7658.149,586994,1407,0.91566,100.42986
+14.07,14,Kabupaten Rokan Hilir,kabupaten,Bagansiapiapi,9068.605,688073,1409,1.73878,100.71343
+14.08,14,Kabupaten Siak,kabupaten,Siak Sriindrapura,7803.566,495760,1405,0.78378,101.87676
+14.09,14,Kabupaten Kuantan Singingi,kabupaten,Teluk Kuantan,5457.863,365989,1401,-0.48377,101.61585
+14.10,14,Kabupaten Kepulauan Meranti,kabupaten,Tebing Tinggi,3609.397,211997,1410,0.98994,102.68508
+14.71,14,Kota Pekanbaru,kota,Pekanbaru,638.331,1167599,1471,0.5225,101.44235
+14.72,14,Kota Dumai,kota,Dumai,2061.463,355256,1473,1.66863,101.41519
+15.01,15,Kabupaten Kerinci,kabupaten,Siulak,3445.196,268951,1501,-2.00645,101.38971
+15.02,15,Kabupaten Merangin,kabupaten,Bangko,7540.118,397461,1502,-2.14265,102.18115
+15.03,15,Kabupaten Sarolangun,kabupaten,Sarolangun,5935.894,313097,1503,-2.30376,102.67774
+15.04,15,Kabupaten Batanghari,kabupaten,Muara Bulian,5453.689,307361,1504,-1.69301,103.11817
+15.05,15,Kabupaten Muaro Jambi,kabupaten,Sengeti,5159.623,457238,1505,-1.61367,103.53731
+15.06,15,Kabupaten Tanjung Jabung Barat,kabupaten,Kuala Tungkal,5544.567,336978,1507,-1.01187,103.14159
+15.07,15,Kabupaten Tanjung Jabung Timur,kabupaten,Muara Sabak,4544.575,244905,1506,-1.17032,103.89862
+15.08,15,Kabupaten Bungo,kabupaten,Muara Bungo,4760.827,380027,1509,-1.52151,101.9563
+15.09,15,Kabupaten Tebo,kabupaten,Muara Tebo,6103.737,376541,1508,-1.36729,102.33015
+15.71,15,Kota Jambi,kota,Jambi,169.887,649656,1571,-1.60642,103.61413
+15.72,15,Kota Sungai Penuh,kota,Sungai Penuh,364.924,102224,1572,-2.06093,101.40662
+16.01,16,Kabupaten Ogan Komering Ulu,kabupaten,Baturaja,3774.497,390048,1601,-4.07616,104.11104
+16.02,16,Kabupaten Ogan Komering Ilir,kabupaten,Kayu Agung,17075.713,801059,1602,-3.48718,104.94934
+16.03,16,Kabupaten Muara Enim,kabupaten,Muara Enim,6763.912,653731,1603,-3.53322,104.00276
+16.04,16,Kabupaten Lahat,kabupaten,Lahat,4333.065,448141,1604,-3.82911,103.43035
+16.05,16,Kabupaten Musi Rawas,kabupaten,Lubuk Linggau,6122.588,427723,1605,-3.17518,103.06678
+16.06,16,Kabupaten Musi Banyuasin,kabupaten,Sekayu,14550.788,736897,1606,-2.68759,103.79681
+16.07,16,Kabupaten Banyuasin,kabupaten,Pangkalan Balai,12258.593,888324,1607,-2.71956,104.74311
+16.08,16,Kabupaten Ogan Komering Ulu Timur,kabupaten,Martapura,3412.716,694832,1609,-4.09597,104.62285
+16.09,16,Kabupaten Ogan Komering Ulu Selatan,kabupaten,Muaradua,4369.252,406938,1608,-4.54056,103.91885
+16.10,16,Kabupaten Ogan Ilir,kabupaten,Indralaya,2302.858,446020,1610,-3.30738,104.71752
+16.11,16,Kabupaten Empat Lawang,kabupaten,Tebing Tinggi,2234.097,336783,1611,-3.7897,102.97839
+16.12,16,Kabupaten Penukal Abab Lematang Ilir,kabupaten,Talang Ubi,1842.563,214795,1612,-3.23887,104.03786
+16.13,16,Kabupaten Musi Rawas Utara,kabupaten,Rupit,5937.803,203688,1613,-2.67089,102.85773
+16.71,16,Kota Palembang,kota,Pelembang,352.523,1801367,1671,-2.98389,104.76067
+16.72,16,Kota Pagar Alam,kota,Pagar Alam,625.913,153271,1673,-4.04344,103.24612
+16.73,16,Kota Lubuk Linggau,kota,Lubuk Linggau,367.726,247550,1674,-3.28452,102.87
+16.74,16,Kota Prabumulih,kota,Prabumulih,447.311,213523,1672,-3.43222,104.24544
+17.01,17,Kabupaten Bengkulu Selatan,kabupaten,Manna,1219.063,177137,1701,-4.42406,102.96994
+17.02,17,Kabupaten Rejang Lebong,kabupaten,Curup,1559.419,288582,1702,-3.45107,102.58915
+17.03,17,Kabupaten Bengkulu Utara,kabupaten,Arga Makmur,4478.107,309773,1703,-3.43906,102.11738
+17.04,17,Kabupaten Kaur,kabupaten,Bintuhan,2607.839,136533,1704,-4.64278,103.30156
+17.05,17,Kabupaten Seluma,kabupaten,Tais,2432.088,216028,1705,-4.10543,102.64265
+17.06,17,Kabupaten Mukomuko,kabupaten,Mukomuko,4137.52,205602,1706,-2.64186,101.35298
+17.07,17,Kabupaten Lebong,kabupaten,Tubei,1666.621,115520,1707,-3.15021,102.23088
+17.08,17,Kabupaten Kepahiang,kabupaten,Kepahiang,738.965,151910,1708,-3.63808,102.6121
+17.09,17,Kabupaten Bengkulu Tengah,kabupaten,Karang Tinggi,1132.405,126339,1709,-3.66465,102.37851
+17.71,17,Kota Bengkulu,kota,Bengkulu,150.183,400533,1771,-3.79671,102.2783
+18.01,18,Kabupaten Lampung Selatan,kabupaten,Kalianda,2227.357,1124683,1803,-5.59756,105.55604
+18.02,18,Kabupaten Lampung Tengah,kabupaten,Gunung Sugih,4559.57,1394395,1805,-4.99442,105.20676
+18.03,18,Kabupaten Lampung Utara,kabupaten,Kotabumi,2669.304,675626,1806,-4.80359,104.792
+18.04,18,Kabupaten Lampung Barat,kabupaten,Liwa,2110.101,313756,1801,-5.04693,104.26929
+18.05,18,Kabupaten Tulang Bawang,kabupaten,Menggala,3118.613,440040,1808,-4.29727,105.42168
+18.06,18,Kabupaten Tanggamus,kabupaten,Kota Agung,2947.187,641036,1802,-5.46127,104.7127
+18.07,18,Kabupaten Lampung Timur,kabupaten,Sukadana,3860.546,1122605,1804,-5.17094,105.56329
+18.08,18,Kabupaten Way Kanan,kabupaten,Blambangan Umpu,3522.114,495058,1807,-4.58406,104.54355
+18.09,18,Kabupaten Pesawaran,kabupaten,Gedong Tataan,1286.843,501047,1809,-5.46584,105.11209
+18.10,18,Kabupaten Pringsewu,kabupaten,Pringsewu,617.192,444834,1810,-5.35319,104.95341
+18.11,18,Kabupaten Mesuji,kabupaten,Mesuji,2200.414,241280,1811,-3.99294,105.37597
+18.12,18,Kabupaten Tulang Bawang Barat,kabupaten,Tulang Bawang Tengah,1257.088,312516,1812,-4.36435,105.11232
+18.13,18,Kabupaten Pesisir Barat,kabupaten,Krui,2937.496,177430,1813,-5.20101,103.96043
+18.71,18,Kota Bandar Lampung,kota,Bandar Lampung,183.719,1077664,1871,-5.41003,105.26154
+18.72,18,Kota Metro,kota,Metro,73.214,182293,1872,-5.12247,105.30455
+19.01,19,Kabupaten Bangka,kabupaten,Sungailiat,3011.435,337755,1901,-1.90855,105.95443
+19.02,19,Kabupaten Belitung,kabupaten,Tanjungpandan,2266.107,192405,1902,-2.7516,107.66098
+19.03,19,Kabupaten Bangka Selatan,kabupaten,Toboali,3595.446,216079,1905,-2.84549,106.32531
+19.04,19,Kabupaten Bangka Tengah,kabupaten,Koba,2253.854,210684,1904,-2.33702,106.15684
+19.05,19,Kabupaten Bangka Barat,kabupaten,Mentok,2853.411,217859,1903,-1.90295,105.49307
+19.06,19,Kabupaten Belitung Timur,kabupaten,Manggar,2585.734,132495,1906,-2.85652,108.07492
+19.71,19,Kota Pangkal Pinang,kota,Pangkal Pinang,104.238,242285,1971,-2.12692,106.11302
+21.01,21,Kabupaten Bintan,kabupaten,Bandar Seri Bentan,1311.868,180404,2102,0.9929,104.54761
+21.02,21,Kabupaten Karimun,kabupaten,Tanjung Balai Karimun,916.331,273946,2101,0.84604,103.43277
+21.03,21,Kabupaten Natuna,kabupaten,Ranai,1978.01,84325,2103,3.75074,108.21044
+21.04,21,Kabupaten Lingga,kabupaten,Daik Lingga,2173.63,101039,2104,-0.21547,104.54454
+21.05,21,Kabupaten Kepulauan Anambas,kabupaten,Tarempa,620.622,50922,2105,3.17927,106.23187
+21.71,21,Kota Batam,kota,Batam,1020.28,1342038,2171,1.06556,103.98607
+21.72,21,Kota Tanjung Pinang,kota,Tanjung Pinang,149.634,239216,2172,0.91639,104.45852
+31.01,31,Kabupaten Administrasi Kepulauan Seribu,kabupaten,P. Seribu,10.951,30334,3101,-5.69998,106.53826
+31.71,31,Kota Administrasi Jakarta Pusat,kota,Tanah Abang,47.565,1057270,3173,-6.18326,106.84036
+31.72,31,Kota Administrasi Jakarta Utara,kota,Tanjung Priok,147.534,1832032,3175,-6.11878,106.88885
+31.73,31,Kota Administrasi Jakarta Barat,kota,Grogol Petamburan,125.0,2556752,3174,-6.15838,106.78616
+31.74,31,Kota Administrasi Jakarta Selatan,kota,Kebayoran Baru,144.942,2331411,3171,-6.24484,106.81744
+31.75,31,Kota Administrasi Jakarta Timur,kota,Cakung,185.538,3230417,3172,-6.22812,106.87942
+32.01,32,Kabupaten Bogor,kabupaten,Cibinong,2991.778,5809790,3201,-6.54408,106.74924
+32.02,32,Kabupaten Sukabumi,kabupaten,Pelabuhan Ratu,4163.824,2868943,3202,-6.94991,106.75179
+32.03,32,Kabupaten Cianjur,kabupaten,Cianjur,3631.969,2638825,3203,-6.96224,107.13401
+32.04,32,Kabupaten Bandung,kabupaten,Soreang,1740.843,3839721,3204,-7.02204,107.66094
+32.05,32,Kabupaten Garut,kabupaten,Garut,3101.132,2851877,3205,-7.22757,107.8823
+32.06,32,Kabupaten Tasikmalaya,kabupaten,Singaparna,2706.972,1996059,3206,-7.40025,108.14383
+32.07,32,Kabupaten Ciamis,kabupaten,Ciamis,1595.936,1297783,3207,-7.28008,108.41216
+32.08,32,Kabupaten Kuningan,kabupaten,Kuningan,1193.449,1239999,3208,-6.98291,108.53085
+32.09,32,Kabupaten Cirebon,kabupaten,Sumber,1073.772,2489046,3209,-6.75525,108.51751
+32.10,32,Kabupaten Majalengka,kabupaten,Majalengka,1331.553,1369569,3210,-6.82182,108.29112
+32.11,32,Kabupaten Sumedang,kabupaten,Sumedang,1566.204,1226660,3211,-6.85566,107.95297
+32.12,32,Kabupaten Indramayu,kabupaten,Indramayu,2076.266,1980080,3212,-6.43512,108.27854
+32.13,32,Kabupaten Subang,kabupaten,Subang,2168.909,1677628,3213,-6.46636,107.75482
+32.14,32,Kabupaten Purwakarta,kabupaten,Purwakarta,993.092,1063932,3214,-6.60686,107.4488
+32.15,32,Kabupaten Karawang,kabupaten,Karawang,1916.056,2612065,3215,-6.2738,107.3654
+32.16,32,Kabupaten Bekasi,kabupaten,Cikarang,1255.001,3387601,3216,-6.23663,107.13652
+32.17,32,Kabupaten Bandung Barat,kabupaten,Ngamprah,1283.439,1911661,3217,-6.86867,107.45161
+32.18,32,Kabupaten Pangandaran,kabupaten,Parigi,1128.122,447272,3218,-7.65301,108.52192
+32.71,32,Kota Bogor,kota,Bogor,111.366,1144108,3271,-6.58655,106.79852
+32.72,32,Kota Sukabumi,kota,Sukabumi,48.314,370096,3272,-6.93569,106.92288
+32.73,32,Kota Bandung,kota,Bandung,166.593,2591763,3273,-6.92784,107.62084
+32.74,32,Kota Cirebon,kota,Cirebon,39.398,356629,3274,-6.72775,108.56231
+32.75,32,Kota Bekasi,kota,Bekasi,213.036,2572209,3275,-6.26438,106.96928
+32.76,32,Kota Depok,kota,Depok,199.906,2010912,3276,-6.3945,106.81125
+32.77,32,Kota Cimahi,kota,Cimahi,42.432,581994,3277,-6.88108,107.54347
+32.78,32,Kota Tasikmalaya,kota,Tasikmalaya,182.964,770839,3278,-7.33713,108.21193
+32.79,32,Kota Banjar,kota,Banjar,131.005,209317,3279,-7.37575,108.56296
+33.01,33,Kabupaten Cilacap,kabupaten,Cilacap,2325.173,2059748,3301,-7.57706,108.9147
+33.02,33,Kabupaten Banyumas,kabupaten,Purwokerto,1391.153,1868446,3302,-7.43931,109.22628
+33.03,33,Kabupaten Purbalingga,kabupaten,Purbalingga,805.757,1057750,3303,-7.35319,109.38034
+33.04,33,Kabupaten Banjarnegara,kabupaten,Banjarnegara,1144.896,1071977,3304,-7.37595,109.68127
+33.05,33,Kabupaten Kebumen,kabupaten,Kebumen,1333.902,1446833,3305,-7.68223,109.63492
+33.06,33,Kabupaten Purworejo,kabupaten,Purworejo,1081.763,809651,3306,-7.73018,109.95354
+33.07,33,Kabupaten Wonosobo,kabupaten,Wonosobo,1011.623,945955,3307,-7.39797,109.911
+33.08,33,Kabupaten Magelang,kabupaten,Mungkid,1129.983,1345662,3308,-7.5022,110.24648
+33.09,33,Kabupaten Boyolali,kabupaten,Boyolali,1096.613,1114070,3309,-7.47136,110.66961
+33.10,33,Kabupaten Klaten,kabupaten,Klaten,701.511,1302648,3310,-7.68577,110.63042
+33.11,33,Kabupaten Sukoharjo,kabupaten,Sukoharjo,493.601,916472,3311,-7.65344,110.80538
+33.12,33,Kabupaten Wonogiri,kabupaten,Wonogiri,1905.823,1057495,3312,-7.8826,111.01812
+33.13,33,Kabupaten Karanganyar,kabupaten,Karanganyar,802.848,953696,3313,-7.59303,111.00124
+33.14,33,Kabupaten Sragen,kabupaten,Sragen,994.573,1023538,3314,-7.40348,110.95344
+33.15,33,Kabupaten Grobogan,kabupaten,Purwodadi,2023.849,1520974,3315,-7.08467,110.86917
+33.16,33,Kabupaten Blora,kabupaten,Blora,1957.289,927961,3316,-7.0078,111.39747
+33.17,33,Kabupaten Rembang,kabupaten,Rembang,1038.32,665501,3317,-6.7459,111.45551
+33.18,33,Kabupaten Pati,kabupaten,Pati,1576.69,1385904,3318,-6.74463,111.06217
+33.19,33,Kabupaten Kudus,kabupaten,Kudus,447.445,877821,3319,-6.80153,110.85079
+33.20,33,Kabupaten Jepara,kabupaten,Jepara,1020.124,1283687,3320,-6.62918,110.72599
+33.21,33,Kabupaten Demak,kabupaten,Demak,970.077,1254204,3321,-6.91046,110.63002
+33.22,33,Kabupaten Semarang,kabupaten,Ungaran,1019.27,1088729,3322,-7.27935,110.4658
+33.23,33,Kabupaten Temanggung,kabupaten,Temanggung,864.834,822880,3323,-7.28384,110.12214
+33.24,33,Kabupaten Kendal,kabupaten,Kendal,1006.174,1094214,3324,-6.97455,110.15244
+33.25,33,Kabupaten Batang,kabupaten,Batang,857.073,855878,3325,-6.98715,109.85148
+33.26,33,Kabupaten Pekalongan,kabupaten,Kajen,892.578,1034241,3326,-6.98378,109.61413
+33.27,33,Kabupaten Pemalang,kabupaten,Pemalang,1135.757,1601007,3327,-6.96356,109.41233
+33.28,33,Kabupaten Tegal,kabupaten,Slawi,983.713,1745278,3328,-6.96815,109.14712
+33.29,33,Kabupaten Brebes,kabupaten,Brebes,1754.77,2066426,3329,-6.95272,108.94477
+33.71,33,Kota Magelang,kota,Magelang,18.558,128709,3371,-7.4779,110.22097
+33.72,33,Kota Surakarta,kota,Surakarta,46.802,589242,3372,-7.56934,110.82458
+33.73,33,Kota Salatiga,kota,Salatiga,54.983,198971,3373,-7.33875,110.50741
+33.74,33,Kota Semarang,kota,Semarang,374.747,1702379,3374,-6.99278,110.41761
+33.75,33,Kota Pekalongan,kota,Pekalongan,46.076,318221,3375,-6.88889,109.67633
+33.76,33,Kota Tegal,kota,Tegal,39.08,294477,3376,-6.87735,109.12154
+34.01,34,Kabupaten Kulon Progo,kabupaten,Wates,576.803,444994,3401,-7.87284,110.16201
+34.02,34,Kabupaten Bantul,kabupaten,Bantul,511.527,980269,3402,-7.90066,110.34432
+34.03,34,Kabupaten Gunungkidul,kabupaten,Wonosari,1475.465,776926,3403,-7.96385,110.60811
+34.04,34,Kabupaten Sleman,kabupaten,Sleman,573.749,1125571,3404,-7.73511,110.36187
+34.71,34,Kota Yogyakarta,kota,Yogyakarta,32.819,415605,3471,-7.79943,110.37365
+35.01,35,Kabupaten Pacitan,kabupaten,Pacitan,1434.818,588718,3501,-8.1711,111.15681
+35.02,35,Kabupaten Ponorogo,kabupaten,Ponorogo,1418.618,979008,3502,-7.89963,111.45833
+35.03,35,Kabupaten Trenggalek,kabupaten,Trenggalek,1249.367,753810,3503,-8.1111,111.67823
+35.04,35,Kabupaten Tulungagung,kabupaten,Tulungagung,1144.856,1139224,3504,-8.11369,111.89071
+35.05,35,Kabupaten Blitar,kabupaten,Kanigoro,1745.383,1261699,3505,-8.10866,112.21203
+35.06,35,Kabupaten Kediri,kabupaten,Kediri,1523.563,1691976,3506,-7.80098,112.0901
+35.07,35,Kabupaten Malang,kabupaten,Kepanjen,3473.747,2734623,3507,-8.10112,112.6487
+35.08,35,Kabupaten Lumajang,kabupaten,Lumajang,1796.489,1116231,3508,-8.12853,113.21033
+35.09,35,Kabupaten Jember,kabupaten,Jember,3314.358,2615874,3509,-8.19147,113.65007
+35.10,35,Kabupaten Banyuwangi,kabupaten,Banyuwangi,3593.849,1791789,3510,-8.2997,114.27814
+35.11,35,Kabupaten Bondowoso,kabupaten,Bondowoso,1554.992,788007,3511,-7.9257,113.85924
+35.12,35,Kabupaten Situbondo,kabupaten,Situbondo,1654.705,691635,3512,-7.73432,113.99188
+35.13,35,Kabupaten Probolinggo,kabupaten,Kraksaan,1725.171,1200931,3513,-7.81247,113.35484
+35.14,35,Kabupaten Pasuruan,kabupaten,Bangil,1493.161,1665922,3514,-7.70547,112.8333
+35.15,35,Kabupaten Sidoarjo,kabupaten,Sidoarjo,724.766,2027874,3515,-7.43924,112.67742
+35.16,35,Kabupaten Mojokerto,kabupaten,Mojokerto,984.38,1156144,3516,-7.52773,112.47636
+35.17,35,Kabupaten Jombang,kabupaten,Jombang,1109.835,1378005,3517,-7.54153,112.2559
+35.18,35,Kabupaten Nganjuk,kabupaten,Nganjuk,1289.067,1152575,3518,-7.612,111.93832
+35.19,35,Kabupaten Madiun,kabupaten,Caruban,1113.627,737875,3519,-7.60779,111.59174
+35.20,35,Kabupaten Magetan,kabupaten,Magetan,706.444,692800,3520,-7.65013,111.39609
+35.21,35,Kabupaten Ngawi,kabupaten,Ngawi,1395.804,907002,3521,-7.46476,111.41041
+35.22,35,Kabupaten Bojonegoro,kabupaten,Bojonegoro,2312.627,1366227,3522,-7.18539,111.89433
+35.23,35,Kabupaten Tuban,kabupaten,Tuban,1973.515,1266396,3523,-6.947,111.92126
+35.24,35,Kabupaten Lamongan,kabupaten,Lamongan,1752.989,1367503,3524,-7.09356,112.32665
+35.25,35,Kabupaten Gresik,kabupaten,Gresik,1264.009,1327497,3525,-7.15795,112.54369
+35.26,35,Kabupaten Bangkalan,kabupaten,Bangkalan,1302.64,1042031,3526,-7.0618,112.89996
+35.27,35,Kabupaten Sampang,kabupaten,Sampang,1229.165,1033926,3527,-7.10226,113.24136
+35.28,35,Kabupaten Pamekasan,kabupaten,Pamekasan,796.241,904965,3528,-7.12132,113.48915
+35.29,35,Kabupaten Sumenep,kabupaten,Sumenep,2083.048,1143002,3529,-7.00582,113.86422
+35.71,35,Kota Kediri,kota,Kediri,67.232,301424,3571,-7.82574,112.01611
+35.72,35,Kota Blitar,kota,Blitar,33.203,161204,3572,-8.10181,112.16588
+35.73,35,Kota Malang,kota,Malang,111.077,889359,3573,-7.97283,112.63473
+35.74,35,Kota Probolinggo,kota,Probolinggo,55.197,243746,3574,-7.77924,113.21295
+35.75,35,Kota Pasuruan,kota,Pasuruan,39.109,213469,3575,-7.64145,112.90578
+35.76,35,Kota Mojokerto,kota,Mojokerto,20.48,142272,3576,-7.4691,112.43688
+35.77,35,Kota Madiun,kota,Madiun,36.126,201733,3577,-7.62791,111.52471
+35.78,35,Kota Surabaya,kota,Surabaya,338.048,3018022,3578,-7.27193,112.73697
+35.79,35,Kota Batu,kota,Batu,194.17,225408,3579,-7.8803,112.54153
+36.01,36,Kabupaten Pandeglang,kabupaten,Pandeglang,2771.488,1437046,3601,-6.39583,105.91248
+36.02,36,Kabupaten Lebak,kabupaten,Rangkasbitung,3312.298,1531564,3602,-6.57621,106.21864
+36.03,36,Kabupaten Tangerang,kabupaten,Tigaraksa,1028.335,3459706,3603,-6.15722,106.52395
+36.04,36,Kabupaten Serang,kabupaten,Ciruas,1471.543,1791795,3604,-6.177,106.23522
+36.71,36,Kota Tangerang,kota,Tangerang,178.347,1957349,3671,-6.19008,106.65707
+36.72,36,Kota Cilegon,kota,Cilegon,162.578,480378,3672,-6.01369,106.03527
+36.73,36,Kota Serang,kota,Serang,266.314,759929,3673,-6.13832,106.17337
+36.74,36,Kota Tangerang Selatan,kota,Ciputat,164.86,1463607,3674,-6.29869,106.70595
+51.01,51,Kabupaten Jembrana,kabupaten,Negara,847.515,330221,5101,-8.3482,114.66112
+51.02,51,Kabupaten Tabanan,kabupaten,Singasana,848.539,478393,5102,-8.48558,115.11207
+51.03,51,Kabupaten Badung,kabupaten,"Mangupura, Kec. Meng",397.395,537739,5103,-8.57471,115.19322
+51.04,51,Kabupaten Gianyar,kabupaten,Gianyar,363.782,504845,5104,-8.5283,115.29841
+51.05,51,Kabupaten Klungkung,kabupaten,Semarapura,312.115,223723,5105,-8.5503,115.42641
+51.06,51,Kabupaten Bangli,kabupaten,Bangli,526.764,260526,5106,-8.2963,115.3379
+51.07,51,Kabupaten Karangasem,kabupaten,Amlapura,838.899,538390,5107,-8.42849,115.55643
+51.08,51,Kabupaten Buleleng,kabupaten,Singaraja,1322.124,828156,5108,-8.18151,115.08191
+51.71,51,Kota Denpasar,kota,Denpasar,125.694,673270,5171,-8.65521,115.22093
+52.01,52,Kabupaten Lombok Barat,kabupaten,Mataram,919.44,762757,5201,-8.62401,116.13533
+52.02,52,Kabupaten Lombok Tengah,kabupaten,Praya,1167.029,1128716,5202,-8.71098,116.29737
+52.03,52,Kabupaten Lombok Timur,kabupaten,Selong,1602.377,1457591,5203,-8.63005,116.50309
+52.04,52,Kabupaten Sumbawa,kabupaten,Sumbawa Besar,6645.723,527715,5204,-8.58282,117.45732
+52.05,52,Kabupaten Dompu,kabupaten,Dompu,2270.36,277837,5205,-8.50357,118.39362
+52.06,52,Kabupaten Bima,kabupaten,Woha,4208.861,543582,5206,-8.54068,118.71143
+52.07,52,Kabupaten Sumbawa Barat,kabupaten,Taliwang,1739.564,156059,5207,-8.74398,116.84611
+52.08,52,Kabupaten Lombok Utara,kabupaten,Tanjung,810.185,269989,5208,-8.32943,116.28266
+52.71,52,Kota Mataram,kota,Mataram,60.063,461936,5271,-8.59118,116.11139
+52.72,52,Kota Bima,kota,Bima,208.389,165113,5272,-8.46531,118.748
+53.01,53,Kabupaten Kupang,kabupaten,Kupang,5130.659,391539,5303,-10.1261,123.81188
+53.02,53,Kabupaten Timor Tengah Selatan,kabupaten,Soe,3931.747,490642,5304,-9.83321,124.46091
+53.03,53,Kabupaten Timor Tengah Utara,kabupaten,Kafemananu,2622.293,276032,5305,-9.437,124.56537
+53.04,53,Kabupaten Belu,kabupaten,Atambua,1126.77,232788,5306,-9.12503,124.94568
+53.05,53,Kabupaten Alor,kabupaten,Kalabahi,2918.753,229730,5307,-8.27258,124.51417
+53.06,53,Kabupaten Flores Timur,kabupaten,Larantuka,1741.064,289881,5309,-8.32075,123.06509
+53.07,53,Kabupaten Sikka,kabupaten,Maumere,1669.713,346614,5310,-8.67444,122.21646
+53.08,53,Kabupaten Ende,kabupaten,Ende,2084.076,283806,5311,-8.76143,121.72291
+53.09,53,Kabupaten Ngada,kabupaten,Bajawa,1736.735,169445,5312,-8.78844,121.00124
+53.10,53,Kabupaten Manggarai,kabupaten,Ruteng,1343.335,349836,5313,-8.58926,120.42714
+53.11,53,Kabupaten Sumba Timur,kabupaten,Waingapu,6975.198,277290,5302,-9.89388,120.27904
+53.12,53,Kabupaten Sumba Barat,kabupaten,Waikabubak,755.836,141760,5301,-9.63768,119.41094
+53.13,53,Kabupaten Lembata,kabupaten,Lewoleba,1263.767,149921,5308,-8.36797,123.49937
+53.14,53,Kabupaten Rote Ndao,kabupaten,Baa,1277.256,154027,5314,-10.77675,123.04487
+53.15,53,Kabupaten Manggarai Barat,kabupaten,Labuan Bajo,3120.028,290688,5315,-8.57271,120.20018
+53.16,53,Kabupaten Nagekeo,kabupaten,Mbay,1397.969,164457,5318,-8.76635,121.24715
+53.17,53,Kabupaten Sumba Tengah,kabupaten,Waibakul,1786.436,92138,5316,-9.53681,119.5887
+53.18,53,Kabupaten Sumba Barat Daya,kabupaten,Tambolaka,1381.943,355022,5317,-9.5466,119.17876
+53.19,53,Kabupaten Manggarai Timur,kabupaten,Borong,2389.499,305268,5319,-8.56118,120.63498
+53.20,53,Kabupaten Sabu Raijua,kabupaten,Sabu Barat,457.14,94860,5320,-10.55326,121.85306
+53.21,53,Kabupaten Malaka,kabupaten,Malaka Tengah,1109.003,210908,5321,-9.58469,124.86946
+53.71,53,Kota Kupang,kota,Kupang,158.885,404120,5371,-10.1739,123.59383
+61.01,61,Kabupaten Sambas,kabupaten,Sambas,5928.221,651246,6101,1.33004,109.20387
+61.02,61,Kabupaten Mempawah,kabupaten,Mempawah,1934.827,314148,6104,0.32955,109.09671
+61.03,61,Kabupaten Sanggau,kabupaten,Sanggau,12452.224,499074,6105,0.16242,110.37717
+61.04,61,Kabupaten Ketapang,kabupaten,Ketapang,30012.023,583541,6106,-1.81309,110.57467
+61.05,61,Kabupaten Sintang,kabupaten,Sintang,22025.788,457204,6107,-0.00837,111.59463
+61.06,61,Kabupaten Kapuas Hulu,kabupaten,Putussibau,31318.246,276988,6108,0.61186,112.3144
+61.07,61,Kabupaten Bengkayang,kabupaten,Bengkayang,5488.322,295966,6102,0.87245,109.56617
+61.08,61,Kabupaten Landak,kabupaten,Ngabang,8430.711,415033,6103,0.52882,109.66512
+61.09,61,Kabupaten Sekadau,kabupaten,Sekadau,5979.044,225494,6109,-0.006,110.97357
+61.10,61,Kabupaten Melawi,kabupaten,Nanga Pinoh,10122.513,217600,6110,-0.45764,111.71646
+61.11,61,Kabupaten Kayong Utara,kabupaten,Sukadane,4108.533,126898,6111,-1.08231,109.89472
+61.12,61,Kabupaten Kubu Raya,kabupaten,Sungai Raya,8549.057,646091,6112,-0.26397,109.40072
+61.71,61,Kota Pontianak,kota,Pontianak,118.209,687031,6171,-0.03219,109.33391
+61.72,61,Kota Singkawang,kota,Singkawang,550.345,249954,6172,0.91077,109.01327
+62.01,62,Kabupaten Kotawaringin Barat,kabupaten,Pangkalan Bun,9475.854,294602,6201,-2.51032,111.7108
+62.02,62,Kabupaten Kotawaringin Timur,kabupaten,Sampit,15541.88,454515,6202,-2.15126,112.77555
+62.03,62,Kabupaten Kapuas,kabupaten,Kuala Kapuas,17033.54,417854,6203,-2.7007,114.42077
+62.04,62,Kabupaten Barito Selatan,kabupaten,Buntok,6267.084,137914,6204,-1.65139,114.90616
+62.05,62,Kabupaten Barito Utara,kabupaten,Muara Teweh,9984.808,159848,6205,-1.04795,115.03526
+62.06,62,Kabupaten Katingan,kabupaten,Kasongan,20380.503,181963,6209,-1.40333,113.14465
+62.07,62,Kabupaten Seruyan,kabupaten,Kuala Pembuang,15211.714,159849,6208,-2.17919,112.16237
+62.08,62,Kabupaten Sukamara,kabupaten,Sukamara,3310.13,67234,6206,-2.44759,111.18199
+62.09,62,Kabupaten Lamandau,kabupaten,Nanga Bulik,7632.394,114257,6207,-1.91845,111.43054
+62.10,62,Kabupaten Gunung Mas,kabupaten,Kuala Kurun,9305.756,134482,6211,-1.17899,113.59918
+62.11,62,Kabupaten Pulang Pisau,kabupaten,Pulang Pisau,9650.158,144663,6210,-2.86205,114.09241
+62.12,62,Kabupaten Murung Raya,kabupaten,Puruk Cahu,23575.328,124291,6213,-0.53141,114.50321
+62.13,62,Kabupaten Barito Timur,kabupaten,Tamiang Layang,3212.515,118665,6212,-1.95623,115.16479
+62.71,62,Kota Palangkaraya,kota,Palangkaraya,2848.699,315153,6271,-2.12479,113.8563
+63.01,63,Kabupaten Tanah Laut,kabupaten,Pelaihari,3841.157,369818,6301,-3.79646,114.77638
+63.02,63,Kabupaten Kotabaru,kabupaten,Kotabaru,9345.91,332787,6302,-3.12434,116.20516
+63.03,63,Kabupaten Banjar,kabupaten,Martapura,4588.37,590393,6303,-3.38422,114.85536
+63.04,63,Kabupaten Barito Kuala,kabupaten,Marabahan,2425.829,329799,6304,-3.13861,114.6068
+63.05,63,Kabupaten Tapin,kabupaten,Rantau,2155.939,202061,6305,-2.95537,115.12919
+63.06,63,Kabupaten Hulu Sungai Selatan,kabupaten,Kandangan,1697.224,239471,6306,-2.76325,115.23399
+63.07,63,Kabupaten Hulu Sungai Tengah,kabupaten,Berabai,1573.538,271505,6307,-2.59591,115.39502
+63.08,63,Kabupaten Hulu Sungai Utara,kabupaten,Amuntai,907.491,238250,6308,-2.43729,115.21955
+63.09,63,Kabupaten Tabalong,kabupaten,Tanjung,3473.069,267787,6309,-2.15923,115.40393
+63.10,63,Kabupaten Tanah Bumbu,kabupaten,Batulicin,4884.861,357221,6310,-3.56296,115.80957
+63.11,63,Kabupaten Balangan,kabupaten,Paringin,1828.513,138950,6311,-2.36247,115.52401
+63.71,63,Kota Banjarmasin,kota,Banjarmasin,98.372,681693,6371,-3.32391,114.59224
+63.72,63,Kota Banjarbaru,kota,Banjarbaru,305.153,285546,6372,-3.46624,114.81719
+64.01,64,Kabupaten Paser,kabupaten,Tana Paser,10780.677,309667,6401,-1.8277,116.16075
+64.02,64,Kabupaten Kutai Kartanegara,kabupaten,Tenggarong,26912.065,806964,6403,-0.34063,116.95195
+64.03,64,Kabupaten Berau,kabupaten,Tanjung Redeb,20999.287,299005,6405,1.89677,117.63485
+64.07,64,Kabupaten Kutai Barat,kabupaten,Sendawar,13611.168,186581,6402,-0.31169,115.78064
+64.08,64,Kabupaten Kutai Timur,kabupaten,Sanggatta,31572.691,448850,6404,0.72199,117.25424
+64.09,64,Kabupaten Penajam Paser Utara,kabupaten,Penajam,3197.199,202067,6409,-1.30813,116.65172
+64.11,64,Kabupaten Mahakam Ulu,kabupaten,Long Bagun,18492.238,39715,6411,0.63555,115.11284
+64.71,64,Kota Balikpapan,kota,Balikpapan,509.45,757418,6471,-1.23462,116.84872
+64.72,64,Kota Samarinda,kota,Samarinda,716.783,881225,6472,-0.503,117.15167
+64.74,64,Kota Bontang,kota,Bontang,160.2,191811,6474,0.13177,117.48996
+65.01,65,Kabupaten Bulungan,kabupaten,Tanjung Selor,13719.983,170239,6502,2.84941,117.18531
+65.02,65,Kabupaten Malinau,kabupaten,Malinau,38901.819,87582,6501,3.20524,116.37797
+65.03,65,Kabupaten Nunukan,kabupaten,Nunukan,13549.868,227460,6504,3.9246,116.44543
+65.04,65,Kabupaten Tana Tidung,kabupaten,Tideng Pale,3481.039,30036,6503,3.56785,116.9581
+65.71,65,Kota Tarakan,kota,Tarakan,248.177,255310,6571,3.30761,117.58835
+71.01,71,Kabupaten Bolaang Mongondow,kabupaten,Lolak,3291.237,257378,7101,0.76133,124.08825
+71.02,71,Kabupaten Minahasa,kabupaten,Tondano,1128.25,330843,7102,1.23072,124.83869
+71.03,71,Kabupaten Kepulauan Sangihe,kabupaten,Tahuna,596.459,135860,7103,3.55733,125.53559
+71.04,71,Kabupaten Kepulauan Talaud,kabupaten,Melongguane,1009.738,100376,7104,4.20487,126.799
+71.05,71,Kabupaten Minahasa Selatan,kabupaten,Amurang,1455.907,243297,7105,1.10881,124.51245
+71.06,71,Kabupaten Minahasa Utara,kabupaten,Air Madidi,992.981,229231,7106,1.58049,124.99944
+71.07,71,Kabupaten Minahasa Tenggara,kabupaten,Ratahan,752.788,121554,7109,1.01933,124.72736
+71.08,71,Kabupaten Bolaang Mongondow Utara,kabupaten,Boroko,1643.863,88002,7107,0.89885,123.36004
+71.09,71,Kabupaten Kep. Siau Tagulandang Biaro,kabupaten,Ondong Siau,215.611,70528,7108,2.68015,125.3897
+71.10,71,Kabupaten Bolaang Mongondow Timur,kabupaten,Tutuyan,859.683,91344,7111,0.71819,124.50343
+71.11,71,Kabupaten Bolaang Mongondow Selatan,kabupaten,Bolaang Uki,1772.832,76105,7110,0.41886,123.97154
+71.71,71,Kota Manado,kota,Manado,161.76,459409,7171,1.4872,124.84495
+71.72,71,Kota Bitung,kota,Bitung,329.363,216026,7172,1.4584,125.1819
+71.73,71,Kota Tomohon,kota,Tomohon,169.064,103812,7173,1.32231,124.82657
+71.74,71,Kota Kotamobagu,kota,Kotamobagu,108.893,121526,7174,0.73018,124.3129
+72.01,72,Kabupaten Banggai,kabupaten,Luwuk,8241.143,377804,7202,-0.89908,122.60857
+72.02,72,Kabupaten Poso,kabupaten,Poso,7544.965,253350,7204,-1.57697,120.65112
+72.03,72,Kabupaten Donggala,kabupaten,Donggala,5122.736,318613,7205,-0.60678,119.81001
+72.04,72,Kabupaten Toli-Toli,kabupaten,Baolan,3695.945,242783,7206,0.88172,120.72196
+72.05,72,Kabupaten Buol,kabupaten,Buol,3719.205,162273,7207,1.06059,121.46644
+72.06,72,Kabupaten Morowali,kabupaten,Bungku,4433.535,198968,7203,-2.73496,122.00425
+72.07,72,Kabupaten Banggai Kepulauan,kabupaten,Salakan,2378.048,130008,7201,-1.40628,123.18994
+72.08,72,Kabupaten Parigi Moutong,kabupaten,Parigi,5800.059,461576,7208,0.28998,120.20685
+72.09,72,Kabupaten Tojo Una Una,kabupaten,Ampana,5565.953,173534,7209,-0.89027,121.65031
+72.10,72,Kabupaten Sigi,kabupaten,Sigi Biromaru,5225.435,273460,7210,-1.11704,119.92911
+72.11,72,Kabupaten Banggai Laut,kabupaten,Banggai,680.306,77830,7211,-1.69973,123.53956
+72.12,72,Kabupaten Morowali Utara,kabupaten,Petasia,8733.733,154004,7212,-1.97902,121.32595
+72.71,72,Kota Palu,kota,Palu,355.92,395291,7271,-0.89048,119.86613
+73.01,73,Kabupaten Kepulauan Selayar,kabupaten,Benteng,1163.383,143096,7301,-6.30364,120.50568
+73.02,73,Kabupaten Bulukumba,kabupaten,Bulukumba,1175.562,480672,7302,-5.44316,120.19979
+73.03,73,Kabupaten Bantaeng,kabupaten,Bantaeng,390.95,217267,7303,-5.52298,119.97791
+73.04,73,Kabupaten Jeneponto,kabupaten,Jeneponto,795.131,423005,7304,-5.60734,119.74296
+73.05,73,Kabupaten Takalar,kabupaten,Takalar,553.206,332863,7305,-5.40232,119.43252
+73.06,73,Kabupaten Gowa,kabupaten,Sunggu Minahasa,1812.988,825369,7306,-5.28388,119.50801
+73.07,73,Kabupaten Sinjai,kabupaten,Sinjai,865.695,276269,7307,-5.19954,120.16263
+73.08,73,Kabupaten Bone,kabupaten,Watampone,4568.033,827372,7311,-4.58857,120.2178
+73.09,73,Kabupaten Maros,kabupaten,Maros,1443.788,414406,7308,-4.99435,119.60682
+73.10,73,Kabupaten Pangkajene dan Kepulauan,kabupaten,Pangkajene,883.553,361791,7309,-4.81295,119.54543
+73.11,73,Kabupaten Barru,kabupaten,Barru,1201.322,196001,7310,-4.42506,119.6642
+73.12,73,Kabupaten Soppeng,kabupaten,Watansoppeng,1385.546,241333,7312,-4.35039,119.91824
+73.13,73,Kabupaten Wajo,kabupaten,Sengkang,2505.492,400699,7313,-4.05802,120.17931
+73.14,73,Kabupaten Sidenreng Rappang,kabupaten,Pangkajene Sidenreng,1935.326,332560,7314,-3.88302,119.82306
+73.15,73,Kabupaten Pinrang,kabupaten,Pinrang,1895.008,423146,7315,-3.73515,119.60328
+73.16,73,Kabupaten Enrekang,kabupaten,Enrekang,1806.816,234470,7316,-3.44382,119.84761
+73.17,73,Kabupaten Luwu,kabupaten,Belopa,2901.696,385361,7317,-3.28512,120.24174
+73.18,73,Kabupaten Tana Toraja,kabupaten,Makale,2043.623,258934,7318,-3.0983,119.80089
+73.22,73,Kabupaten Luwu Utara,kabupaten,Masamba,7422.257,335161,7322,-2.64365,120.35207
+73.24,73,Kabupaten Luwu Timur,kabupaten,Malili,6745.772,323422,7325,-2.55924,120.89092
+73.26,73,Kabupaten Toraja Utara,kabupaten,Rantepao,1289.134,266513,7326,-2.94434,119.89552
+73.71,73,Kota Makassar,kota,Makassar,177.174,1482354,7371,-5.14118,119.42532
+73.72,73,Kota Parepare,kota,Pare Pare,89.626,163314,7372,-4.0134,119.62756
+73.73,73,Kota Palopo,kota,Palopo,272.894,182898,7373,-2.99425,120.18876
+74.01,74,Kabupaten Kolaka,kabupaten,Kolaka,2958.87,257733,7404,-4.17281,121.61218
+74.02,74,Kabupaten Konawe,kabupaten,Unaaha,5352.922,269128,7403,-3.90408,122.14461
+74.03,74,Kabupaten Muna,kabupaten,Raha,1856.91,233470,7402,-4.91193,122.65978
+74.04,74,Kabupaten Buton,kabupaten,Pasar Wajo,1664.982,122024,7401,-5.35932,122.8924
+74.05,74,Kabupaten Konawe Selatan,kabupaten,Andoolo,4234.214,332389,7405,-4.24646,122.32036
+74.06,74,Kabupaten Bombana,kabupaten,Rumbia,3291.922,168055,7406,-4.82615,121.88474
+74.07,74,Kabupaten Wakatobi,kabupaten,Wangi Wangi,450.8,118793,7407,-5.51515,123.7609
+74.08,74,Kabupaten Kolaka Utara,kabupaten,Lasusua,2931.677,143604,7408,-3.2927,121.04551
+74.09,74,Kabupaten Konawe Utara,kabupaten,Wanggudu,4219.214,83449,7410,-3.52784,122.19003
+74.10,74,Kabupaten Buton Utara,kabupaten,Buranga,1752.37,74718,7409,-4.72844,123.00578
+74.11,74,Kabupaten Kolaka Timur,kabupaten,Tirawuta,3992.531,130691,7411,-4.06537,121.86147
+74.12,74,Kabupaten Konawe Kepulauan,kabupaten,Wawonii Barat,704.184,44091,7412,-4.08286,123.10219
+74.13,74,Kabupaten Muna Barat,kabupaten,Sawerigadi,816.717,91571,7413,-4.83365,122.46671
+74.14,74,Kabupaten Buton Tengah,kabupaten,Lakudo,835.562,121745,7414,-5.32977,122.40662
+74.15,74,Kabupaten Buton Selatan,kabupaten,Batauga,516.479,102881,7415,-5.65622,122.63834
+74.71,74,Kota Kendari,kota,Kendari,265.845,366454,7471,-3.9673,122.53015
+74.72,74,Kota Bau Bau,kota,Bau Bau,294.104,163793,7472,-5.46027,122.61742
+75.01,75,Kabupaten Gorontalo,kabupaten,Gorontalo,2160.183,423981,7502,0.61455,122.8673
+75.02,75,Kabupaten Boalemo,kabupaten,Tilamuta,1831.637,152851,7501,0.61519,122.46049
+75.03,75,Kabupaten Bone Bolango,kabupaten,Suwawa,1888.935,174788,7504,0.53573,123.15004
+75.04,75,Kabupaten Pohuwato,kabupaten,Marisa,4370.656,162989,7503,0.52243,121.83297
+75.05,75,Kabupaten Gorontalo Utara,kabupaten,Kwandang,1702.746,131991,7505,0.89403,122.78402
+75.71,75,Kota Gorontalo,kota,Gorontalo,70.825,204360,7571,0.5499,123.05509
+76.01,76,Kabupaten Pasangkayu,kabupaten,Pasangkayu,2901.704,183376,7605,-1.43447,119.40621
+76.02,76,Kabupaten Mamuju,kabupaten,Mamuju,4942.041,288382,7604,-2.56512,119.14243
+76.03,76,Kabupaten Mamasa,kabupaten,Mamasa,3016.13,167611,7603,-2.97455,119.27897
+76.04,76,Kabupaten Polewali Mandar,kabupaten,Polewali,2074.191,492339,7602,-3.40402,119.16086
+76.05,76,Kabupaten Majene,kabupaten,Majene,900.525,190223,7601,-3.32878,118.87959
+76.06,76,Kabupaten Mamuju Tengah,kabupaten,Tobadak,2756.076,144810,7606,-2.06909,119.2814
+81.01,81,Kabupaten Maluku Tengah,kabupaten,Masohi,8253.421,432361,8103,-3.27653,129.03501
+81.02,81,Kabupaten Maluku Tenggara,kabupaten,"Langgur, Kec. Kei Keci",1016.082,129169,8102,-5.68307,132.95225
+81.03,81,Kabupaten Kepulauan Tanimbar,kabupaten,Saumlaki,4427.811,132337,8101,-7.63506,131.47798
+81.04,81,Kabupaten Buru,kabupaten,Namlea,4914.066,142347,8104,-3.28749,126.9263
+81.05,81,Kabupaten Seram Bagian Timur,kabupaten,Dataran Hunimoa,5725.513,140972,8107,-3.75305,130.82274
+81.06,81,Kabupaten Seram Bagian Barat,kabupaten,Dataran Hunipopu,5014.238,217389,8106,-3.16789,128.49026
+81.07,81,Kabupaten Kepulauan Aru,kabupaten,Dobo,8090.792,112531,8105,-6.19623,134.42952
+81.08,81,Kabupaten Maluku Barat Daya,kabupaten,Tiakur,4542.633,97020,8108,-8.16966,128.69612
+81.09,81,Kabupaten Buru Selatan,kabupaten,Namrole,3677.854,81329,8109,-3.68309,126.55523
+81.71,81,Kota Ambon,kota,Ambon,236.713,359661,8171,-3.69482,128.1928
+81.72,81,Kota Tual,kota,Tual,234.709,90470,8172,-5.56501,132.33468
+82.01,82,Kabupaten Halmahera Barat,kabupaten,Jailolo,2237.391,139764,8201,1.22541,127.54547
+82.02,82,Kabupaten Halmahera Tengah,kabupaten,Weda,2272.261,106500,8202,0.45205,128.42509
+82.03,82,Kabupaten Halmahera Utara,kabupaten,Tobelo,3402.937,206233,8205,1.6466,127.86761
+82.04,82,Kabupaten Halmahera Selatan,kabupaten,Labuha,8102.0,258564,8204,-0.5527,127.47855
+82.05,82,Kabupaten Kepulauan Sula,kabupaten,Sanana,1777.021,100635,8203,-2.00531,125.93553
+82.06,82,Kabupaten Halmahera Timur,kabupaten,Maba,6487.633,100473,8206,1.04476,128.18104
+82.07,82,Kabupaten Pulau Morotai,kabupaten,Morotai Selatan,2337.256,82913,8207,2.22268,128.38953
+82.08,82,Kabupaten Pulau Taliabu,kabupaten,Taliabu Barat,2984.011,66361,8208,-1.85725,124.68631
+82.71,82,Kota Ternate,kota,Ternate,162.04,210836,8271,0.79151,127.37658
+82.72,82,Kota Tidore Kepulauan,kota,Kota Tidore Kepulauan,1703.427,121952,8272,0.70495,127.55181
+91.03,91,Kabupaten Jayapura,kabupaten,Jayapura,14081.935,203772,9403,-2.59041,140.2375
+91.05,91,Kabupaten Kepulauan Yapen,kabupaten,Serui,2425.374,116214,9408,-1.82656,136.24627
+91.06,91,Kabupaten Biak Numfor,kabupaten,Biak,2258.863,150318,9409,-1.07071,135.98334
+91.10,91,Kabupaten Sarmi,kabupaten,Sarmi,14068.312,45084,9419,-2.06294,138.79499
+91.11,91,Kabupaten Keerom,kabupaten,Waris,9526.315,74332,9420,-3.0404,140.80501
+91.15,91,Kabupaten Waropen,kabupaten,Botawa,10781.037,38840,9426,-2.3998,136.6252
+91.19,91,Kabupaten Supiori,kabupaten,Sorendiweri,660.681,27965,9427,-0.7308,135.60066
+91.20,91,Kabupaten Mamberamo Raya,kabupaten,Burmeso,26745.359,41036,9428,-2.22066,137.76767
+91.71,91,Kota Jayapura,kota,Jayapura,835.439,404799,9471,-2.57972,140.70742
+92.02,92,Kabupaten Manokwari,kabupaten,Manokwari,2764.187,205212,9105,-0.93263,133.98138
+92.03,92,Kabupaten Fak Fak,kabupaten,Fak Fak,9735.003,93997,9101,-2.81937,132.37004
+92.06,92,Kabupaten Teluk Bintuni,kabupaten,Bintuni,19946.579,84205,9104,-2.03071,133.28323
+92.07,92,Kabupaten Teluk Wondama,kabupaten,Rasiei,4847.951,47494,9103,-2.54312,134.38159
+92.08,92,Kabupaten Kaimana,kabupaten,Kaimana,17878.913,64938,9102,-3.34372,133.76734
+92.11,92,Kabupaten Manokwari Selatan,kabupaten,Ransiki,1837.146,39026,9111,-1.47139,134.07999
+92.12,92,Kabupaten Pegunungan Arfak,kabupaten,Anggi,3298.811,41383,9112,-1.26322,133.87322
+93.01,93,Kabupaten Merauke,kabupaten,Merauke,45016.452,255168,9501,-8.13443,140.37245
+93.02,93,Kabupaten Boven Digoel,kabupaten,Tanah Merah,23558.272,71997,9502,-5.82791,140.39758
+93.03,93,Kabupaten Mappi,kabupaten,Kepi,24265.584,114153,9503,-6.40363,139.40406
+93.04,93,Kabupaten Asmat,kabupaten,Agats,25018.661,120902,9504,-5.51844,138.50368
+94.01,94,Kabupaten Nabire,kabupaten,Nabire,11801.987,179174,9604,-3.37123,135.55883
+94.02,94,Kabupaten Puncak Jaya,kabupaten,Kota Mulia,5986.19,220393,9608,-3.69557,138.03839
+94.03,94,Kabupaten Paniai,kabupaten,Enarotali,5306.871,125763,9605,-3.869,136.39432
+94.04,94,Kabupaten Mimika,kabupaten,Timika,18309.723,318679,9601,-4.48977,136.88712
+94.05,94,Kabupaten Puncak,kabupaten,Ilaga,7701.031,178072,9607,-3.85572,137.64955
+94.06,94,Kabupaten Dogiyai,kabupaten,Kigamani,3792.928,116706,9602,-4.02457,136.01318
+94.07,94,Kabupaten Intan Jaya,kabupaten,Sugapa,5334.445,137696,9606,-3.69347,136.87574
+94.08,94,Kabupaten Deiyai,kabupaten,Tigi,2846.412,92629,9603,-4.05731,136.27254
+95.01,95,Kabupaten Jayawijaya,kabupaten,Wamena,2629.01,276288,9702,-4.01663,138.8668
+95.02,95,Kabupaten Pegunungan Bintang,kabupaten,Oksibil,13751.915,114581,9708,-4.64204,140.56208
+95.03,95,Kabupaten Yahukimo,kabupaten,Sumohai,16365.938,356021,9707,-4.39944,139.38304
+95.04,95,Kabupaten Tolikara,kabupaten,Karubaga,4285.333,252031,9704,-3.67791,138.46904
+95.05,95,Kabupaten Mamberamo Tengah,kabupaten,Kobakma,4101.486,50128,9705,-3.71485,138.91438
+95.06,95,Kabupaten Yalimo,kabupaten,Elelim,3148.308,105374,9706,-3.8712,139.31531
+95.07,95,Kabupaten Lanny Jaya,kabupaten,Tiom,2339.775,203922,9703,-3.92009,138.51206
+95.08,95,Kabupaten Nduga,kabupaten,Kenyam,5886.891,112173,9701,-4.2777,138.3622
+96.01,96,Kabupaten Sorong,kabupaten,Sorong,7565.039,129669,9202,-1.18033,131.53798
+96.02,96,Kabupaten Sorong Selatan,kabupaten,Teminabuan,6559.597,56979,9203,-1.54122,132.11207
+96.03,96,Kabupaten Raja Ampat,kabupaten,Waisai,7425.239,72865,9201,-0.7898,130.7095
+96.04,96,Kabupaten Tambrauw,kabupaten,Fef,11961.745,31041,9205,-0.73033,132.75853
+96.05,96,Kabupaten Maybrat,kabupaten,Aifat,5385.679,46604,9204,-1.29931,132.34185
+96.71,96,Kota Sorong,kota,Sorong,205.759,286028,9271,-0.87644,131.27718
