@@ -2,8 +2,8 @@
 export const DENSITY_STEPS = [25, 100, 250, 1000, 5000, 15000];
 
 const COLORS = {
-  light: ['#fbe9dc', '#f7cfb0', '#f0ae7c', '#e48a4a', '#cc6420', '#ad4706', '#7f2d04'],
-  dark: ['#2e231c', '#4a3020', '#6f4224', '#9c5a2a', '#cb7836', '#eba066', '#fbd3b0'],
+  light: ['#e2e5f3', '#c2c8e6', '#9ea7d6', '#7883c4', '#5462b0', '#36448f', '#1f2863'],
+  dark: ['#262a40', '#323963', '#434f8a', '#5a69b3', '#7b89d2', '#a5b0ea', '#d5dbfb'],
 };
 const UNKNOWN = { light: '#d8d4ca', dark: '#3a3b3f' };
 

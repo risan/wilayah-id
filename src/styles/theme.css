@@ -1,6 +1,0 @@
-/* The colours of this site only. The selector is repeated to win from the dark tokens of global.css. */
-:root:root:root {
-  --accent: light-dark(#b93e0b, #f59a52);
-  --accent-strong: light-dark(#8f2f07, #fbc08f);
-  --accent-wash: light-dark(#fbe6d8, #3a2416);
-}

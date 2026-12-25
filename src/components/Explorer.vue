@@ -173,7 +173,7 @@ const rows = computed(() =>
     href: hrefOf(region.code),
     place: region.parents.join(', '),
     kind: region.kind ? labels.kinds[region.kind] : '–',
-    tone: TONES[region.kind] ?? 'protected',
+    tone: TONES[region.kind] ?? 'bond',
     villages: formatNumber(region.villages, locale),
     area: formatNumber(region.area, locale, region.level === 'island' ? 4 : 0),
     population: formatNumber(region.population, locale),

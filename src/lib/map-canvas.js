@@ -19,7 +19,7 @@ const INK = {
     outline: '#a29c91',
     text: '#1b1a17',
     halo: '#fbfaf7',
-    select: '#1f3fbf',
+    select: '#c4501b',
   },
   dark: {
     land: '#1f2023',
@@ -28,7 +28,7 @@ const INK = {
     outline: '#605c55',
     text: '#ebe8e1',
     halo: '#121315',
-    select: '#8fb0ff',
+    select: '#f39550',
   },
 };
 // Our regions have their own names and borders, and buildings hide the colours.
