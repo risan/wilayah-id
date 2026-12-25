@@ -4,7 +4,7 @@ import { feature, merge } from 'topojson-client';
 import { codeLevel } from './regions.js';
 
 // How many characters of a code name the regions one level below it.
-const CHILD_LENGTH = { '': 2, province: 5, regency: 8, district: 13 };
+export const CHILD_LENGTH = { 0: 2, 2: 5, 5: 8, 8: 13 };
 
 const objectOf = (topology) => Object.values(topology.objects)[0];
 
@@ -22,47 +22,50 @@ function join(topology, length, prefix) {
   }));
 }
 
-// The regions one level below `code`: provinces for an empty code, and the villages of its district for a village.
-// `country` has the regencies, and `regency` the villages of the regency around the code.
-export function childShapes(code, country, regency) {
+// The region that the map shows the inside of. A village and an island have nothing inside, so theirs is the one around
+// them. Some islands only have a province: 35.00.40001 is in 35.
+export function containerOf(code) {
   const level = codeLevel(code);
 
   if (level === 'village') {
-    return childShapes(code.slice(0, 8), country, regency);
+    return code.slice(0, 8);
   }
 
-  if (level === 'island') {
-    const parent = code.slice(0, 5);
+  return level === 'island' ? code.slice(0, 5).replace(/\.00$/, '') : code;
+}
 
-    return childShapes(parent.endsWith('.00') ? code.slice(0, 2) : parent, country, regency);
-  }
+// The regions one level below the container of `code`: provinces for an empty code, and the villages of its district
+// for a village.
+// `country` has the regencies, and `regency` the villages of the regency around the code.
+export function childShapes(code, country, regency) {
+  const container = containerOf(code);
+  const prefix = container ? `${container}.` : '';
 
-  const prefix = code ? `${code}.` : '';
-
-  return join(code.length < 5 ? country : regency, CHILD_LENGTH[code ? level : ''], prefix);
+  return join(container.length < 5 ? country : regency, CHILD_LENGTH[container.length], prefix);
 }
 
 // The regions around the children, so that the reader can go to a neighbour. Next to the villages and districts, the
 // regencies and provinces are too rough to draw a line around.
 export function contextShapes(code, country, regency) {
+  const container = containerOf(code);
+  const isOutside = ({ properties }) => !container.startsWith(properties.code);
   const around = [];
-  const rough = code.length >= 5;
 
-  if (code.length >= 2) {
-    around.push(...join(country, 2, '').filter(({ properties }) => !code.startsWith(properties.code)));
+  if (container.length >= 2) {
+    around.push(...join(country, 2, '').filter(isOutside));
   }
 
-  if (code.length >= 5) {
-    around.push(...join(country, 5, code.slice(0, 2)).filter(({ properties }) => !code.startsWith(properties.code)));
+  if (container.length >= 5) {
+    around.push(...join(country, 5, container.slice(0, 2)).filter(isOutside));
   }
 
-  if (['district', 'village'].includes(codeLevel(code))) {
-    around.push(...join(regency, 8, '').filter(({ properties }) => !code.startsWith(properties.code)));
+  if (container.length >= 8) {
+    around.push(...join(regency, 8, '').filter(isOutside));
   }
 
   return around.map((shape) => ({
     ...shape,
-    properties: { ...shape.properties, rough: rough && shape.properties.code.length < 8 },
+    properties: { ...shape.properties, rough: container.length >= 5 && shape.properties.code.length < 8 },
   }));
 }
 

@@ -71,6 +71,12 @@ test('the map shows the neighbours, and never the selected region twice', () => 
   assert.deepEqual(codes(contextShapes('31', country)), ['32']);
   assert.deepEqual(codes(contextShapes('31.71', country, regency)), ['32', '31.72']);
 
+  // This island only has a province, so the map shows the regencies of 31.
+  assert.deepEqual(
+    contextShapes('31.00.40001', country).map(({ properties }) => properties),
+    [{ code: '32', rough: false }],
+  );
+
   const around = contextShapes('31.71.01.1001', country, regency);
 
   assert.deepEqual(codes(around), ['32', '31.72', '31.71.02']);

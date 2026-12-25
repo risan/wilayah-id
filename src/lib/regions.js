@@ -6,13 +6,15 @@ export const ISLAND_GROUPS = ['1', '3', '5', '6', '7', '8', '9'];
 export const groupOf = (code) => (code[0] === '2' ? '1' : code[0]);
 
 // 32 is a province, 32.73 a regency, 32.73.02 a district, 32.73.02.1004 a village and 32.73.40001 an island.
-export function codeLevel(code) {
-  if (/^\d\d\.\d\d\.\d{5}$/.test(code)) {
-    return 'island';
-  }
+const CODE_FORMATS = {
+  province: /^\d\d$/,
+  regency: /^\d\d\.\d\d$/,
+  district: /^\d\d\.\d\d\.\d\d$/,
+  village: /^\d\d\.\d\d\.\d\d\.[123]\d{3}$/,
+  island: /^\d\d\.\d\d\.4\d{4}$/,
+};
 
-  return { 2: 'province', 5: 'regency', 8: 'district', 13: 'village' }[code.length];
-}
+export const codeLevel = (code) => LEVELS.find((level) => CODE_FORMATS[level].test(code));
 
 const VILLAGE_KINDS = { 1: 'kelurahan', 2: 'desa', 3: 'desa_adat' };
 

@@ -57,7 +57,12 @@ def split_provinces(folder):
     names = points.by_name(regions)
     files, seen = {}, set()
 
-    for path in sorted((RAW / 'borders').glob('*.json')):
+    pages = sorted((RAW / 'borders').glob('*.json'))
+
+    if not pages:
+        raise RuntimeError('raw/borders/ is empty. Run pipeline/fetch.py first.')
+
+    for path in pages:
         for feature in read_json(path):
             code = points.find_code(feature['attributes'], regions, names)
 
@@ -86,10 +91,13 @@ def split_provinces(folder):
 
 
 def mapshaper(*arguments):
-    subprocess.run([MAPSHAPER, *map(str, arguments)], check=True, capture_output=True, text=True)
+    result = subprocess.run([MAPSHAPER, *map(str, arguments)], capture_output=True, text=True)
+
+    if result.returncode:
+        raise RuntimeError(result.stderr)
 
 
-def build_province(folder, province):
+def build_province(folder, output, province):
     """Join the shapes of a village, and write its regencies twice: with all villages, and as one shape each."""
     mapshaper(
         folder / f'{province}.ndjson',
@@ -102,23 +110,20 @@ def build_province(folder, province):
         '-simplify', f'interval={VILLAGE_DETAIL}', 'keep-shapes', 'target=1',
         '-split', 'r',
         '-each', 'delete this.properties.r', 'target=*',
-        '-o', BORDERS, 'format=topojson', 'extension=json', 'singles', 'quantization=20000', 'target=*',
+        '-o', output, 'format=topojson', 'extension=json', 'singles', 'quantization=20000', 'target=*',
     )
 
 
 def main():
-    if BORDERS.exists():
-        shutil.rmtree(BORDERS)
-
-    BORDERS.mkdir()
-
     with tempfile.TemporaryDirectory(dir=RAW) as name:
         folder = Path(name)
+        output = folder / 'output'
+        output.mkdir()
         provinces, seen = split_provinces(folder)
         print(f'{len(seen)} villages with a shape', flush=True)
 
         with ThreadPoolExecutor(2) as pool:
-            list(pool.map(lambda province: build_province(folder, province), provinces))
+            list(pool.map(lambda province: build_province(folder, output, province), provinces))
 
         mapshaper(
             '-i', *(folder / f'regencies-{province}.geojson' for province in provinces), 'combine-files',
@@ -127,8 +132,12 @@ def main():
             '-simplify', f'interval={REGENCY_DETAIL}', 'keep-shapes',
             '-filter-islands', 'min-area=1km2', 'keep-shapes',
             '-rename-fields', 'c=r',
-            '-o', BORDERS / 'regencies.json', 'format=topojson', 'quantization=50000',
+            '-o', output / 'regencies.json', 'format=topojson', 'quantization=50000',
         )
+
+        # Only a complete result replaces the files that are there.
+        shutil.rmtree(BORDERS, ignore_errors=True)
+        shutil.move(output, BORDERS)
 
 
 if __name__ == '__main__':

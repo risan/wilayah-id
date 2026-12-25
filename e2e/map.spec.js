@@ -62,6 +62,93 @@ test('a phone shows the map above the list, and nothing is wider than the screen
 });
 
 test('an unknown code shows the country', async ({ page }) => {
-  await page.goto('/?kode=99.99');
-  await expect(heading(page)).toHaveText('Peta wilayah Indonesia');
+  // The last ones have a correct form, so only the files of the regency tell that they do not exist.
+  for (const code of ['99.99', '32.00', '32.00.01.1001', '32.73abc', '32.73.99', '32.73.02.1999', '32.73.40001']) {
+    await page.goto(`/?kode=${code}`);
+    await expect(heading(page), code).toHaveText('Peta wilayah Indonesia');
+    await expect(page.locator('.region-list li'), code).toHaveCount(38);
+    await expect(page.getByRole('alert'), code).toHaveCount(0);
+  }
+});
+
+test('an island without a regency, and one smaller than a hectare', async ({ page }) => {
+  await page.goto('/?kode=35.00.40001');
+  await expect(heading(page)).toHaveText('Pulau Madura');
+  await expect(page.locator('.region-list li')).toHaveCount(38);
+  await page.goto('/?kode=11.01.40001');
+  await expect(page.locator('.facts')).toContainText('0,0006');
+});
+
+test('the same region again adds no step to the history', async ({ page }) => {
+  await page.goto('/?kode=32.73.02');
+  await page.getByRole('link', { name: /^Dago/ }).click();
+  await page.getByRole('link', { name: /^Dago/ }).click();
+  await page.goBack();
+  await expect(heading(page)).toHaveText('Coblong');
+});
+
+test('the list and the search work without WebGL', async ({ page }) => {
+  await page.addInitScript(() => {
+    HTMLCanvasElement.prototype.getContext = () => null;
+  });
+  await page.goto('/');
+  await expect(page.locator('.map-message')).toBeVisible();
+  await page.getByRole('link', { name: /^Jawa Barat/ }).click();
+  await expect(heading(page)).toHaveText('Jawa Barat');
+  await page.locator('#q').fill('40135');
+  await page.getByRole('option').first().click();
+  await expect(heading(page)).toHaveText('Dago');
+});
+
+test('a base map that never answers does not keep the map empty', async ({ page }) => {
+  await page.route('https://tiles.openfreemap.org/**', () => {});
+  await page.goto('/?kode=51');
+  await expect(page.locator('.maplibregl-canvas')).toBeVisible({ timeout: 8000 });
+});
+
+test('a failed download can be tried again, and each file is asked for once', async ({ page }) => {
+  const asked = [];
+
+  page.on('request', (request) => asked.push(new URL(request.url()).pathname));
+  await page.goto('/?kode=32.73');
+  await expect(page.locator('.region-list li')).toHaveCount(30);
+  expect(asked.filter((path) => path.startsWith('/api/borders/')).sort()).toEqual([
+    '/api/borders/32.73.json',
+    '/api/borders/regencies.json',
+  ]);
+
+  await page.route('**/api/borders/32.04.json', (route) => route.abort());
+  await page.goto('/?kode=32.04');
+  await expect(page.getByRole('alert')).toContainText('Data tidak dapat dimuat.');
+  await page.unroute('**/api/borders/32.04.json');
+  await page.getByRole('button', { name: 'Coba lagi' }).click();
+  await expect(page.locator('.region-list li')).toHaveCount(31);
+});
+
+test('a search says when its data did not load, also when only one file failed', async ({ page }) => {
+  await page.route('**/explorer/villages.json', (route) => route.abort());
+  await page.goto('/');
+  await page.locator('#q').fill('40135');
+  await expect(page.locator('.search-menu')).toContainText('Data tidak dapat dimuat.');
+  await page.unroute('**/explorer/villages.json');
+  await page.locator('.search-menu').getByRole('button', { name: 'Coba lagi' }).click();
+  await expect(page.getByRole('option').first()).toContainText('40135');
+});
+
+test('the tip of a region near the bottom stays inside the map', async ({ page }) => {
+  await page.goto('/?kode=51');
+  await expect(heading(page)).toHaveText('Bali');
+  const tip = page.locator('.map-tip');
+  const box = await page.locator('.map-view').boundingBox();
+
+  // Zoomed in, Bali fills the map.
+  await expect(async () => {
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await page.mouse.wheel(0, -400);
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height - 40);
+    await expect(tip).toBeVisible({ timeout: 500 });
+  }).toPass();
+  const { y, height } = await tip.boundingBox();
+
+  expect(y + height).toBeLessThanOrEqual(box.y + box.height);
 });

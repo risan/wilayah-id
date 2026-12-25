@@ -71,12 +71,14 @@ export function formerCodes(code) {
   const steps = loadTable('code-changes').filter((change) => change.change === 'recoded');
   const found = [];
   let current = code;
+  let decree = null;
 
-  // The file starts with the oldest decree.
+  // The file starts with the oldest decree. One decree can swap two codes, so it counts once.
   for (const step of steps.toReversed()) {
-    if (step.new_code === current) {
+    if (step.new_code === current && step.decree !== decree) {
       found.push({ code: step.old_code, decree: step.decree });
       current = step.old_code;
+      decree = step.decree;
     }
   }
 

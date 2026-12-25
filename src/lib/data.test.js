@@ -29,4 +29,6 @@ test('a sum with an unknown village is unknown', () => {
 test('a moved regency knows its former code', () => {
   assert.equal(formerCodes('96.01')[0].code, '92.01');
   assert.deepEqual(formerCodes('11.01'), []);
+  // This decree swapped two districts.
+  assert.deepEqual(formerCodes('74.08.13'), [{ code: '74.08.15', decree: 'Permendagri 137/2017' }]);
 });

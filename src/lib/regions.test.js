@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { searchRegions, unpackBase, unpackIslands, unpackVillages } from './regions.js';
+import { codeLevel, searchRegions, unpackBase, unpackIslands, unpackVillages } from './regions.js';
 import { pageHref } from './use-regions.js';
 
 const base = unpackBase({
@@ -92,4 +92,14 @@ test('a region opens its own page, or its row on the page of its regency', () =>
   assert.equal(pageHref('31.71', '/en/kode/'), '/en/kode/31.71/');
   assert.equal(pageHref('31.71.06.1001', '/kode/'), '/kode/31.71/#31.71.06.1001');
   assert.equal(pageHref('32.00.40001', '/kode/'), '/kode/32/#32.00.40001');
+});
+
+test('only a complete code has a level', () => {
+  const codes = ['32', '32.73', '32.73.02', '32.73.02.1004', '32.73.40001', '35.00.40001'];
+
+  assert.deepEqual(codes.map(codeLevel), ['province', 'regency', 'district', 'village', 'island', 'island']);
+
+  for (const code of ['', '3', '32.7', '32.73abc', '32.73.02.9999', '32.73.99999', '3273', '32.73.02.']) {
+    assert.equal(codeLevel(code), undefined, code);
+  }
 });

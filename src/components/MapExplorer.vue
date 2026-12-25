@@ -5,7 +5,7 @@ import { DENSITY_STEPS, densityColors, densityOf } from '../lib/density.js';
 import { formatCompact, formatNumber } from '../lib/format.js';
 import { regencyRegions } from '../lib/regency-regions.js';
 import { codeLevel } from '../lib/regions.js';
-import { boundsOf, childShapes, contextShapes } from '../lib/shapes.js';
+import { boundsOf, childShapes, CHILD_LENGTH, containerOf, contextShapes } from '../lib/shapes.js';
 import { pageHref, useRegions } from '../lib/use-regions.js';
 
 const { packed, labels } = defineProps({
@@ -14,7 +14,7 @@ const { packed, labels } = defineProps({
 });
 
 const { locale } = labels;
-const { base, failed: searchFailed, regions, isReady, loadAll, search, suggest } = useRegions(packed, labels);
+const { base, regions, isSearchReady, hasSearchFailed, loadAll, search, suggest } = useRegions(packed, labels);
 const baseByCode = new Map(base.map((region) => [region.code, region]));
 
 // The code of the selected region, or an empty text for the whole country.
@@ -30,6 +30,8 @@ const country = shallowRef(null);
 const regencies = shallowRef({});
 const islands = shallowRef({});
 let map = null;
+// The files that were asked for: { path: promise }.
+const files = {};
 
 const level = computed(() => (code.value ? codeLevel(code.value) : 'country'));
 const regencyCode = computed(() =>
@@ -47,19 +49,13 @@ const byCode = computed(
 const selected = computed(() => byCode.value.get(code.value));
 const isLoading = computed(() => Boolean(code.value) && !selected.value && !failed.value);
 
-// The region that the list and the map show the inside of. A village and an island have nothing inside.
-const parent = computed(() => {
-  if (level.value === 'village') {
-    return code.value.slice(0, 8);
-  }
-
-  return level.value === 'island' ? regencyCode.value || code.value.slice(0, 2) : code.value;
-});
+// The region that the list and the map show the inside of.
+const parent = computed(() => containerOf(code.value));
 const children = computed(() => {
   const list = [...byCode.value.values()].filter(
     (region) =>
       region.level !== 'island' &&
-      region.code.length === { 0: 2, 2: 5, 5: 8, 8: 13 }[parent.value.length] &&
+      region.code.length === CHILD_LENGTH[parent.value.length] &&
       region.code.startsWith(parent.value),
   );
 
@@ -75,7 +71,6 @@ const crumbs = computed(() => {
 });
 
 const matches = computed(() => (query.value.trim() ? suggest(search(regions.value, query.value)) : []));
-const isSearchLoading = computed(() => !searchFailed.value && !(isReady('village') && isReady('island')));
 
 const hrefOf = (target) => pageHref(target, labels.hrefBase);
 const number = (value) => formatNumber(value, locale);
@@ -84,6 +79,8 @@ const density = (region) => {
 
   return value === null ? '–' : labels.perKm2.replace('{value}', number(Math.round(value)));
 };
+// Many islands are smaller than 0.01 km².
+const areaDigits = ({ level, area }) => (level === 'island' ? 4 : area < 100 ? 2 : 0);
 const facts = computed(() => {
   const region = selected.value;
 
@@ -98,15 +95,19 @@ const facts = computed(() => {
     region.level !== 'island' && [labels.columns.population, number(region.population)],
     region.level !== 'island' && [labels.density, density(region)],
     region.villages && [labels.columns.villages, number(region.villages)],
-    [labels.columns.area, formatNumber(region.area, locale, region.area < 100 ? 2 : 0)],
+    [labels.columns.area, formatNumber(region.area, locale, areaDigits(region))],
   ].filter(Boolean);
 });
 const legend = computed(() =>
   densityColors(theme.value).map((color, index) => ({ color, from: index ? DENSITY_STEPS[index - 1] : 0 })),
 );
 
-async function fetchJson(path) {
+async function fetchJson(path, missing) {
   const response = await fetch(path);
+
+  if (response.status === 404 && missing) {
+    return missing;
+  }
 
   if (!response.ok) {
     throw new Error(`${path}: ${response.status}`);
@@ -115,8 +116,20 @@ async function fetchJson(path) {
   return response.json();
 }
 
+// After a failure, the next call tries again.
+function fetchOnce(path, missing) {
+  files[path] ??= fetchJson(path, missing).catch((error) => {
+    delete files[path];
+
+    throw error;
+  });
+
+  return files[path];
+}
+
 // Loads what the selected region needs. Files that are already there are kept.
 async function loadSelected() {
+  const asked = code.value;
   const target = regencyCode.value;
   const group = code.value.slice(0, 5);
 
@@ -125,11 +138,11 @@ async function loadSelected() {
   try {
     await Promise.all([
       (async () => {
-        country.value ??= await fetchJson('/api/borders/regencies.json');
+        country.value ??= await fetchOnce('/api/borders/regencies.json');
       })(),
       (async () => {
         if (target && !regencies.value[target]) {
-          const topology = await fetchJson(`/api/borders/${target}.json`);
+          const topology = await fetchOnce(`/api/borders/${target}.json`);
 
           regencies.value = {
             ...regencies.value,
@@ -139,7 +152,8 @@ async function loadSelected() {
       })(),
       (async () => {
         if (level.value === 'island' && !islands.value[group]) {
-          const list = await fetchJson(`/api/islands/${group}.json`);
+          // A regency without islands has no file.
+          const list = await fetchOnce(`/api/islands/${group}.json`, []);
           const parents = [baseByCode.get(group), baseByCode.get(group.slice(0, 2))].filter(Boolean);
 
           islands.value = {
@@ -160,7 +174,18 @@ async function loadSelected() {
     ]);
   } catch (error) {
     console.warn(error);
-    failed.value = true;
+
+    // The reader can be in another region by now.
+    if (code.value === asked) {
+      failed.value = true;
+    }
+
+    return;
+  }
+
+  // The address had a code that does not exist.
+  if (code.value === asked && asked && !selected.value) {
+    select('', { isBack: true });
   }
 }
 
@@ -175,7 +200,9 @@ function aroundIsland({ point: [lng, lat], area }) {
 }
 
 function show() {
-  if (!map || !country.value || (regencyCode.value && !regency.value)) {
+  const isIslandMissing = level.value === 'island' && !selected.value;
+
+  if (!map || !country.value || (regencyCode.value && !regency.value) || isIslandMissing) {
     return;
   }
 
@@ -189,8 +216,9 @@ function show() {
   const region = selected.value;
   const own = shapes.filter(({ properties }) => properties.code === code.value);
   const point = level.value === 'island' ? region?.point : null;
-  const focus = own.length ? own : shapes;
-  const bounds = point ? aroundIsland(region) : focus.length ? boundsOf(focus) : null;
+  // Some districts have no borders at all, so the map shows their regency.
+  const focus = [own, shapes, childShapes(regencyCode.value, country.value, topology)].find(({ length }) => length);
+  const bounds = point ? aroundIsland(region) : boundsOf(focus);
 
   map.show(
     {
@@ -208,11 +236,13 @@ function show() {
 }
 
 function select(target, { isBack = false } = {}) {
+  const isNew = target !== code.value;
+
   code.value = target;
   query.value = '';
   hovered.value = null;
 
-  if (!isBack) {
+  if (!isBack && isNew) {
     const url = new URL(location.href);
 
     url.search = target ? `?kode=${target}` : '';
@@ -232,7 +262,9 @@ function follow(event, target) {
 
 function restoreUrl() {
   const target = new URLSearchParams(location.search).get('kode') ?? '';
-  const known = codeLevel(target) && baseByCode.has(target.slice(0, 5).replace(/\.00$/, ''));
+  // Some islands only have a province: 35.00.40001.
+  const page = codeLevel(target) === 'island' ? target.slice(0, 5).replace(/\.00$/, '') : target.slice(0, 5);
+  const known = codeLevel(target) && baseByCode.has(page);
 
   select(known ? target : '', { isBack: true });
 }
@@ -240,11 +272,14 @@ function restoreUrl() {
 function hoverMap(target, point) {
   const region = byCode.value.get(target);
 
-  hovered.value = region ? { region, x: point.x, y: point.y } : null;
+  // The tip stays inside the map.
+  const sides = point && { 'is-right': point.x < 270, 'is-above': point.y > canvas.value.clientHeight - 130 };
+
+  hovered.value = region ? { region, sides, x: point.x, y: point.y } : null;
 }
 
-const darkMode = () => matchMedia('(prefers-color-scheme: dark)');
-const currentTheme = () => document.documentElement.dataset.theme ?? (darkMode().matches ? 'dark' : 'light');
+let darkMode = null;
+const currentTheme = () => document.documentElement.dataset.theme ?? (darkMode.matches ? 'dark' : 'light');
 
 function syncTheme() {
   if (theme.value !== currentTheme()) {
@@ -262,24 +297,29 @@ function focusSearch(event) {
 
 let themeObserver = null;
 
-watch(code, loadSelected);
 watch([code, country, regency, islands], show);
 
 onMounted(async () => {
+  darkMode = matchMedia('(prefers-color-scheme: dark)');
   theme.value = currentTheme();
   themeObserver = new MutationObserver(syncTheme);
   themeObserver.observe(document.documentElement, { attributeFilter: ['data-theme'] });
-  darkMode().addEventListener('change', syncTheme);
+  darkMode.addEventListener('change', syncTheme);
   window.addEventListener('popstate', restoreUrl);
   window.addEventListener('keydown', focusSearch);
   restoreUrl();
-  loadSelected();
+  watch(code, loadSelected, { immediate: true });
 
   try {
     const { createMap } = await import('../lib/map-canvas.js');
+    const firstTheme = theme.value;
 
-    map = await createMap(canvas.value, { theme: theme.value, labels, onHover: hoverMap, onPick: select });
+    map = await createMap(canvas.value, { theme: firstTheme, labels, onHover: hoverMap, onPick: select });
     show();
+
+    if (theme.value !== firstTheme) {
+      map.setTheme(theme.value);
+    }
   } catch (error) {
     // Without WebGL there is no map, but the list and the search work.
     console.warn(error);
@@ -288,7 +328,7 @@ onMounted(async () => {
 });
 onUnmounted(() => {
   themeObserver.disconnect();
-  darkMode().removeEventListener('change', syncTheme);
+  darkMode.removeEventListener('change', syncTheme);
   window.removeEventListener('popstate', restoreUrl);
   window.removeEventListener('keydown', focusSearch);
   map?.remove();
@@ -302,7 +342,7 @@ onUnmounted(() => {
       <p v-if="noMap" class="map-message">{{ labels.noMap }}</p>
       <div
         v-if="hovered"
-        :class="['map-tip', { 'is-right': hovered.x < 270 }]"
+        :class="['map-tip', hovered.sides]"
         :style="{ left: `${hovered.x}px`, top: `${hovered.y}px` }"
       >
         <strong>{{ hovered.region.name }}</strong>
@@ -326,7 +366,8 @@ onUnmounted(() => {
         v-model="query"
         class="panel-search"
         :matches="matches"
-        :is-loading="isSearchLoading"
+        :is-loading="!isSearchReady"
+        :has-failed="hasSearchFailed"
         :labels="labels"
         @wake="loadAll"
         @pick="select"
@@ -432,10 +473,13 @@ onUnmounted(() => {
   box-shadow: var(--shadow-pop);
   font-size: var(--fs-xs);
   pointer-events: none;
-  transform: translate(calc(-100% - 12px), 12px);
+  transform: translate(var(--tip-x, calc(-100% - 12px)), var(--tip-y, 12px));
 }
 .map-tip.is-right {
-  transform: translate(12px, 12px);
+  --tip-x: 12px;
+}
+.map-tip.is-above {
+  --tip-y: calc(-100% - 12px);
 }
 .map-tip strong {
   font-size: var(--fs-sm);

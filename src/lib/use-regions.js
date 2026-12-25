@@ -1,5 +1,5 @@
 // The regions of both explorers. The provinces and regencies come with the page, and the rest is loaded once when needed.
-import { computed, ref, shallowRef } from 'vue';
+import { computed, shallowRef } from 'vue';
 import { searchRegions, unpackBase, unpackIslands, unpackVillages } from './regions.js';
 
 const FILES = { village: '/explorer/villages.json', island: '/explorer/islands.json' };
@@ -8,10 +8,15 @@ const SUGGESTIONS = 8;
 export function useRegions(packed, labels) {
   const base = unpackBase(packed);
   const loaded = shallowRef({});
-  const failed = ref(false);
+  // { file: true } for the files that did not load.
+  const failed = shallowRef({});
   const loading = {};
   const fileOf = (level) => (level === 'district' ? 'village' : level);
   const isReady = (level) => !FILES[fileOf(level)] || Boolean(loaded.value[fileOf(level)]);
+  const hasFailed = (level) => Boolean(failed.value[fileOf(level)]);
+  // A search looks in all levels.
+  const isSearchReady = computed(() => isReady('village') && isReady('island'));
+  const hasSearchFailed = computed(() => hasFailed('village') || hasFailed('island'));
   const regions = computed(() => [...base, ...(loaded.value.village ?? []), ...(loaded.value.island ?? [])]);
 
   // After a failure, the next call tries again.
@@ -19,6 +24,8 @@ export function useRegions(packed, labels) {
     const file = fileOf(level);
 
     loading[file] ??= (async () => {
+      failed.value = { ...failed.value, [file]: false };
+
       try {
         const response = await fetch(FILES[file]);
 
@@ -30,11 +37,10 @@ export function useRegions(packed, labels) {
         const list = unpack(await response.json(), base);
 
         loaded.value = { ...loaded.value, [file]: list };
-        failed.value = false;
       } catch (error) {
         console.warn(error);
         delete loading[file];
-        failed.value = true;
+        failed.value = { ...failed.value, [file]: true };
       }
     })();
   }
@@ -53,7 +59,18 @@ export function useRegions(packed, labels) {
       tag: region.postal ?? labels.tags[region.level],
     }));
 
-  return { base, failed, regions, isReady, load, loadAll, search: searchRegions, suggest };
+  return {
+    base,
+    regions,
+    isReady,
+    hasFailed,
+    isSearchReady,
+    hasSearchFailed,
+    load,
+    loadAll,
+    search: searchRegions,
+    suggest,
+  };
 }
 
 // Districts, villages and islands are rows on the page of their regency.

@@ -1,6 +1,8 @@
 import sys
+import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'pipeline'))
 
@@ -24,6 +26,19 @@ class BordersTest(unittest.TestCase):
         self.assertEqual(borders.polygons([near, hole, far]), [[near], [far, hole]])
         self.assertEqual(borders.polygons([near, far]), [[near], [far]])
         self.assertEqual(borders.polygons([[[0, 0], [1, 1], [0, 0]]]), [])
+
+    def test_a_failed_run_keeps_the_borders_that_are_there(self):
+        with tempfile.TemporaryDirectory() as name:
+            folder = Path(name)
+            kept = folder / 'borders-made' / '11.01.json'
+            kept.parent.mkdir()
+            kept.write_text('{}')
+
+            with patch.object(borders, 'RAW', folder), patch.object(borders, 'BORDERS', kept.parent):
+                with self.assertRaisesRegex(RuntimeError, 'is empty'):
+                    borders.main()
+
+            self.assertTrue(kept.exists())
 
 
 class Names(unittest.TestCase):

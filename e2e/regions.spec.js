@@ -45,3 +45,43 @@ test('a failed download of the villages can be tried again', async ({ page }) =>
   await page.getByRole('button', { name: 'Coba lagi' }).click();
   await expect(page.locator('#count')).toHaveText('7.285 kecamatan');
 });
+
+test('the back button restores the list', async ({ page }) => {
+  await page.goto('/daftar/?level=village&group=9&page=3');
+  await expect(firstRow(page)).toHaveAttribute('href', /^\/kode\/9/);
+  const href = await firstRow(page).getAttribute('href');
+
+  await firstRow(page).click();
+  await expect(page).toHaveURL(/\/kode\/9/);
+  await page.goBack();
+  await expect(page).toHaveURL(/level=village/);
+  await expect(page).toHaveURL(/page=3/);
+  await expect(firstRow(page)).toHaveAttribute('href', href);
+});
+
+test('provinces, both languages and a missing page have their own page', async ({ page }) => {
+  await page.goto('/kode/32/');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Jawa Barat');
+  await page.goto('/en/kode/32.73/');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Kota Bandung');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  expect((await page.goto('/kode/99.99/')).status()).toBe(404);
+});
+
+test('the JSON API keeps codes as text and unknown values as null', async ({ request }) => {
+  const get = async (path) => (await request.get(path)).json();
+  const regencies = await get('/api/regencies/11.json');
+  const islands = await get('/api/islands/82.04.json');
+  const borders = await get('/api/borders/32.73.json');
+
+  expect(await get('/api/provinces.json')).toHaveLength(38);
+  expect(regencies.map(({ code }) => code)).toContain('11.10');
+  expect(islands.some(({ lat, lng }) => lat === null && lng === null)).toBe(true);
+  expect(borders.type).toBe('Topology');
+  expect(borders.objects.villages.geometries).toHaveLength(151);
+  expect((await request.get('/api/islands/32.73.json')).status()).toBe(404);
+
+  const csv = await (await request.get('/csv/regencies.csv')).text();
+
+  expect(csv).toContain('\n11.10,');
+});

@@ -33,6 +33,8 @@ const INK = {
 };
 // Our regions have their own names and borders, and buildings hide the colours.
 const HIDDEN_LAYERS = ['place', 'boundary', 'building'];
+// A base map that does not answer must not keep the map empty.
+const BASE_STYLE_TIMEOUT = 4000;
 const LABEL_FONT = ['Noto Sans Regular'];
 
 const collection = (features) => ({ type: 'FeatureCollection', features });
@@ -58,7 +60,7 @@ function adapt(layer, theme, locale) {
 // Without the base map, the shapes still work.
 async function loadStyle(theme, locale) {
   try {
-    const response = await fetch(BASE_STYLES[theme]);
+    const response = await fetch(BASE_STYLES[theme], { signal: AbortSignal.timeout(BASE_STYLE_TIMEOUT) });
 
     if (!response.ok) {
       throw new Error(`Base map: ${response.status}`);
@@ -264,7 +266,13 @@ export async function createMap(container, { theme, labels, onHover, onPick }) {
     },
     async setTheme(next) {
       theme = next;
-      map.setStyle(await loadStyle(next, labels.locale), { diff: false });
+
+      const style = await loadStyle(next, labels.locale);
+
+      // The reader can change the theme again before the style is there.
+      if (theme === next) {
+        map.setStyle(style, { diff: false });
+      }
     },
     remove: () => map.remove(),
   };

@@ -6,6 +6,7 @@ defineProps({
   // The best matches in every level: code, name, detail and tag.
   matches: { type: Array, required: true },
   isLoading: Boolean,
+  hasFailed: Boolean,
   labels: { type: Object, required: true },
 });
 const emit = defineEmits(['wake', 'pick']);
@@ -60,7 +61,11 @@ function pick(code) {
         :side-offset="5"
         :collision-padding="8"
       >
-        <div v-if="!matches.length" class="combo-empty" role="status">
+        <div v-if="hasFailed" class="combo-empty" role="status">
+          {{ labels.failed }}
+          <button type="button" class="btn" @mousedown.prevent @click="emit('wake')">{{ labels.retry }}</button>
+        </div>
+        <div v-else-if="!matches.length" class="combo-empty" role="status">
           {{ isLoading ? labels.loading : labels.noMatches }}
         </div>
         <ComboboxItem

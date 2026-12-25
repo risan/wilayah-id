@@ -36,7 +36,10 @@ const COLUMNS = {
 const TONES = { kota: 'money', kelurahan: 'money', desa_adat: 'mixed', inhabited: 'money', uninhabited: 'other' };
 
 const { locale } = labels;
-const { failed, regions, isReady, load, loadAll, search, suggest } = useRegions(packed, labels);
+const { regions, isReady, hasFailed, isSearchReady, hasSearchFailed, load, loadAll, search, suggest } = useRegions(
+  packed,
+  labels,
+);
 const query = ref('');
 const level = ref(DEFAULT_LEVEL);
 const group = ref('all');
@@ -152,9 +155,8 @@ const isSorted = (id) => sorting.value[0]?.id === id;
 
 const hrefOf = (code) => pageHref(code, labels.hrefBase);
 const suggestions = computed(() => (isSearching.value ? suggest(found.value) : []));
-const isWaiting = computed(
-  () => !isReady(level.value) || (isSearching.value && !(isReady('village') && isReady('island'))),
-);
+const isWaiting = computed(() => !isReady(level.value) || (isSearching.value && !isSearchReady.value));
+const failed = computed(() => hasFailed(level.value) || (isSearching.value && hasSearchFailed.value));
 const countLabel = computed(() => {
   if (!isReady(level.value)) {
     return failed.value ? labels.failed : labels.loading;
@@ -306,7 +308,8 @@ onUnmounted(() => {
       <RegionSearch
         v-model="query"
         :matches="suggestions"
-        :is-loading="isWaiting && !failed"
+        :is-loading="!isSearchReady"
+        :has-failed="hasSearchFailed"
         :labels="labels"
         @wake="loadAll"
         @pick="openPage"
