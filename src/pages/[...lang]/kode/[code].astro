@@ -1,0 +1,280 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { formerCodes, groupTable, loadTable } from '../../../lib/data.js';
+import { packBase } from '../../../lib/explorer-data.js';
+import { formatNumber } from '../../../lib/format.js';
+import { localePaths, localizeHref } from '../../../lib/i18n.js';
+import { icon } from '../../../lib/icons.js';
+import { kindLabels } from '../../../lib/labels.js';
+import * as m from '../../../paraglide/messages.js';
+
+export const getStaticPaths = () =>
+  localePaths(
+    [...loadTable('provinces'), ...loadTable('regencies')].map((region) => ({
+      params: { code: region.code },
+      props: { region },
+    })),
+  );
+
+const { region } = Astro.props;
+const { code } = region;
+const locale = Astro.currentLocale ?? 'id';
+const isProvince = code.length === 2;
+const number = (value, digits) => formatNumber(value, locale, digits);
+const kinds = kindLabels();
+
+const province = isProvince ? null : loadTable('provinces').find((row) => row.code === region.province_code);
+const villageTotals = new Map(
+  Object.values(packBase()).flatMap((rows) => rows.map(([rowCode, , total]) => [rowCode, total])),
+);
+const regencies = isProvince ? groupTable('regencies', 'province_code').get(code) : [];
+const districts = isProvince ? [] : groupTable('districts', 'regency_code').get(code);
+const islands = groupTable('islands').get(isProvince ? `${code}.00` : code) ?? [];
+const former = formerCodes(code);
+const density = region.population / region.area_km2;
+const villageCount = villageTotals.get(code);
+
+const figures = [
+  [m.fact_code(), code, true],
+  [m.fact_bps(), region.bps_code, true],
+  [m.fact_capital(), region.capital],
+  [m.col_population(), number(region.population)],
+  [m.fact_area(), `${number(region.area_km2, 2)} km²`],
+  [m.fact_density(), m.per_km2({ value: number(density) })],
+  isProvince
+    ? [m.level_regency(), number(regencies.length)]
+    : [m.level_district(), number(districts.length)],
+  [m.level_village(), number(villageCount)],
+];
+
+const mapHref = ({ lat, lng }) => `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=14/${lat}/${lng}`;
+const place = ({ lat, lng }) => `${lat.toFixed(4)}, ${lng.toFixed(4)}`;
+
+const description = isProvince
+  ? m.province_description({ name: region.name, code, regencies: number(regencies.length), villages: number(villageCount) })
+  : m.regency_description({
+      name: region.name,
+      code,
+      province: province.name,
+      districts: number(districts.length),
+      villages: number(villageCount),
+    });
+---
+
+<Base title={m.region_title({ name: region.name, code })} description={description} section="list">
+  <nav class="crumbs muted small" aria-label={m.crumbs_label()}>
+    <a href={localizeHref('/', locale)}>Indonesia</a>
+    {province && <> › <a href={localizeHref(`/kode/${province.code}/`, locale)}>{province.name}</a></>}
+  </nav>
+  <h1 class="page-title">{region.name}</h1>
+  <p class="lede">{description}</p>
+
+  <p class="actions">
+    <a class="btn" href={localizeHref(`/?kode=${code}`, locale)}>
+      <Fragment set:html={icon('map-pin', { size: 15 })} />
+      {m.open_map()}
+    </a>
+    <a class="btn" href={isProvince ? `/api/regencies/${code}.json` : `/api/districts/${code}.json`}>
+      <Fragment set:html={icon('braces', { size: 15 })} />
+      JSON
+    </a>
+    <a class="btn" href={localizeHref('/download/', locale)}>
+      <Fragment set:html={icon('download', { size: 15 })} />
+      {m.home_download()}
+    </a>
+  </p>
+
+  <dl class="figures">
+    {figures.map(([label, value, isCode]) => (
+      <div><dt>{label}</dt><dd class:list={{ mono: isCode }}>{value}</dd></div>
+    ))}
+  </dl>
+  {former.length > 0 && (
+    <p class="notice">
+      {former.map((step) => m.former_code({ code: step.code, decree: step.decree })).join(' ')}
+    </p>
+  )}
+
+  {isProvince ? (
+    <section>
+      <h2>{m.level_regency()}</h2>
+      <div class="table-scroll">
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th scope="col">{m.col_code()}</th>
+              <th scope="col">{m.col_name()}</th>
+              <th scope="col">{m.fact_capital()}</th>
+              <th scope="col" class="num">{m.col_villages()}</th>
+              <th scope="col" class="num">{m.col_area()}</th>
+              <th scope="col" class="num">{m.col_population()}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {regencies.map((row) => (
+              <tr>
+                <td class="mono">{row.code}</td>
+                <td><a href={localizeHref(`/kode/${row.code}/`, locale)}>{row.name}</a></td>
+                <td>{row.capital}</td>
+                <td class="num">{number(villageTotals.get(row.code))}</td>
+                <td class="num">{number(row.area_km2)}</td>
+                <td class="num">{number(row.population)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  ) : (
+    <section>
+      <h2>{m.districts_title()}</h2>
+      <div class="table-scroll">
+        <table class="tbl villages">
+          <thead>
+            <tr>
+              <th scope="col">{m.col_code()}</th>
+              <th scope="col">{m.col_name()}</th>
+              <th scope="col">{m.col_kind()}</th>
+              <th scope="col">{m.col_postal()}</th>
+              <th scope="col" class="num">{m.col_population()}</th>
+              <th scope="col">{m.fact_bps()}</th>
+              <th scope="col">{m.col_coordinates()}</th>
+            </tr>
+          </thead>
+          {districts.map((district) => (
+            <tbody>
+              <tr class="district" id={district.code}>
+                <th scope="rowgroup" colspan="5">
+                  <span class="mono">{district.code}</span> {district.name}{' '}
+                  <span class="muted">{m.count_village({ count: number(district.villages) })}</span>
+                </th>
+                <td class="mono">{district.bps_code}</td>
+                <td></td>
+              </tr>
+              {groupTable('villages').get(district.code).map((village) => (
+                <tr id={village.code}>
+                  <td class="mono">{village.code}</td>
+                  <td>{village.name}</td>
+                  <td>{kinds[village.type]}</td>
+                  <td class="mono">{village.postal_code ?? '–'}</td>
+                  <td class="num">{number(village.population)}</td>
+                  <td class="mono">{village.bps_code ?? '–'}</td>
+                  <td class="mono">
+                    {village.lat === null ? '–' : <a href={mapHref(village)} rel="noopener">{place(village)}</a>}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          ))}
+        </table>
+      </div>
+    </section>
+  )}
+
+  {islands.length > 0 && (
+    <section>
+      <h2>{isProvince ? m.islands_province_title() : m.islands_title({ count: number(islands.length) })}</h2>
+      <div class="table-scroll">
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th scope="col">{m.col_code()}</th>
+              <th scope="col">{m.col_name()}</th>
+              <th scope="col" class="num">{m.col_area()}</th>
+              <th scope="col">{m.col_status()}</th>
+              <th scope="col">{m.col_coordinates()}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {islands.map((island) => (
+              <tr id={island.code}>
+                <td class="mono">{island.code}</td>
+                <td>{island.name}</td>
+                <td class="num">{number(island.area_km2, 4)}</td>
+                <td>
+                  {island.inhabited === null ? '–' : island.inhabited ? kinds.inhabited : kinds.uninhabited}
+                  {island.outermost && <> · {m.outermost()}</>}
+                </td>
+                <td class="mono">
+                  {island.lat === null ? '–' : <a href={mapHref(island)} rel="noopener">{place(island)}</a>}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  )}
+</Base>
+
+<style>
+  h2 {
+    margin: var(--s-5) 0 var(--s-3);
+  }
+
+  .crumbs {
+    margin-bottom: var(--s-2);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2);
+    margin: var(--s-3) 0 var(--s-4);
+  }
+
+  .figures {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1px;
+    overflow: hidden;
+    margin: var(--s-2) 0 var(--s-4);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    background: var(--rule);
+  }
+
+  .figures > div {
+    padding: 7px 12px;
+    background: var(--surface);
+  }
+
+  .figures dt {
+    color: var(--muted);
+    font-size: var(--fs-xs);
+  }
+
+  .figures dd {
+    margin: 1px 0 0;
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-strong);
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  .district > * {
+    background: var(--panel);
+    color: var(--ink);
+    font-weight: var(--fw-strong);
+  }
+
+  .district .muted {
+    margin-left: var(--s-2);
+    font-weight: var(--fw-body);
+  }
+
+  /* A link from the explorer goes to one row; the site header stays on top of the page. */
+  tr[id] {
+    scroll-margin-top: 96px;
+  }
+
+  tr[id]:target > * {
+    background: var(--accent-wash);
+  }
+
+  @media (max-width: 759px) {
+    .figures {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

@@ -1,16 +1,44 @@
 import sys
+import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'pipeline'))
 
+import borders
 import bps
 import check
 import decree
 import history
 import points
 import postal
+from common import read_table
 from names import island_area, repair
+
+
+class BordersTest(unittest.TestCase):
+    def test_a_ring_to_the_left_is_a_hole_in_the_area_around_it(self):
+        near = [[0, 0], [0, 9], [9, 9], [9, 0], [0, 0]]
+        far = [[20, 0], [20, 9], [29, 9], [29, 0], [20, 0]]
+        hole = [[22, 2], [25, 2], [25, 5], [22, 5], [22, 2]]
+
+        self.assertEqual(borders.polygons([near, hole, far]), [[near], [far, hole]])
+        self.assertEqual(borders.polygons([near, far]), [[near], [far]])
+        self.assertEqual(borders.polygons([[[0, 0], [1, 1], [0, 0]]]), [])
+
+    def test_a_failed_run_keeps_the_borders_that_are_there(self):
+        with tempfile.TemporaryDirectory() as name:
+            folder = Path(name)
+            kept = folder / 'borders-made' / '11.01.json'
+            kept.parent.mkdir()
+            kept.write_text('{}')
+
+            with patch.object(borders, 'RAW', folder), patch.object(borders, 'BORDERS', kept.parent):
+                with self.assertRaisesRegex(RuntimeError, 'is empty'):
+                    borders.main()
+
+            self.assertTrue(kept.exists())
 
 
 class Names(unittest.TestCase):
@@ -234,7 +262,7 @@ class Points(unittest.TestCase):
 class Data(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.tables = {name: check.load(name) for name in check.TOTALS}
+        cls.tables = {name: read_table(name) for name in check.TOTALS}
 
     def test_has_no_problems(self):
         for find in (check.problems, check.bps_problems, check.island_problems):

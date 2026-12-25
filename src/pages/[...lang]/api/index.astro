@@ -1,0 +1,115 @@
+---
+import { Code } from 'astro:components';
+import Base from '../../../layouts/Base.astro';
+import { groupTable } from '../../../lib/data.js';
+import { localePaths } from '../../../lib/i18n.js';
+import * as m from '../../../paraglide/messages.js';
+
+export const getStaticPaths = () => localePaths();
+
+const ENDPOINTS = [
+  ['/api/provinces.json', m.api_provinces()],
+  ['/api/regencies.json', m.api_regencies()],
+  ['/api/regencies/<PP>.json', m.api_regencies_of()],
+  ['/api/districts/<PP.RR>.json', m.api_districts()],
+  ['/api/villages/<PP.RR.DD>.json', m.api_villages()],
+  ['/api/islands/<PP.RR>.json', m.api_islands()],
+  ['/api/borders/<PP.RR>.json', m.api_borders()],
+  ['/csv/<table>.csv', m.api_csv()],
+  ['/download/wilayah.zip', m.api_zip()],
+];
+const CONVENTIONS = [m.api_conv_text(), m.api_conv_null(), m.api_conv_type(), m.api_conv_postal(), m.api_conv_missing()];
+const CODE_THEMES = { light: 'github-light', dark: 'github-dark' };
+
+const EXAMPLE = `const load = async (path) => {
+  const response = await fetch(new URL(path, 'https://wilayah.risanb.com'));
+
+  return response.json();
+};
+
+const provinces = await load('/api/provinces.json');
+const regencies = await load('/api/regencies/32.json');
+const districts = await load('/api/districts/32.73.json');
+const villages = await load('/api/villages/32.73.02.json');
+
+console.log(villages.map(({ code, name, postal_code }) => [code, name, postal_code]));`;
+
+const JSON_EXAMPLE = JSON.stringify(groupTable('villages').get('32.73.02').slice(0, 2), null, 2);
+---
+
+<Base title={m.api_title()} description={m.api_lede()} section="api">
+  <h1 class="page-title">{m.api_title()}</h1>
+  <p class="lede">{m.api_lede()}</p>
+
+  <h2 id="api-endpoints-title">{m.api_endpoints()}</h2>
+  <div class="table-scroll">
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th scope="col">{m.api_endpoint()}</th>
+          <th scope="col">{m.api_description()}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {ENDPOINTS.map(([path, text]) => (
+          <tr>
+            <td class="mono nowrap"><code>GET {path}</code></td>
+            <td>{text}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="api-conventions-title">{m.api_conventions()}</h2>
+  <ul class="conventions">
+    {CONVENTIONS.map((text) => <li>{text}</li>)}
+  </ul>
+
+  <h2 id="api-example-title">{m.api_example()}</h2>
+  <p class="muted">{m.api_example_text()}</p>
+  <Code code={EXAMPLE} lang="js" themes={CODE_THEMES} class="api-code" wrap />
+  <p class="muted">GET /api/villages/32.73.02.json</p>
+  <Code code={JSON_EXAMPLE} lang="json" themes={CODE_THEMES} class="api-code" wrap />
+</Base>
+
+<style>
+  h2 {
+    margin: var(--s-6) 0 var(--s-3);
+  }
+
+  .nowrap {
+    white-space: nowrap;
+  }
+
+  .conventions {
+    max-width: 90ch;
+    margin: 0;
+    padding-left: var(--s-5);
+    color: var(--ink-2);
+  }
+
+  .conventions li + li {
+    margin-top: var(--s-2);
+  }
+
+  :global(.api-code) {
+    margin: var(--s-3) 0 var(--s-5);
+    padding: var(--s-4);
+    border: 1px solid var(--rule);
+    border-radius: var(--r-1);
+    background-color: var(--surface) !important;
+    font-family: var(--mono);
+    font-size: var(--fs-sm);
+  }
+
+  :global([data-theme='dark'] .api-code span[style*='--shiki-dark']) {
+    color: var(--shiki-dark) !important;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light']) .api-code span[style*='--shiki-dark']) {
+      color: var(--shiki-dark) !important;
+    }
+  }
+</style>

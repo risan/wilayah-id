@@ -24,7 +24,8 @@ DUKCAPIL = 'https://gis.dukcapil.kemendagri.go.id/arcgis/rest/services/AGR_VISUA
 ARCHIVE = 'https://raw.githubusercontent.com/cahyadsn/wilayah/6d4cd58/db/archive/'
 
 DUKCAPIL_LAST = 1419313
-DUKCAPIL_IDS = range(1335825, DUKCAPIL_LAST + 1, 5000)
+DUKCAPIL_PAGE = 5000
+DUKCAPIL_IDS = range(1335825, DUKCAPIL_LAST + 1, DUKCAPIL_PAGE)
 DUKCAPIL_FIELDS = 'objectid,no_prop,no_kab,no_kec,no_kel,nama_kec,nama_kel,jumlah_penduduk'
 
 
@@ -80,8 +81,8 @@ def fetch_bps(code):
         save(path, content)
 
 
-def fetch_dukcapil(first):
-    path = RAW / 'dukcapil' / f'{first}.json'
+def fetch_dukcapil(folder, first, geometry):
+    path = RAW / folder / f'{first}.json'
 
     if path.exists():
         return
@@ -91,25 +92,34 @@ def fetch_dukcapil(first):
         request(
             DUKCAPIL,
             {
-                'where': f'objectid between {first} and {first + 4999}',
+                'where': f'objectid between {first} and {first + DUKCAPIL_PAGE - 1}',
                 'outFields': DUKCAPIL_FIELDS,
                 'returnGeometry': 'true',
-                'maxAllowableOffset': '0.002',
-                'geometryPrecision': 5,
                 'outSR': 4326,
                 'f': 'json',
+                **geometry,
             },
-            timeout=300,
+            timeout=600,
         )
     )
 
     # The ids have no gaps.
-    expected = min(5000, DUKCAPIL_LAST - first + 1)
+    expected = min(DUKCAPIL_PAGE, DUKCAPIL_LAST - first + 1)
 
     if len(result.get('features', [])) != expected:
         raise RuntimeError(f'Dukcapil page {first} is not complete')
 
     write_json(path, result['features'])
+
+
+def fetch_villages(first):
+    """The people of the villages, with a rough shape that is enough to find a point inside."""
+    fetch_dukcapil('dukcapil', first, {'maxAllowableOffset': '0.002', 'geometryPrecision': 5})
+
+
+def fetch_borders(first):
+    """The complete shapes. A simplified one no longer has the same border as its neighbour."""
+    fetch_dukcapil('borders', first, {'geometryPrecision': 7})
 
 
 def run(task, items, workers):
@@ -142,7 +152,8 @@ def main():
 
     run(fetch_postal, range(10, 100), 2)
     run(fetch_bps, (RAW.parent / 'pipeline' / 'bps-regencies.txt').read_text().split(), 3)
-    run(fetch_dukcapil, DUKCAPIL_IDS, 3)
+    run(fetch_villages, DUKCAPIL_IDS, 3)
+    run(fetch_borders, DUKCAPIL_IDS, 3)
 
 
 if __name__ == '__main__':

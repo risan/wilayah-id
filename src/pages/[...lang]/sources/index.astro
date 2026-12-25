@@ -1,0 +1,91 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { anchor, localePaths } from '../../../lib/i18n.js';
+import * as m from '../../../paraglide/messages.js';
+
+export const getStaticPaths = () => localePaths();
+
+const REPOSITORY = 'https://github.com/risan/wilayah-id';
+const SOURCES = [
+  [
+    'Kepmendagri 300.2.2-2138/2025',
+    'https://peraturan.bpk.go.id/Details/322942/keputusan-mendagri-no-nomor-30022-2138-tahun',
+    m.source_decree(),
+  ],
+  [
+    'Kepmendagri 300.2.2-2430/2025',
+    'https://peraturan.bpk.go.id/Details/322912/keputusan-mendagri-no-30022-2430-tahun-2025',
+    m.source_amendment(),
+  ],
+  ['Pos Indonesia', 'https://kodepos.posindonesia.co.id/', m.source_postal()],
+  ['BPS, Kode Relasi', 'https://sig.bps.go.id/kode-relasi', m.source_bps()],
+  ['Dukcapil', 'https://gis.dukcapil.kemendagri.go.id/', m.source_dukcapil()],
+  ['cahyadsn/wilayah', 'https://github.com/cahyadsn/wilayah', m.source_archive()],
+];
+const LIMITS = [m.limit_postal(), m.limit_population(), m.limit_point(), m.limit_borders(), m.limit_capital(), m.limit_islands(), m.limit_decree()];
+---
+
+<Base title={m.sources_title()} description={m.sources_lede()} section="sources">
+  <h1 class="page-title">{m.sources_title()}</h1>
+  <p class="lede">{m.sources_lede()}</p>
+
+  <div class="table-scroll sources">
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th scope="col">{m.col_source_name()}</th>
+          <th scope="col">{m.col_used_for()}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {SOURCES.map(([name, url, use]) => (
+          <tr>
+            <td><a href={url} rel="noopener">{name}</a></td>
+            <td class="terms">{use}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="muted note">{m.sources_terms()}</p>
+
+  <h2>{m.limits_title()}</h2>
+  <ul class="note">
+    {LIMITS.map((text) => <li>{text}</li>)}
+  </ul>
+  <p class="note">
+    <Fragment
+      set:html={m.sources_more({
+        readme: anchor(`${REPOSITORY}#readme`, 'README'),
+        audit: anchor(`${REPOSITORY}/blob/main/AUDIT.md`, m.sources_audit()),
+      })}
+    />
+  </p>
+</Base>
+
+<style>
+  .sources {
+    margin: var(--s-4) 0;
+  }
+
+  .terms {
+    min-width: 280px;
+  }
+
+  h2 {
+    margin: var(--s-6) 0 var(--s-3);
+  }
+
+  .note {
+    max-width: 100ch;
+  }
+
+  ul.note {
+    padding-left: var(--s-5);
+    color: var(--ink-2);
+  }
+
+  li + li {
+    margin-top: var(--s-2);
+  }
+</style>

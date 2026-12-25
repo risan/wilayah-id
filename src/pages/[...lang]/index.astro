@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import MapExplorer from '../../components/MapExplorer.vue';
+import '../../styles/grid.css';
+import { packBase } from '../../lib/explorer-data.js';
+import { localePaths, localizeHref } from '../../lib/i18n.js';
+import { regionLabels } from '../../lib/labels.js';
+import * as m from '../../paraglide/messages.js';
+
+export const getStaticPaths = () => localePaths();
+
+const locale = Astro.currentLocale ?? 'id';
+
+const labels = {
+  ...regionLabels(locale),
+  title: m.map_title(),
+  lede: m.map_lede(),
+  mapLabel: m.map_label(),
+  homeHref: localizeHref('/', locale),
+  crumbs: m.crumbs_label(),
+  density: m.fact_density(),
+  perKm2: m.per_km2({ value: '{value}' }),
+  people: m.group_people(),
+  legend: m.map_legend(),
+  openPage: m.map_open_page(),
+  noMap: m.map_unavailable(),
+  attribution: m.map_attribution(),
+  zoomIn: m.map_zoom_in(),
+  zoomOut: m.map_zoom_out(),
+};
+---
+
+<Base title={m.home_title()} section="map" isWide>
+  <MapExplorer client:load packed={packBase()} labels={labels} />
+</Base>
