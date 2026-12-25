@@ -134,18 +134,23 @@ function distance(row, words, phrase) {
 export function searchRegions(rows, query) {
   const code = query.trim();
 
-  if (/^[\d.]+$/.test(code)) {
+  if (/^[\d.]*\d[\d.]*$/.test(code)) {
     const digits = code.replaceAll('.', '');
-    const dotted = [digits.slice(0, 2), digits.slice(2, 4), digits.slice(4, 6), digits.slice(6)].filter(Boolean);
+    const parts = (...ends) => ends.map((end, index) => digits.slice(ends[index - 1] ?? 0, end));
+    const dotted = (list) => list.filter(Boolean).join('.');
+    const start = dotted(parts(2, 4, 6, digits.length));
     // An island has five digits after its regency.
-    const island = `${digits.slice(0, 2)}.${digits.slice(2, 4)}.${digits.slice(4)}`;
-    const start = dotted.join('.');
+    const island = dotted(parts(2, 4, digits.length));
+    const inCode = rows.filter((row) => row.code.startsWith(row.level === 'island' ? island : start));
 
-    return rows.filter(
-      (row) =>
-        (row.level === 'island' ? row.code.startsWith(island) : row.code.startsWith(start)) ||
-        (!code.includes('.') && row.postal?.startsWith(code)),
-    );
+    if (code.includes('.')) {
+      return inCode;
+    }
+
+    const inPostal = rows.filter((row) => row.postal?.startsWith(code));
+
+    // 11110 is a postal code of Jakarta, and also the start of the codes of a regency in Aceh.
+    return [...new Set(code.length === 5 ? [...inPostal, ...inCode] : [...inCode, ...inPostal])];
   }
 
   const phrase = simplify(query);

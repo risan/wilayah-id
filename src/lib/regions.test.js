@@ -60,6 +60,23 @@ test('a code works with and without dots, and a postal code finds its villages',
   assert.deepEqual(codes('31.71.40001'), ['31.71.40001']);
 });
 
+test('a short code finds everything inside it, and a postal code comes before a region code', () => {
+  const both = [
+    ...unpackBase({ provinces: [['31', 'DKI Jakarta', 1, 1, 1]], regencies: [['31.71', 'Kota X', 1, 1, 1]] }),
+    { ...rows.at(-1), code: '99.71.06.1001', level: 'village', postal: '31710' },
+    { ...rows.at(-1), code: '31.71.0', level: 'district', postal: null },
+  ];
+
+  assert.deepEqual(codes('32').slice(-1), ['32.00.40001']);
+  assert.deepEqual(codes('3200'), ['32.00.40001']);
+  assert.deepEqual(
+    searchRegions(both, '31710').map((row) => row.code),
+    ['99.71.06.1001', '31.71.0'],
+  );
+  assert.equal(searchRegions(both, '31')[0].code, '31');
+  assert.deepEqual(codes('.'), codes(''));
+});
+
 test('a region knows its kind, its part of the country and its page', () => {
   const find = (code) => rows.find((row) => row.code === code);
 
