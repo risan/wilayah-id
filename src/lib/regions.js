@@ -5,6 +5,15 @@ export const LEVELS = ['province', 'regency', 'district', 'village', 'island'];
 export const ISLAND_GROUPS = ['1', '3', '5', '6', '7', '8', '9'];
 export const groupOf = (code) => (code[0] === '2' ? '1' : code[0]);
 
+// 32 is a province, 32.73 a regency, 32.73.02 a district, 32.73.02.1004 a village and 32.73.40001 an island.
+export function codeLevel(code) {
+  if (/^\d\d\.\d\d\.\d{5}$/.test(code)) {
+    return 'island';
+  }
+
+  return { 2: 'province', 5: 'regency', 8: 'district', 13: 'village' }[code.length];
+}
+
 const VILLAGE_KINDS = { 1: 'kelurahan', 2: 'desa', 3: 'desa_adat' };
 
 const simplify = (text) =>
@@ -25,24 +34,23 @@ function region(code, level, name, parents, values) {
     area: null,
     population: null,
     group: groupOf(code),
-    // Districts, villages and islands are on the page of their regency. Some islands only have a province.
-    page: code.slice(0, 5).replace(/\.00$/, ''),
     ...values,
   };
 }
 
 // packed.provinces and packed.regencies are arrays of values, in the order of packBase below.
 export function unpackBase(packed) {
-  const provinces = packed.provinces.map(([code, name, villages, area, population]) =>
-    region(code, 'province', name, [], { villages, area, population }),
+  const provinces = packed.provinces.map(([code, name, villages, area, population, point]) =>
+    region(code, 'province', name, [], { villages, area, population, point }),
   );
   const names = new Map(provinces.map((province) => [province.code, province.name]));
-  const regencies = packed.regencies.map(([code, name, villages, area, population]) =>
+  const regencies = packed.regencies.map(([code, name, villages, area, population, point]) =>
     region(code, 'regency', name, [names.get(code.slice(0, 2))], {
       kind: name.startsWith('Kota ') ? 'kota' : 'kabupaten',
       villages,
       area,
       population,
+      point,
     }),
   );
 

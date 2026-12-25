@@ -5,7 +5,7 @@ export function packBase() {
   const regencies = groupTable('districts', 'regency_code');
   const count = (code) => regencies.get(code).reduce((total, district) => total + district.villages, 0);
   const villages = new Map(loadTable('regencies').map((row) => [row.code, count(row.code)]));
-  const pack = (row, total) => [row.code, row.name, total, row.area_km2, row.population];
+  const pack = (row, total) => [row.code, row.name, total, row.area_km2, row.population, [row.lng, row.lat]];
 
   return {
     provinces: loadTable('provinces').map((row) =>

@@ -8,7 +8,7 @@ export const intlLocale = (locale) => INTL_LOCALES[locale] ?? INTL_LOCALES[DEFAU
 
 // The pages of this site. JSON, CSV, and zip files are the same in every language, so their paths stay as they are.
 // The page of a region has its code in the address: /kode/11.01/.
-const PAGE_HREF = /^\/(?:[?#].*)?$|^\/(?:kode\/[\d.]+|api|download|sources)\/(?:[?#].*)?$/;
+const PAGE_HREF = /^\/(?:[?#].*)?$|^\/(?:kode\/[\d.]+|daftar|api|download|sources)\/(?:[?#].*)?$/;
 
 export function localizeHref(href, locale) {
   if (locale === DEFAULT_LOCALE || !PAGE_HREF.test(href)) {

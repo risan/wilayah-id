@@ -1,11 +1,10 @@
 """Check data/ on its own, and against the totals that the decree states."""
 
-import csv
 import re
 import sys
 from collections import Counter, defaultdict
 
-from common import DATA, RAW, VILLAGE_TYPES, level, parent, read_json
+from common import RAW, VILLAGE_TYPES, level, parent, read_json, read_table
 from points import distance
 
 # The totals in part A of Kepmendagri 300.2.2-2430/2025. Its 17,380 islands include 6 main islands without a code.
@@ -23,11 +22,6 @@ REMOTE_ISLANDS = {'81.03.40086'}
 
 # BPS puts at least half of the villages of these districts in another district than the decree.
 OTHER_BPS_DISTRICT = {'81.01.09', '94.03.04', '94.03.06', '94.03.18', '94.03.21'}
-
-
-def load(name):
-    with open(DATA / f'{name}.csv', encoding='utf-8', newline='') as file:
-        return list(csv.DictReader(file))
 
 
 def problems(tables):
@@ -164,11 +158,11 @@ def summary_problems(tables, summary):
 
 
 def main():
-    tables = {name: load(name) for name in TOTALS}
+    tables = {name: read_table(name) for name in TOTALS}
     found = [*problems(tables), *bps_problems(tables), *island_problems(tables)]
 
     for name, least in LEAST.items():
-        if (count := len(load(name))) < least:
+        if (count := len(read_table(name))) < least:
             found.append(f'{name}: {count} rows, expected at least {least}')
 
     if (RAW / 'summary.json').exists():

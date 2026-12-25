@@ -3,17 +3,17 @@ import { ComboboxAnchor, ComboboxContent, ComboboxInput, ComboboxItem, ComboboxP
 import { icon } from '../lib/icons.js';
 
 defineProps({
-  // The best matches in every level: code, name, detail, tag and href.
+  // The best matches in every level: code, name, detail and tag.
   matches: { type: Array, required: true },
   isLoading: Boolean,
   labels: { type: Object, required: true },
 });
-const emit = defineEmits(['wake']);
+const emit = defineEmits(['wake', 'pick']);
 const query = defineModel({ type: String, required: true });
 
-function open(href) {
-  if (href) {
-    location.href = href;
+function pick(code) {
+  if (code) {
+    emit('pick', code);
   }
 }
 </script>
@@ -25,7 +25,7 @@ function open(href) {
     :reset-search-term-on-blur="false"
     :reset-search-term-on-select="false"
     :reset-model-value-on-clear="false"
-    @update:model-value="open"
+    @update:model-value="pick"
   >
     <ComboboxAnchor class="combo-anchor">
       <span class="lens" v-html="icon('search', { size: 16 })"></span>
@@ -67,7 +67,7 @@ function open(href) {
           v-for="match in matches"
           :key="match.code"
           class="combo-option"
-          :value="match.href"
+          :value="match.code"
           :text-value="match.name"
         >
           <span class="option-text">

@@ -4,13 +4,26 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'pipeline'))
 
+import borders
 import bps
 import check
 import decree
 import history
 import points
 import postal
+from common import read_table
 from names import island_area, repair
+
+
+class BordersTest(unittest.TestCase):
+    def test_a_ring_to_the_left_is_a_hole_in_the_area_around_it(self):
+        near = [[0, 0], [0, 9], [9, 9], [9, 0], [0, 0]]
+        far = [[20, 0], [20, 9], [29, 9], [29, 0], [20, 0]]
+        hole = [[22, 2], [25, 2], [25, 5], [22, 5], [22, 2]]
+
+        self.assertEqual(borders.polygons([near, hole, far]), [[near], [far, hole]])
+        self.assertEqual(borders.polygons([near, far]), [[near], [far]])
+        self.assertEqual(borders.polygons([[[0, 0], [1, 1], [0, 0]]]), [])
 
 
 class Names(unittest.TestCase):
@@ -234,7 +247,7 @@ class Points(unittest.TestCase):
 class Data(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.tables = {name: check.load(name) for name in check.TOTALS}
+        cls.tables = {name: read_table(name) for name in check.TOTALS}
 
     def test_has_no_problems(self):
         for find in (check.problems, check.bps_problems, check.island_problems):

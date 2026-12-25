@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onMounted, onUnmounted, ref, shallowRef, watch } from 'vue';
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import { getCoreRowModel, getPaginationRowModel, getSortedRowModel, useVueTable } from '@tanstack/vue-table';
 import GridIntro from './GridIntro.vue';
 import GridPager from './GridPager.vue';
@@ -12,8 +12,9 @@ import StatStrip from './StatStrip.vue';
 import { toCsv } from '../lib/csv.js';
 import { formatNumber } from '../lib/format.js';
 import { icon } from '../lib/icons.js';
-import { LEVELS, searchRegions, unpackBase, unpackIslands, unpackVillages } from '../lib/regions.js';
+import { LEVELS } from '../lib/regions.js';
 import { openRow, useGrid } from '../lib/use-grid.js';
+import { pageHref, useRegions } from '../lib/use-regions.js';
 
 const { packed, groups, labels } = defineProps({
   // The provinces and regencies. The other levels are loaded when they are needed.
@@ -25,7 +26,6 @@ const { packed, groups, labels } = defineProps({
 const PAGE_SIZES = [10, 25, 50, 100];
 const DEFAULT_PAGE_SIZE = 50;
 const DEFAULT_LEVEL = 'regency';
-const SUGGESTIONS = 8;
 const COLUMNS = {
   province: ['villages', 'area', 'population'],
   regency: ['place', 'kind', 'villages', 'area', 'population'],
@@ -33,13 +33,10 @@ const COLUMNS = {
   village: ['place', 'kind', 'postal', 'population'],
   island: ['place', 'kind', 'area'],
 };
-const FILES = { village: '/explorer/villages.json', island: '/explorer/islands.json' };
 const TONES = { kota: 'money', kelurahan: 'money', desa_adat: 'mixed', inhabited: 'money', uninhabited: 'other' };
 
 const { locale } = labels;
-const base = unpackBase(packed);
-const loaded = shallowRef({});
-const failed = ref(false);
+const { failed, regions, isReady, load, loadAll, search, suggest } = useRegions(packed, labels);
 const query = ref('');
 const level = ref(DEFAULT_LEVEL);
 const group = ref('all');
@@ -47,14 +44,11 @@ const sorting = ref([]);
 const pagination = ref({ pageIndex: 0, pageSize: DEFAULT_PAGE_SIZE });
 const mounted = ref(false);
 
-const fileOf = (name) => (name === 'district' ? 'village' : name);
-const isReady = (name) => !FILES[fileOf(name)] || Boolean(loaded.value[fileOf(name)]);
-const regions = computed(() => [...base, ...(loaded.value.village ?? []), ...(loaded.value.island ?? [])]);
 const inGroup = computed(() =>
   group.value === 'all' ? regions.value : regions.value.filter((region) => region.group === group.value),
 );
 const isSearching = computed(() => Boolean(query.value.trim()));
-const found = computed(() => (isSearching.value ? searchRegions(inGroup.value, query.value) : inGroup.value));
+const found = computed(() => (isSearching.value ? search(inGroup.value, query.value) : inGroup.value));
 const byLevel = computed(() => {
   const lists = Object.fromEntries(LEVELS.map((name) => [name, []]));
 
@@ -79,37 +73,11 @@ const otherLevels = computed(() =>
   levelOptions.value.filter(({ value }) => value !== level.value && byLevel.value[value].length),
 );
 
-const loading = {};
-
-// Loads the villages or the islands once. After a failure, the next call tries again.
-function load(file) {
-  loading[file] ??= (async () => {
-    try {
-      const response = await fetch(FILES[file]);
-
-      if (!response.ok) {
-        throw new Error(`${FILES[file]}: ${response.status}`);
-      }
-
-      const unpack = file === 'village' ? unpackVillages : unpackIslands;
-      const list = unpack(await response.json(), base);
-
-      loaded.value = { ...loaded.value, [file]: list };
-      failed.value = false;
-    } catch (error) {
-      console.warn(error);
-      delete loading[file];
-      failed.value = true;
-    }
-  })();
-}
-
 function loadNeeded() {
   if (isSearching.value) {
-    load('village');
-    load('island');
+    loadAll();
   } else if (!isReady(level.value)) {
-    load(fileOf(level.value));
+    load(level.value);
   }
 }
 
@@ -182,23 +150,8 @@ function ariaSort(column) {
 }
 const isSorted = (id) => sorting.value[0]?.id === id;
 
-function hrefOf(region) {
-  const page = `${labels.hrefBase}${region.page}/`;
-
-  return region.code === region.page ? page : `${page}#${region.code}`;
-}
-
-const suggestions = computed(() =>
-  isSearching.value
-    ? found.value.slice(0, SUGGESTIONS).map((region) => ({
-        code: region.code,
-        name: region.name,
-        detail: region.parents.join(', ') || labels.country,
-        tag: region.postal ?? labels.tags[region.level],
-        href: hrefOf(region),
-      }))
-    : [],
-);
+const hrefOf = (code) => pageHref(code, labels.hrefBase);
+const suggestions = computed(() => (isSearching.value ? suggest(found.value) : []));
 const isWaiting = computed(
   () => !isReady(level.value) || (isSearching.value && !(isReady('village') && isReady('island'))),
 );
@@ -215,7 +168,7 @@ const { showTop } = useGrid(root, () => [query.value, level.value, group.value, 
 const rows = computed(() =>
   table.getRowModel().rows.map(({ original: region }) => ({
     region,
-    href: hrefOf(region),
+    href: hrefOf(region.code),
     place: region.parents.join(', '),
     kind: region.kind ? labels.kinds[region.kind] : '–',
     tone: TONES[region.kind] ?? 'bond',
@@ -224,6 +177,10 @@ const rows = computed(() =>
     population: formatNumber(region.population, locale),
   })),
 );
+
+function openPage(code) {
+  location.href = hrefOf(code);
+}
 
 function exportCsv() {
   const list = table.getPrePaginationRowModel().rows.map((row) => row.original);
@@ -351,7 +308,8 @@ onUnmounted(() => {
         :matches="suggestions"
         :is-loading="isWaiting && !failed"
         :labels="labels"
-        @wake="(load('village'), load('island'))"
+        @wake="loadAll"
+        @pick="openPage"
       />
     </GridIntro>
     <StatStrip v-model="group" :items="groups" :label="labels.group" />

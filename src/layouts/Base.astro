@@ -9,7 +9,7 @@ import { LOCALES, localizeHref, unlocalizedPath } from '../lib/i18n.js';
 import { icon } from '../lib/icons.js';
 import * as m from '../paraglide/messages.js';
 
-const { title, description = m.site_description(), section, indexable = true, alternatePath } = Astro.props;
+const { title, description = m.site_description(), section, indexable = true, isWide = false, alternatePath } = Astro.props;
 
 const locale = Astro.currentLocale ?? 'id';
 const pagePath = unlocalizedPath(Astro.url.pathname);
@@ -17,7 +17,8 @@ const switchPath = alternatePath ?? pagePath;
 const absoluteUrl = (targetLocale) => new URL(localizeHref(pagePath, targetLocale), Astro.site).href;
 
 const NAV_LINKS = [
-  ['regions', '/', m.nav_regions(), 'table-2'],
+  ['map', '/', m.nav_map(), 'map-pin'],
+  ['list', '/daftar/', m.nav_list(), 'table-2'],
   ['download', '/download/', m.nav_download(), 'download'],
   ['api', '/api/', m.nav_api(), 'braces'],
   ['sources', '/sources/', m.nav_sources(), 'book-open'],
@@ -107,7 +108,7 @@ const themeLabel = (mode) => m.theme_label({ mode });
         </div>
       </div>
     </header>
-    <main class="wrap" id="main">
+    <main class:list={{ wrap: !isWide, 'wide-main': isWide }} id="main">
       <slot />
     </main>
     <footer class="site-footer">
@@ -129,7 +130,7 @@ const themeLabel = (mode) => m.theme_label({ mode });
         </p>
       </div>
     </footer>
-    <nav class="tab-bar" aria-label={m.nav_main()}>
+    <nav class="tab-bar" style={`grid-template-columns: repeat(${NAV_LINKS.length}, 1fr)`} aria-label={m.nav_main()}>
       {NAV_LINKS.map(([key, href, label, iconName]) => (
         <a href={localizeHref(href, locale)} aria-current={section === key ? 'page' : undefined}><Fragment set:html={icon(iconName, { size: 18 })} />{label}</a>
       ))}

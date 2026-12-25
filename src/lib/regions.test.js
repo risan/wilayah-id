@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { searchRegions, unpackBase, unpackIslands, unpackVillages } from './regions.js';
+import { pageHref } from './use-regions.js';
 
 const base = unpackBase({
   provinces: [
@@ -77,13 +78,18 @@ test('a short code finds everything inside it, and a postal code comes before a 
   assert.deepEqual(codes('.'), codes(''));
 });
 
-test('a region knows its kind, its part of the country and its page', () => {
+test('a region knows its kind, and its part of the country', () => {
   const find = (code) => rows.find((row) => row.code === code);
 
   assert.equal(find('31.71.06.1001').kind, 'kelurahan');
   assert.deepEqual(find('31.71.06.1001').parents, ['Menteng', 'Kota Administrasi Jakarta Pusat', 'DKI Jakarta']);
   assert.equal(find('21').group, '1');
-  assert.equal(find('31.71.06.1001').page, '31.71');
-  assert.equal(find('32.00.40001').page, '32');
   assert.deepEqual(find('32.00.40001').parents, ['Jawa Barat']);
+});
+
+test('a region opens its own page, or its row on the page of its regency', () => {
+  assert.equal(pageHref('31', '/kode/'), '/kode/31/');
+  assert.equal(pageHref('31.71', '/en/kode/'), '/en/kode/31.71/');
+  assert.equal(pageHref('31.71.06.1001', '/kode/'), '/kode/31.71/#31.71.06.1001');
+  assert.equal(pageHref('32.00.40001', '/kode/'), '/kode/32/#32.00.40001');
 });

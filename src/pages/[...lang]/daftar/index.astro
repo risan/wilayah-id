@@ -1,0 +1,83 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Explorer from '../../../components/Explorer.vue';
+import '../../../styles/grid.css';
+import { DATA_DATE, loadTable } from '../../../lib/data.js';
+import { packBase } from '../../../lib/explorer-data.js';
+import { formatCompact, formatDate, formatNumber } from '../../../lib/format.js';
+import { localePaths, localizeHref } from '../../../lib/i18n.js';
+import { regionLabels } from '../../../lib/labels.js';
+import { ISLAND_GROUPS, groupOf } from '../../../lib/regions.js';
+import * as m from '../../../paraglide/messages.js';
+
+export const getStaticPaths = () => localePaths();
+
+const locale = Astro.currentLocale ?? 'id';
+const provinces = loadTable('provinces');
+const regencies = loadTable('regencies');
+const bold = (text) => `<b>${text}</b>`;
+const count = (name) => bold(formatNumber(loadTable(name).length, locale));
+
+const GROUP_NAMES = {
+  1: m.group_sumatera(),
+  3: m.group_jawa(),
+  5: m.group_nusa_tenggara(),
+  6: m.group_kalimantan(),
+  7: m.group_sulawesi(),
+  8: m.group_maluku(),
+  9: m.group_papua(),
+};
+
+const groups = ['all', ...ISLAND_GROUPS].map((key) => {
+  const isInside = ({ code }) => key === 'all' || groupOf(code) === key;
+  const name = GROUP_NAMES[key] ?? m.group_all();
+  const people = provinces.filter(isInside).reduce((total, row) => total + row.population, 0);
+  const total = regencies.filter(isInside).length;
+
+  return {
+    key,
+    name,
+    title: `${name}: ${m.count_regency({ count: total })}`,
+    icon: 'map-pin',
+    count: total,
+    figure: formatCompact(people, locale),
+    figureNote: m.group_people(),
+  };
+});
+
+const labels = {
+  ...regionLabels(locale),
+  facts: [
+    m.stat_provinces({ count: count('provinces') }),
+    m.stat_regencies({ count: count('regencies') }),
+    m.stat_districts({ count: count('districts') }),
+    m.stat_villages({ count: count('villages') }),
+    m.stat_islands({ count: count('islands') }),
+  ],
+  downloadHref: localizeHref('/download/', locale),
+  downloadAll: m.home_download(),
+  group: m.group_label(),
+  level: m.level_label(),
+  sortDefault: m.sort_default(),
+  sortBy: m.sort_by(),
+  sortDirection: m.sort_direction(),
+  sortAsc: m.sort_asc(),
+  sortDesc: m.sort_desc(),
+  csvTitle: m.csv_title(),
+  reset: m.reset_filters(),
+  note: m.home_note({ date: formatDate(DATA_DATE, locale) }),
+  pageSize: m.page_size(),
+  first: m.first_page(),
+  prev: m.prev_page(),
+  next: m.next_page(),
+  last: m.last_page(),
+};
+---
+
+<Base title={m.nav_list()} section="list">
+  <div class="intro grid-intro">
+    <h1 class="page-title">{m.list_title()}</h1>
+    <p class="lede">{m.home_lede()}</p>
+  </div>
+  <Explorer client:load packed={packBase()} groups={groups} labels={labels} />
+</Base>

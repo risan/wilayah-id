@@ -1,4 +1,4 @@
-// What the explorers of the three sites share. This file is the same in saham-id, reksadana-id and fx.
+// The browser tests of the lists in saham-id, reksadana-id and fx, for the list of this site.
 import { PHONE, expect, test } from './fixtures.js';
 
 const edges = (page) =>
@@ -35,7 +35,7 @@ async function expectFirstRowBelowHead(page) {
 
 for (const width of [768, 1024, 1440]) {
   test(`the table fits and its head stays under the toolbar at ${width} px`, async ({ page, open }) => {
-    await open('/', { width, height: 800 });
+    await open('/daftar/', { width, height: 800 });
     await expect(page.locator('.table-scroll')).toHaveAttribute('data-wide', 'false');
     await scrollDown(page);
     await expect(page.locator('.toolbar')).toHaveAttribute('data-stuck', 'true');
@@ -49,7 +49,7 @@ for (const width of [768, 1024, 1440]) {
 
 test('a phone shows cards, and nothing is wider than the screen', async ({ page, open }) => {
   for (const width of [320, PHONE.width]) {
-    await open('/', { ...PHONE, width });
+    await open('/daftar/', { ...PHONE, width });
     await expect(page.locator('.card-main').first()).toBeVisible();
     await expect(page.locator('.tbl thead')).not.toBeInViewport();
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(
@@ -59,7 +59,7 @@ test('a phone shows cards, and nothing is wider than the screen', async ({ page,
 });
 
 test('the select of a phone sorts the cards', async ({ page, open }) => {
-  await open('/', PHONE);
+  await open('/daftar/', PHONE);
 
   const first = page.locator('tbody .item-line a').first();
 
@@ -73,7 +73,7 @@ test('the select of a phone sorts the cards', async ({ page, open }) => {
 });
 
 test('sorting by a column marks it and goes back to the first row', async ({ page, open }) => {
-  await open();
+  await open('/daftar/');
   await scrollDown(page);
 
   const column = page.locator('.tbl th:not([aria-sort]):has(.sort)').nth(1);
@@ -85,7 +85,7 @@ test('sorting by a column marks it and goes back to the first row', async ({ pag
 });
 
 test('the next page starts at its first row', async ({ page, open }) => {
-  await open();
+  await open('/daftar/');
 
   const first = page.locator('tbody .item-line a').first();
   const before = await first.textContent();
@@ -97,7 +97,7 @@ test('the next page starts at its first row', async ({ page, open }) => {
 });
 
 test('the slash key goes to the search, and a click on a row opens it', async ({ page, open }) => {
-  await open();
+  await open('/daftar/');
   await page.keyboard.press('/');
   await expect(page.locator('#q')).toBeFocused();
 

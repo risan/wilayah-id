@@ -1,3 +1,4 @@
+import csv
 import json
 import re
 from pathlib import Path
@@ -24,6 +25,11 @@ def level(code):
 
 def read_json(path):
     return json.loads(Path(path).read_text(encoding='utf-8'))
+
+
+def read_table(name):
+    with open(DATA / f'{name}.csv', encoding='utf-8', newline='') as file:
+        return list(csv.DictReader(file))
 
 
 def save(path, content):
