@@ -1,11 +1,12 @@
 ---
 import Base from '../../../layouts/Base.astro';
+import SisterSites from '../../../components/SisterSites.vue';
 import { formerCodes, groupTable, loadTable } from '../../../lib/data.js';
 import { packBase } from '../../../lib/explorer-data.js';
 import { formatNumber } from '../../../lib/format.js';
 import { localePaths, localizeHref } from '../../../lib/i18n.js';
 import { icon } from '../../../lib/icons.js';
-import { kindLabels } from '../../../lib/labels.js';
+import { kindLabels, siteLabels } from '../../../lib/labels.js';
 import * as m from '../../../paraglide/messages.js';
 
 export const getStaticPaths = () =>
@@ -94,6 +95,8 @@ const description = isProvince
       {former.map((step) => m.former_code({ code: step.code, decree: step.decree })).join(' ')}
     </p>
   )}
+
+  <SisterSites client:load code={code} labels={siteLabels(locale)} />
 
   {isProvince ? (
     <section>

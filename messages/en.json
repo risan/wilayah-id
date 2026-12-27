@@ -176,5 +176,8 @@
   "map_zoom_out": "Zoom out",
   "open_map": "Show on the map",
   "api_borders": "The borders of the villages of one regency or city as TopoJSON, with their postal codes and population. For all regencies: regencies.json.",
-  "limit_borders": "Borders come from the map of Dukcapil and are simplified. They are not official, and 530 villages have no border."
+  "limit_borders": "Borders come from the map of Dukcapil and are simplified. They are not official, and 530 villages have no border.",
+  "sites_title": "More data by region",
+  "site_apbd": "Where the money of the regional government comes from, and what it pays for",
+  "site_biayahidup": "Minimum wages, food prices, and inflation"
 }

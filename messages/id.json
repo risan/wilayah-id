@@ -176,5 +176,8 @@
   "map_zoom_out": "Perkecil",
   "open_map": "Lihat di peta",
   "api_borders": "Batas desa dan kelurahan di satu kabupaten/kota sebagai TopoJSON, lengkap dengan kode pos dan penduduk. Untuk semua kabupaten/kota: regencies.json.",
-  "limit_borders": "Batas wilayah berasal dari peta Dukcapil dan disederhanakan. Batas ini tidak resmi, dan 530 desa/kelurahan tidak punya batas."
+  "limit_borders": "Batas wilayah berasal dari peta Dukcapil dan disederhanakan. Batas ini tidak resmi, dan 530 desa/kelurahan tidak punya batas.",
+  "sites_title": "Data lain per daerah",
+  "site_apbd": "Dari mana uang pemerintah daerah, dan untuk apa",
+  "site_biayahidup": "Upah minimum, harga pangan, dan inflasi"
 }
