@@ -23,18 +23,22 @@ test('a reader goes from the country to a village, and back', async ({ page }) =
   await expect(heading(page)).toHaveText('Peta wilayah Indonesia');
 });
 
+// The middle of the map is on the region, as soon as the borders are there.
+async function clickMap(page, address) {
+  await expect(async () => {
+    const box = await page.locator('.maplibregl-canvas').boundingBox();
+
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+    await expect(page).toHaveURL(address, { timeout: 500 });
+  }).toPass();
+}
+
 test('a click on the map opens the region under the pointer', async ({ page }) => {
   // A click while the map still moves would stop it halfway.
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/?kode=51');
   await expect(heading(page)).toHaveText('Bali');
-  // The middle of the map is on the island, as soon as the borders are there.
-  await expect(async () => {
-    const box = await page.locator('.maplibregl-canvas').boundingBox();
-
-    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
-    await expect(page).toHaveURL(/\?kode=51\.\d\d$/, { timeout: 500 });
-  }).toPass();
+  await clickMap(page, /\?kode=51\.\d\d$/);
   await expect(heading(page)).toHaveText(/^(Kabupaten|Kota) /);
 });
 
@@ -65,13 +69,14 @@ test('a phone shows the map above the list, and nothing is wider than the screen
 
 test('the map works on a phone without Map.groupBy', async ({ page }) => {
   await page.setViewportSize(PHONE);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.addInitScript(() => {
     delete Map.groupBy;
   });
   await page.goto('/?kode=32.73');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Kota Bandung');
-  await expect(page.locator('.maplibregl-canvas')).toBeVisible();
-  await page.getByRole('link', { name: /^Coblong/ }).click();
+  await clickMap(page, /\?kode=32\.73\.\d\d$/);
+  await page.goto('/?kode=32.73.02');
   await expect(page.locator('.map-panel').getByRole('link', { name: /32\.73\.02\.\d{4}/ })).toHaveCount(6);
 });
 

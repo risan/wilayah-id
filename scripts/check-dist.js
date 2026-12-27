@@ -89,8 +89,11 @@ if (sourceMaps.length > 0) {
 }
 
 // See `older-phones` in astro.config.mjs.
-const NEWER_CODE = { '.js': /\bstatic\s*\{/, '.css': /@media[^{]*[<>]/ };
-const untranslated = files.filter((file) => NEWER_CODE[path.extname(file)]?.test(readFileSync(file, 'utf8')));
+// Pages have scripts and styles inside too.
+const NEWER_CODE = /\bstatic\s*\{|@media[^{]*[<>]/;
+const untranslated = files.filter(
+  (file) => /\.(js|css|html)$/.test(file) && NEWER_CODE.test(readFileSync(file, 'utf8')),
+);
 
 if (untranslated.length > 0) {
   console.error(`Older phones cannot read these files:\n${untranslated.join('\n')}`);

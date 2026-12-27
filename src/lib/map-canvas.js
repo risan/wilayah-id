@@ -59,9 +59,12 @@ function adapt(layer, theme, locale) {
 
 // Without the base map, the shapes still work.
 async function loadStyle(theme, locale) {
+  // Not AbortSignal.timeout, which iOS 15 does not have.
+  const request = new AbortController();
+  const timer = setTimeout(() => request.abort(), BASE_STYLE_TIMEOUT);
+
   try {
-    // iOS 15 has no AbortSignal.timeout.
-    const response = await fetch(BASE_STYLES[theme], { signal: AbortSignal.timeout?.(BASE_STYLE_TIMEOUT) });
+    const response = await fetch(BASE_STYLES[theme], { signal: request.signal });
 
     if (!response.ok) {
       throw new Error(`Base map: ${response.status}`);
@@ -83,6 +86,8 @@ async function loadStyle(theme, locale) {
       sources: {},
       layers: [{ id: 'background', type: 'background', paint: { 'background-color': INK[theme].land } }],
     };
+  } finally {
+    clearTimeout(timer);
   }
 }
 
