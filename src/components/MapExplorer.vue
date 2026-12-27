@@ -1,10 +1,12 @@
 <script setup>
 import { computed, onMounted, onUnmounted, ref, shallowRef, watch } from 'vue';
 import RegionSearch from './RegionSearch.vue';
+import SisterSites from './SisterSites.vue';
 import { DENSITY_STEPS, densityColors, densityOf } from '../lib/density.js';
 import { formatCompact, formatNumber } from '../lib/format.js';
 import { regencyRegions } from '../lib/regency-regions.js';
 import { codeLevel } from '../lib/regions.js';
+import { hasSites } from '../lib/sites.js';
 import { boundsOf, childShapes, CHILD_LENGTH, containerOf, contextShapes } from '../lib/shapes.js';
 import { pageHref, useRegions } from '../lib/use-regions.js';
 
@@ -394,6 +396,7 @@ onUnmounted(() => {
       <p v-if="selected" class="panel-actions">
         <a class="btn" :href="hrefOf(code)">{{ labels.openPage }}</a>
       </p>
+      <SisterSites v-if="!code || hasSites(level)" :code :labels="labels.sisterSites" />
       <p v-if="isLoading" role="status">{{ labels.loading }}</p>
       <p v-if="failed" role="alert">
         {{ labels.failed }} <button class="btn" type="button" @click="loadSelected">{{ labels.retry }}</button>

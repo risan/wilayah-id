@@ -11,6 +11,15 @@ export const kindLabels = () => ({
   uninhabited: m.kind_uninhabited(),
 });
 
+export const siteLabels = (locale) => ({
+  locale,
+  title: m.sites_title(),
+  sites: {
+    apbd: { name: 'APBD', hint: m.site_apbd() },
+    biayahidup: { name: 'Biaya Hidup', hint: m.site_biayahidup() },
+  },
+});
+
 // What the map and the list both show.
 export const regionLabels = (locale) => ({
   locale,

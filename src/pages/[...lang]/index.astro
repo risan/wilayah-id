@@ -4,7 +4,7 @@ import MapExplorer from '../../components/MapExplorer.vue';
 import '../../styles/grid.css';
 import { packBase } from '../../lib/explorer-data.js';
 import { localePaths, localizeHref } from '../../lib/i18n.js';
-import { regionLabels } from '../../lib/labels.js';
+import { regionLabels, siteLabels } from '../../lib/labels.js';
 import * as m from '../../paraglide/messages.js';
 
 export const getStaticPaths = () => localePaths();
@@ -13,6 +13,7 @@ const locale = Astro.currentLocale ?? 'id';
 
 const labels = {
   ...regionLabels(locale),
+  sisterSites: siteLabels(locale),
   title: m.map_title(),
   lede: m.map_lede(),
   mapLabel: m.map_label(),
