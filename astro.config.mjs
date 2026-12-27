@@ -1,10 +1,12 @@
-import { rename, rmdir } from 'node:fs/promises';
+import { rename, rmdir, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { paraglideVitePlugin } from '@inlang/paraglide-js';
 import vue from '@astrojs/vue';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'astro/config';
 import { publishMaps } from './src/vendor/ooops/upload-maps.mjs';
+
+const SITE = 'https://wilayah.risanb.com';
 
 // Astro only writes the root 404 page as 404.html. Cloudflare serves the nearest 404.html up the path, so /en/ needs its own.
 const englishNotFoundPage = {
@@ -19,6 +21,23 @@ const englishNotFoundPage = {
   },
 };
 
+// The list of all pages for search engines. `public/robots.txt` says where it is.
+const sitemap = {
+  name: 'sitemap',
+  hooks: {
+    'astro:build:done': async ({ dir, pages }) => {
+      const urls = pages
+        .filter(({ pathname }) => !/(^|\/)404\/$/.test(pathname))
+        .map(({ pathname }) => `<url><loc>${SITE}/${pathname}</loc></url>`);
+
+      await writeFile(
+        fileURLToPath(new URL('sitemap.xml', dir)),
+        `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`,
+      );
+    },
+  },
+};
+
 // Only `main` in Workers Builds uploads the source maps. Every build deletes them, because they are not public.
 const sourceMaps = {
   name: 'source-maps',
@@ -28,10 +47,10 @@ const sourceMaps = {
 };
 
 export default defineConfig({
-  site: 'https://wilayah.risanb.com',
+  site: SITE,
   output: 'static',
   build: { concurrency: 1 },
-  integrations: [vue({ appEntrypoint: '/src/lib/vue-app.js' }), englishNotFoundPage, sourceMaps],
+  integrations: [vue({ appEntrypoint: '/src/lib/vue-app.js' }), englishNotFoundPage, sitemap, sourceMaps],
   vite: {
     environments: { client: { build: { sourcemap: 'hidden' } } },
     plugins: [

@@ -43,6 +43,17 @@ for (const notFoundPage of ['404.html', 'en/404.html']) {
   }
 }
 
+// Search engines get exactly the pages that have an address of their own.
+const addresses = files
+  .filter((file) => file.endsWith('.html'))
+  .flatMap((file) => readFileSync(file, 'utf8').match(/(?<=<link rel="canonical" href=")[^"]+/g) ?? []);
+const listed = readFileSync(path.join(DIST_DIR, 'sitemap.xml'), 'utf8').match(/(?<=<loc>)[^<]+/g) ?? [];
+
+if (!listed.length || String(listed.sort()) !== String(addresses.sort())) {
+  console.error(`sitemap.xml has ${listed.length} pages, and ${addresses.length} pages have an address.`);
+  process.exit(1);
+}
+
 // Pagepulse counts each page once, without holding up the other scripts, and lists the broken links that lead to a 404 page.
 for (const file of files.filter((name) => name.endsWith('.html'))) {
   const html = readFileSync(file, 'utf8');
