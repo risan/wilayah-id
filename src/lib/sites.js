@@ -4,6 +4,7 @@
 export const SITES = [
   { id: 'apbd', origin: 'https://apbd.risanb.com' },
   { id: 'biayahidup', origin: 'https://biayahidup.risanb.com' },
+  { id: 'bencana', origin: 'https://bencana.risanb.com' },
 ];
 
 export const hasSites = (level) => level === 'province' || level === 'regency';

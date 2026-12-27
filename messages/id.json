@@ -179,5 +179,6 @@
   "limit_borders": "Batas wilayah berasal dari peta Dukcapil dan disederhanakan. Batas ini tidak resmi, dan 530 desa/kelurahan tidak punya batas.",
   "sites_title": "Data lain per daerah",
   "site_apbd": "Dari mana uang pemerintah daerah, dan untuk apa",
-  "site_biayahidup": "Upah minimum, harga pangan, dan inflasi"
+  "site_biayahidup": "Upah minimum, harga pangan, dan inflasi",
+  "site_bencana": "Korban dan rumah rusak karena bencana"
 }
