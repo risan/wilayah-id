@@ -70,7 +70,9 @@ test('the map works on a phone without Map.groupBy', async ({ page }) => {
   });
   await page.goto('/?kode=32.73');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Kota Bandung');
-  await expect(page.locator('.map-panel')).toContainText('Sukasari');
+  await expect(page.locator('.maplibregl-canvas')).toBeVisible();
+  await page.getByRole('link', { name: /^Coblong/ }).click();
+  await expect(page.locator('.map-panel').getByRole('link', { name: /32\.73\.02\.\d{4}/ })).toHaveCount(6);
 });
 
 test('an unknown code shows the country', async ({ page }) => {
