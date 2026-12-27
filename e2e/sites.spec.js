@@ -2,6 +2,7 @@ import { PHONE, expect, test } from './fixtures.js';
 
 const APBD = 'apbd.risanb.com';
 const LIVING = 'biayahidup.risanb.com';
+const DISASTERS = 'bencana.risanb.com';
 
 const factsOf = (host, code, value) => ({
   code,
@@ -37,12 +38,15 @@ test('the page of a region shows the numbers of each site, in the language of th
   await serve(page, {
     [`${APBD} 32.04`]: factsOf(APBD, '32.04', 'Rp1'),
     [`${LIVING} 32.04`]: factsOf(LIVING, '32.04', 'Rp2'),
+    [`${DISASTERS} 32.04`]: factsOf(DISASTERS, '32.04', '89'),
   });
   await page.goto('/kode/32.04/');
   await expect(card(page, 'APBD')).toContainText('Rp1');
   await expect(card(page, 'APBD')).toHaveAttribute('href', `https://${APBD}/32.04/`);
   await expect(card(page, 'Biaya Hidup')).toContainText('Rp2');
   await expect(card(page, 'Biaya Hidup')).toHaveAttribute('href', `https://${LIVING}/32.04/`);
+  await expect(card(page, 'Bencana')).toContainText('89');
+  await expect(card(page, 'Bencana')).toHaveAttribute('href', `https://${DISASTERS}/32.04/`);
 
   await page.goto('/en/kode/32.04/');
   await expect(card(page, 'APBD')).toContainText('Rp1 EN');
