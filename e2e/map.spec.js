@@ -63,6 +63,16 @@ test('a phone shows the map above the list, and nothing is wider than the screen
   );
 });
 
+test('the map works on a phone without Map.groupBy', async ({ page }) => {
+  await page.setViewportSize(PHONE);
+  await page.addInitScript(() => {
+    delete Map.groupBy;
+  });
+  await page.goto('/?kode=32.73');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Kota Bandung');
+  await expect(page.locator('.map-panel')).toContainText('Sukasari');
+});
+
 test('an unknown code shows the country', async ({ page }) => {
   // The last ones have a correct form, so only the files of the regency tell that they do not exist.
   for (const code of ['99.99', '32.00', '32.00.01.1001', '32.73abc', '32.73.99', '32.73.02.1999', '32.73.40001']) {
