@@ -1,3 +1,5 @@
+import './older-browsers.js';
+
 // In production, Vue only prints its errors, so error reports would miss them. This passes them to the browser, where
 // errors.js sees them. It does not import that file, because the components must also start without it.
 export default (app) => {
