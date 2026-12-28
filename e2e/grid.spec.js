@@ -107,3 +107,26 @@ test('the slash key goes to the search, and a click on a row opens it', async ({
   await row.locator('td').last().click();
   await expect(page).toHaveURL(href);
 });
+
+test('without `overflow: clip`, as on iOS 15, the head stays and a long name does not widen a phone', async ({
+  page,
+  open,
+}) => {
+  await page.route('**/*.css', async (route) => {
+    const response = await route.fetch();
+    const text = await response.text();
+
+    await route.fulfill({ response, body: text.replaceAll('overflow:clip', 'overflow:unknown') });
+  });
+
+  await open('/daftar/', { width: 768, height: 800 });
+  await scrollDown(page);
+
+  const { toolbar, head } = await edges(page);
+
+  expect(Math.abs(head.top - toolbar.bottom)).toBeLessThanOrEqual(2);
+
+  await open('/daftar/?level=village&q=31.01.02.1001', PHONE);
+  await expect(page.locator('.card-main')).toHaveCount(1);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(PHONE.width);
+});
