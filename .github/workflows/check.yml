@@ -70,6 +70,6 @@ jobs:
       # Also checks the pages. The result is not kept: Cloudflare builds the site itself.
       - run: npm run build
       # Checks the deploy without an upload or a login.
-      - run: npx cf deploy ./dist --dry-run
+      - run: npm run cf:deploy -- --dry-run
       # In Chrome without a window, on the site that was just built. The runner has Chrome already.
       - run: npm run test:e2e

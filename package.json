@@ -13,7 +13,8 @@
     "test:e2e": "playwright test",
     "lint": "oxlint --threads=2 src scripts e2e astro.config.mjs playwright.config.js",
     "format": "oxfmt --threads=2 .oxlintrc.json .oxfmtrc.json astro.config.mjs playwright.config.js e2e scripts package.json 'src/components/**/*.vue' src/styles/grid.css 'src/{lib,pages}/**/*.js' '!src/lib/icons.js'",
-    "format:check": "npm run format -- --check"
+    "format:check": "npm run format -- --check",
+    "cf:deploy": "cf deploy ./dist"
   },
   "dependencies": {
     "@astrojs/vue": "^7.1.7",
