@@ -1,11 +1,11 @@
 import { captureException, init } from '../vendor/ooops/index.js';
 
 export const ORIGIN = 'https://wilayah.risanb.com';
-const ENDPOINT = 'https://errors.risanb.com/api/ingest';
+const ENDPOINT = 'https://patrol.risanb.com/api/ingest';
 // Public: it can only send errors.
 const KEY = '175c83c6409ddbd02eaab0a919f351cb';
 
-// Errors go to Ooops!, the site owner's own error tracker, and only from the live site.
+// Errors go to PagePatrol, the site owner's own error tracker, and only from the live site.
 export function startErrorReports({
   origin = globalThis.location?.origin,
   release = globalThis.document?.documentElement.dataset.release,
