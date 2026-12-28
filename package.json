@@ -13,7 +13,8 @@
     "test:e2e": "playwright test",
     "lint": "oxlint --threads=2 src scripts e2e astro.config.mjs playwright.config.js",
     "format": "oxfmt --threads=2 .oxlintrc.json .oxfmtrc.json astro.config.mjs playwright.config.js e2e scripts package.json 'src/components/**/*.vue' src/styles/grid.css 'src/{lib,pages}/**/*.js' '!src/lib/icons.js'",
-    "format:check": "npm run format -- --check"
+    "format:check": "npm run format -- --check",
+    "cf:deploy": "cf deploy ./dist"
   },
   "dependencies": {
     "@astrojs/vue": "^7.1.7",
@@ -32,6 +33,7 @@
     "@inlang/plugin-message-format": "4.4.0",
     "@playwright/test": "^1.66.1",
     "@tailwindcss/vite": "^4.3.5",
+    "cf": "^1.4.0",
     "mapshaper": "^0.8.31",
     "oxfmt": "^0.83.0",
     "oxlint": "^1.98.0",
