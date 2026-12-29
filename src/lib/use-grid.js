@@ -56,16 +56,22 @@ export function showSelected(list) {
   }
 }
 
+// The `/` key goes to the search box. In an open list it does nothing, also not the quick search of Firefox.
+export function focusSearch(event) {
+  if (event.key !== '/' || event.target.closest(FIELDS)) {
+    return;
+  }
+
+  event.preventDefault();
+
+  if (!event.target.closest('[role="listbox"]')) {
+    document.querySelector('#q').focus();
+  }
+}
+
 // `getOrder` returns what decides the rows and their order: the filters and the sorting.
 export function useGrid(root, getOrder) {
   let stopFollowing;
-
-  function focusSearch(event) {
-    if (event.key === '/' && !event.target.closest(FIELDS)) {
-      event.preventDefault();
-      root.value.querySelector('#q').focus();
-    }
-  }
 
   onMounted(() => {
     stopFollowing = followToolbar(root.value);

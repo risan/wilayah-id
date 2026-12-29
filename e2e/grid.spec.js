@@ -82,6 +82,14 @@ test('the lists work with the keyboard and with a click of a screen reader', asy
   await checkSelect(page.locator('#size'), 'Baris per halaman');
   await expect(page.locator('tbody tr').nth(49)).toBeAttached();
 
+  // The key of the search box does nothing in an open list.
+  const active = page.getByRole('option').and(page.locator('[data-highlighted]'));
+
+  await page.locator('#size').press('Enter');
+  await expect(active).toBeFocused();
+  await page.keyboard.press('/');
+  await expect(active).toBeFocused();
+
   await open('/daftar/', PHONE);
   await checkSelect(page.locator('#sort-select'), 'Urutkan berdasarkan');
 });
