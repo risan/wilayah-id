@@ -11,7 +11,7 @@ const props = defineProps({
   labels: { type: Object, required: true },
 });
 
-const sorting = computed(() => props.table.getState().sorting[0] ?? { id: '', desc: false });
+const sorting = computed(() => props.table.atoms.sorting.get()[0] ?? { id: '', desc: false });
 
 function choose(id) {
   props.table.setSorting(id ? [{ id, desc: Boolean(props.table.getColumn(id).columnDef.sortDescFirst) }] : []);

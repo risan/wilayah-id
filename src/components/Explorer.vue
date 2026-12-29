@@ -1,6 +1,16 @@
 <script setup>
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
-import { getCoreRowModel, getPaginationRowModel, getSortedRowModel, useVueTable } from '@tanstack/vue-table';
+import {
+  columnVisibilityFeature,
+  createPaginatedRowModel,
+  createSortedRowModel,
+  rowPaginationFeature,
+  rowSortingFeature,
+  sortFn_alphanumeric,
+  sortFn_text,
+  tableFeatures,
+  useTable,
+} from '@tanstack/vue-table';
 import GridIntro from './GridIntro.vue';
 import GridPager from './GridPager.vue';
 import RegionCell from './RegionCell.vue';
@@ -109,7 +119,16 @@ const columnVisibility = computed(() => ({
   ...Object.fromEntries(columns.slice(2).map(({ id }) => [id, isShown(id)])),
 }));
 
-const table = useVueTable({
+const features = tableFeatures({
+  columnVisibilityFeature,
+  rowSortingFeature,
+  rowPaginationFeature,
+  sortedRowModel: createSortedRowModel(),
+  paginatedRowModel: createPaginatedRowModel(),
+  sortFns: { alphanumeric: sortFn_alphanumeric, text: sortFn_text },
+});
+const table = useTable({
+  features,
   get data() {
     return filtered.value;
   },
@@ -135,9 +154,6 @@ const table = useVueTable({
   },
   enableMultiSort: false,
   autoResetPageIndex: false,
-  getCoreRowModel: getCoreRowModel(),
-  getSortedRowModel: getSortedRowModel(),
-  getPaginationRowModel: getPaginationRowModel(),
 });
 
 const sortOptions = computed(() => [
@@ -185,7 +201,7 @@ function openPage(code) {
 }
 
 function exportCsv() {
-  const list = table.getPrePaginationRowModel().rows.map((row) => row.original);
+  const list = table.getPrePaginatedRowModel().rows.map((row) => row.original);
   const fields = {
     code: (region) => region.code,
     name: (region) => region.name,
