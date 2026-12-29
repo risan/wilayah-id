@@ -8,6 +8,7 @@ import { regencyRegions } from '../lib/regency-regions.js';
 import { codeLevel } from '../lib/regions.js';
 import { hasSites } from '../lib/sites.js';
 import { boundsOf, childShapes, CHILD_LENGTH, containerOf, contextShapes } from '../lib/shapes.js';
+import { focusSearch } from '../lib/use-grid.js';
 import { pageHref, useRegions } from '../lib/use-regions.js';
 import '../styles/explorer.css';
 
@@ -288,13 +289,6 @@ function syncTheme() {
   if (theme.value !== currentTheme()) {
     theme.value = currentTheme();
     map?.setTheme(theme.value);
-  }
-}
-
-function focusSearch(event) {
-  if (event.key === '/' && !event.target.closest('input, select, textarea')) {
-    event.preventDefault();
-    document.querySelector('#q').focus();
   }
 }
 

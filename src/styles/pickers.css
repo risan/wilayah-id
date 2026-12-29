@@ -120,6 +120,8 @@
 .picker-option {
   position: relative;
   display: flex;
+  /* A list that is too long scrolls, and does not make its options lower than their text. */
+  flex: none;
   align-items: center;
   min-height: 30px;
   padding: var(--s-1) 32px var(--s-1) var(--s-3);

@@ -68,6 +68,31 @@ for (const path of ['/', '/daftar/']) {
   });
 }
 
+for (const path of ['/', '/daftar/']) {
+  test(`the results of a search keep their height and the focus on ${path}`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 360 });
+    await page.goto(path);
+    await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
+    await page.locator('#q').fill('bandung');
+
+    const results = page.getByRole('option');
+
+    await expect(results).toHaveCount(8);
+    // In a list that does not fit, two lines of text must not be squeezed into a lower row.
+    expect(await results.evaluateAll((all) => all.filter((row) => row.scrollHeight > row.clientHeight))).toEqual([]);
+
+    // A click beside a result moves the focus to the list. There, the key of the search box and of Firefox does nothing.
+    const isDone = await page.getByRole('listbox').evaluate((list) => {
+      list.focus();
+
+      return !list.dispatchEvent(new KeyboardEvent('keydown', { key: '/', bubbles: true, cancelable: true }));
+    });
+
+    expect(isDone).toBe(true);
+    await expect(page.locator('#q')).not.toBeFocused();
+  });
+}
+
 test('a reader who is in the search box before the scripts start can search', async ({ page }) => {
   const start = await holdScripts(page);
 
