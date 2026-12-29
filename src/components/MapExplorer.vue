@@ -488,8 +488,14 @@ onUnmounted(() => {
   background: var(--accent-wash);
 }
 .region-list a[aria-current] {
-  box-shadow: inset 3px 0 var(--accent);
-  background: var(--accent-wash);
+  --muted: var(--ink-2);
+
+  background: var(--option-active);
+}
+/* For the high contrast mode of Windows, which has no backgrounds. */
+.region-list a[aria-current]:not(:focus-visible) {
+  outline: 2px solid transparent;
+  outline-offset: -2px;
 }
 .list-name {
   font-weight: var(--fw-label);
