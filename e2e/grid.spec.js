@@ -1,5 +1,5 @@
 // The browser tests of the lists in saham-id, reksadana-id and fx, for the list of this site.
-import { choose, expect, PHONE, test } from './fixtures.js';
+import { checkSelect, choose, expect, PHONE, test } from './fixtures.js';
 
 const edges = (page) =>
   page.evaluate(() => {
@@ -70,6 +70,20 @@ test('the select of a phone sorts the cards', async ({ page, open }) => {
 
   await page.locator('.sort-picker .icon-btn').click();
   await expect(first).not.toHaveText(before);
+
+  await page.reload();
+  await expect(page.locator('#sort-select')).toHaveText('Nama');
+  await choose(page.locator('#sort-select'), 'Urutan awal');
+  await expect(page).not.toHaveURL(/sort=/);
+});
+
+test('the lists work with the keyboard and with a click of a screen reader', async ({ page, open }) => {
+  await open('/daftar/?level=regency');
+  await checkSelect(page.locator('#size'), 'Baris per halaman');
+  await expect(page.locator('tbody tr').nth(49)).toBeAttached();
+
+  await open('/daftar/', PHONE);
+  await checkSelect(page.locator('#sort-select'), 'Urutkan berdasarkan');
 });
 
 test('a name with a number comes after the other names', async ({ page, open }) => {

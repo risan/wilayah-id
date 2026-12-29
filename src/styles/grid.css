@@ -57,6 +57,7 @@
 .intro-stats a {
   display: inline-flex;
   align-items: center;
+  min-height: 24px;
   font-weight: var(--fw-label);
 }
 .intro-stats a .icon {

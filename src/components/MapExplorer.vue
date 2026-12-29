@@ -276,7 +276,7 @@ function hoverMap(target, point) {
   const region = byCode.value.get(target);
 
   // The tip stays inside the map.
-  const sides = point && { 'is-right': point.x < 270, 'is-above': point.y > canvas.value.clientHeight - 130 };
+  const sides = point && { 'is-right': point.x < 270, 'is-above': point.y > canvas.value.clientHeight - 170 };
 
   hovered.value = region ? { region, sides, x: point.x, y: point.y } : null;
 }
@@ -359,12 +359,12 @@ onUnmounted(() => {
         <span>{{ number(hovered.region.population) }} {{ labels.people }}</span>
         <span v-if="hovered.region.postal">{{ labels.columns.postal }} {{ hovered.region.postal }}</span>
       </div>
-      <div class="map-legend">
+      <div v-if="!noMap" class="map-legend">
         <p>{{ labels.legend }}</p>
         <ol>
           <li v-for="step in legend" :key="step.from">
             <span class="swatch" :style="{ background: step.color, opacity }"></span
-            >{{ step.from ? formatCompact(step.from, locale) : '' }}
+            ><span>{{ step.from ? formatCompact(step.from, locale) : '' }}</span>
           </li>
         </ol>
       </div>

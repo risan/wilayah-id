@@ -102,6 +102,13 @@
   scrollbar-color: color-mix(in srgb, var(--muted) 58%, transparent) transparent;
   scrollbar-width: thin;
 }
+/* This part of a select scrolls, and Reka hides its scrollbar. Without one, a mouse without a wheel cannot reach the end. */
+.picker-list [data-reka-select-viewport] {
+  scrollbar-width: thin !important;
+}
+.picker-list [data-reka-select-viewport]::-webkit-scrollbar {
+  display: block !important;
+}
 .picker-list.is-select {
   min-width: var(--reka-select-trigger-width);
   max-height: min(368px, var(--reka-select-content-available-height, 60vh));
@@ -117,12 +124,19 @@
   min-height: 32px;
   padding: var(--s-2) 32px var(--s-2) var(--s-3);
   border-radius: var(--r-1);
-  outline: none;
+  /* For the high contrast mode of Windows, which has no backgrounds and shadows. */
+  outline: 2px solid transparent;
+  outline-offset: -2px;
   cursor: pointer;
   user-select: none;
 }
+.picker-option:not([data-highlighted]) {
+  outline: none;
+}
+/* The option that Enter takes, which can be another one than the chosen one. */
 .picker-option[data-highlighted] {
-  background: var(--panel);
+  background: var(--accent-wash);
+  box-shadow: inset 3px 0 var(--accent);
 }
 .picker-option[data-state='checked'] {
   font-weight: var(--fw-strong);

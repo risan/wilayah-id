@@ -107,8 +107,12 @@
   width: 42px;
   color: var(--ink-2);
   font-variant-numeric: tabular-nums;
-  /* A number stands under the border between two colours. */
-  text-indent: -50%;
+}
+/* A number stands under the border between two colours. */
+.map-legend ol li > :last-child {
+  justify-self: start;
+  white-space: nowrap;
+  transform: translateX(-50%);
 }
 .period {
   display: flex;
@@ -212,29 +216,36 @@
 .food-price {
   font-weight: var(--fw-strong);
 }
-.map-view .maplibregl-ctrl-group {
+/* The styles of MapLibre can load later, so these selectors are more exact. */
+.map-page .map-view .maplibregl-ctrl-group {
   border: 1px solid var(--rule);
   background: var(--surface);
   box-shadow: none;
 }
-.map-view .maplibregl-ctrl-group button + button {
+.map-page .map-view .maplibregl-ctrl-group button + button {
   border-color: var(--rule);
 }
-.map-view .maplibregl-ctrl-icon {
+.map-page .map-view .maplibregl-ctrl-icon {
   filter: var(--map-icon-filter);
 }
-.map-view .maplibregl-ctrl-attrib {
+.map-page .map-view .maplibregl-ctrl-attrib {
   background: var(--surface);
   color: var(--muted);
   font-family: var(--sans);
   font-size: var(--fs-xs);
 }
-.map-view .maplibregl-ctrl-attrib a {
+.map-page .map-view .maplibregl-ctrl-attrib a {
   color: inherit;
 }
-.map-view .maplibregl-ctrl-attrib-button {
+.map-page .map-view .maplibregl-ctrl-attrib-button {
   background-color: transparent;
   filter: var(--map-icon-filter);
+}
+/* The credits need the width beside the legend, so the legend goes above them. */
+@media (max-width: 1279px) {
+  .map-legend {
+    bottom: 60px;
+  }
 }
 @media (max-width: 759px) {
   .map-page {
@@ -243,7 +254,8 @@
     height: auto;
   }
   .map-view {
-    height: 56svh;
+    /* A phone on its side is low, and the legend may not cover the middle. */
+    height: max(56svh, 300px);
     border-bottom: 1px solid var(--rule);
   }
   .map-panel {
@@ -256,7 +268,6 @@
   }
   /* The credits of the map are at the bottom, over the whole width and two lines. */
   .map-legend {
-    bottom: 60px;
     left: var(--s-3);
   }
   .map-legend li {

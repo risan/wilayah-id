@@ -78,6 +78,7 @@ function pick(code) {
       <ComboboxContent
         v-if="query.trim()"
         class="picker-list is-combo"
+        :aria-label="labels.search"
         position="popper"
         :side-offset="4"
         :collision-padding="8"

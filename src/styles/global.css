@@ -316,7 +316,7 @@ pre,
 kbd,
 .mono {
   font-family: var(--mono);
-  font-size: 0.9em;
+  font-size: max(0.9em, var(--fs-xs));
   font-variant-numeric: normal;
 }
 
@@ -546,19 +546,20 @@ main.wrap {
   flex-wrap: wrap;
   gap: var(--s-1) var(--s-4);
 }
-.footer-credits a {
-  display: inline-block;
-  padding: var(--s-1) 0;
-}
 
 .site-footer a {
   color: var(--ink-2);
 }
 /* A finger needs 24px. */
-.footer-links a {
+:is(.footer-links, .footer-credits, .crumbs) a {
   display: inline-flex;
   align-items: center;
+  min-width: 24px;
   min-height: 24px;
+}
+/* In a table, the link gets higher and the row does not. */
+.tbl :is(td, th) > a:not([class]) {
+  padding-block: var(--s-2);
 }
 
 @media (max-width: 719px) {
@@ -670,6 +671,7 @@ main.wrap {
   color: var(--muted);
 }
 
+small,
 .small {
   font-size: var(--fs-sm);
 }

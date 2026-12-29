@@ -26,6 +26,8 @@ BORDERS = DATA / 'borders'
 # The largest shift of a border, in metres.
 VILLAGE_DETAIL = 40
 REGENCY_DETAIL = 500
+# How many times finer the grid of a file becomes, when its points do not fit the grid.
+FINER = 100
 
 
 def signed_area(ring):
@@ -97,6 +99,32 @@ def mapshaper(*arguments):
         raise RuntimeError(result.stderr)
 
 
+def write_whole_numbers(path):
+    """Give a file with points between the lines of its grid a grid that is 100 times finer.
+
+    `fix-geometry` adds such points, but TopoJSON has only whole numbers when a file has a grid.
+    """
+    topology = json.loads(path.read_text())
+
+    if all(isinstance(number, int) for arc in topology['arcs'] for point in arc for number in point):
+        return
+
+    for arc in topology['arcs']:
+        # A point is the step from the one before it, so only the sums can be rounded.
+        exact = [0, 0]
+        before = [0, 0]
+
+        for point in arc:
+            for axis in (0, 1):
+                exact[axis] += point[axis]
+                now = round(exact[axis] * FINER)
+                point[axis] = now - before[axis]
+                before[axis] = now
+
+    topology['transform']['scale'] = [step / FINER for step in topology['transform']['scale']]
+    path.write_text(json.dumps(topology, ensure_ascii=False, separators=(',', ':')))
+
+
 def build_province(folder, output, province):
     """Join the shapes of a village, and write its regencies twice: with all villages, and as one shape each."""
     mapshaper(
@@ -137,6 +165,9 @@ def main():
             '-rename-fields', 'c=r',
             '-o', output / 'regencies.json', 'format=topojson', 'quantization=50000', 'fix-geometry',
         )
+
+        for path in output.iterdir():
+            write_whole_numbers(path)
 
         # Only a complete result replaces the files that are there.
         shutil.rmtree(BORDERS, ignore_errors=True)
