@@ -110,7 +110,7 @@ def build_province(folder, output, province):
         '-simplify', f'interval={VILLAGE_DETAIL}', 'keep-shapes', 'target=1',
         '-split', 'r',
         '-each', 'delete this.properties.r', 'target=*',
-        '-o', output, 'format=topojson', 'extension=json', 'singles', 'quantization=20000', 'target=*',
+        '-o', output, 'format=topojson', 'extension=json', 'singles', 'quantization=20000', 'fix-geometry', 'target=*',
     )
 
 
@@ -129,10 +129,13 @@ def main():
             '-i', *(folder / f'regencies-{province}.geojson' for province in provinces), 'combine-files',
             '-merge-layers', 'name=regencies',
             '-clean',
-            '-simplify', f'interval={REGENCY_DETAIL}', 'keep-shapes',
             '-filter-islands', 'min-area=1km2', 'keep-shapes',
+            # As shapes of their own, because `keep-shapes` keeps only the largest island of a shape.
+            '-explode',
+            '-simplify', f'interval={REGENCY_DETAIL}', 'keep-shapes',
+            '-dissolve', 'r',
             '-rename-fields', 'c=r',
-            '-o', output / 'regencies.json', 'format=topojson', 'quantization=50000',
+            '-o', output / 'regencies.json', 'format=topojson', 'quantization=50000', 'fix-geometry',
         )
 
         # Only a complete result replaces the files that are there.

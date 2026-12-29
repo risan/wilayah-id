@@ -12,7 +12,7 @@ const emit = defineEmits(['turn']);
 
 const SIZES = ['10', '25', '50', '100'].map((value) => ({ value, label: value }));
 
-const pagination = computed(() => props.table.getState().pagination);
+const pagination = computed(() => props.table.atoms.pagination.get());
 const pageCount = computed(() => props.table.getPageCount());
 
 function turn(step) {

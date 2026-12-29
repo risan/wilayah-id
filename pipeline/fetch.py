@@ -1,6 +1,7 @@
 """Download every source into raw/. Files that are already there are kept, so an interrupted run can continue."""
 
 import html
+import http.client
 import io
 import json
 import re
@@ -35,7 +36,8 @@ def request(url, data=None, timeout=60, tries=4):
     for attempt in range(tries):
         try:
             return urllib.request.urlopen(urllib.request.Request(url, body, AGENT), timeout=timeout).read()
-        except OSError:
+        # A download that stops halfway is an HTTPException, which is no OSError.
+        except (OSError, http.client.HTTPException):
             if attempt == tries - 1:
                 raise
 
@@ -56,11 +58,13 @@ def fetch_postal(prefix):
     if path.exists():
         return
 
+    page = request(POS, {'kodepos': prefix}).decode('utf-8', 'replace')
     # The search also finds the two digits inside a code. build.py removes the repeated rows.
-    rows = list(cell_rows(request(POS, {'kodepos': prefix}).decode('utf-8', 'replace')))
+    rows = list(cell_rows(page))
 
-    if not rows:
-        raise RuntimeError(f'Pos Indonesia returned no rows for {prefix}')
+    # The end of the page is missing when the connection stopped.
+    if not rows or '</html>' not in page:
+        raise RuntimeError(f'Pos Indonesia returned no complete table for {prefix}')
 
     write_json(path, rows)
 
@@ -112,6 +116,18 @@ def fetch_dukcapil(folder, first, geometry):
     write_json(path, result['features'])
 
 
+def check_dukcapil():
+    """The ids are written above, so other rows at the source would be missed without a message."""
+    result = json.loads(request(DUKCAPIL, {'where': '1=1', 'returnIdsOnly': 'true', 'f': 'json'}, timeout=600))
+    ids = sorted(result.get('objectIds') or [])
+
+    if ids != list(range(DUKCAPIL_IDS.start, DUKCAPIL_LAST + 1)):
+        raise RuntimeError(
+            f'Dukcapil has {len(ids)} villages with other ids: change DUKCAPIL_IDS, '
+            'and remove raw/dukcapil and raw/borders'
+        )
+
+
 def fetch_villages(first):
     """The people of the villages, with a rough shape that is enough to find a point inside."""
     fetch_dukcapil('dukcapil', first, {'maxAllowableOffset': '0.002', 'geometryPrecision': 5})
@@ -139,8 +155,8 @@ def main():
     if not decree.exists():
         content = request(DECREE, timeout=300)
 
-        if not content.startswith(b'%PDF'):
-            raise RuntimeError('The decree is not a PDF')
+        if not content.startswith(b'%PDF') or b'%%EOF' not in content[-1024:]:
+            raise RuntimeError('The decree is not a complete PDF')
 
         save(decree, content)
 
@@ -152,6 +168,7 @@ def main():
 
     run(fetch_postal, range(10, 100), 2)
     run(fetch_bps, (RAW.parent / 'pipeline' / 'bps-regencies.txt').read_text().split(), 3)
+    check_dukcapil()
     run(fetch_villages, DUKCAPIL_IDS, 3)
     run(fetch_borders, DUKCAPIL_IDS, 3)
 

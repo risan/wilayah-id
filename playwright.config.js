@@ -8,7 +8,8 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 1 : 0,
-  workers: 2,
+  // The runner of GitHub has four processors, and nothing else to do.
+  workers: process.env.CI ? 4 : 2,
   reporter: process.env.CI ? [['list'], ['github']] : 'list',
   use: {
     baseURL: url,

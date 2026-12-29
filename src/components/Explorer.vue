@@ -1,6 +1,15 @@
 <script setup>
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
-import { getCoreRowModel, getPaginationRowModel, getSortedRowModel, useVueTable } from '@tanstack/vue-table';
+import {
+  columnVisibilityFeature,
+  createPaginatedRowModel,
+  createSortedRowModel,
+  rowPaginationFeature,
+  rowSortingFeature,
+  sortFn_alphanumeric,
+  tableFeatures,
+  useTable,
+} from '@tanstack/vue-table';
 import GridIntro from './GridIntro.vue';
 import GridPager from './GridPager.vue';
 import RegionCell from './RegionCell.vue';
@@ -96,6 +105,8 @@ const columns = [
 ].map((column) => ({
   sortDescFirst: false,
   sortUndefined: 'last',
+  // By itself, the table chooses from the first ten rows, so the order would depend on the names there.
+  ...(column.meta?.isNumber ? {} : { sortFn: 'alphanumeric' }),
   ...column,
   // The table puts undefined last in both directions, but not null.
   accessorFn: (region) => (column.accessorFn ? column.accessorFn(region) : region[column.accessorKey]) ?? undefined,
@@ -109,7 +120,16 @@ const columnVisibility = computed(() => ({
   ...Object.fromEntries(columns.slice(2).map(({ id }) => [id, isShown(id)])),
 }));
 
-const table = useVueTable({
+const features = tableFeatures({
+  columnVisibilityFeature,
+  rowSortingFeature,
+  rowPaginationFeature,
+  sortedRowModel: createSortedRowModel(),
+  paginatedRowModel: createPaginatedRowModel(),
+  sortFns: { alphanumeric: sortFn_alphanumeric },
+});
+const table = useTable({
+  features,
   get data() {
     return filtered.value;
   },
@@ -135,9 +155,6 @@ const table = useVueTable({
   },
   enableMultiSort: false,
   autoResetPageIndex: false,
-  getCoreRowModel: getCoreRowModel(),
-  getSortedRowModel: getSortedRowModel(),
-  getPaginationRowModel: getPaginationRowModel(),
 });
 
 const sortOptions = computed(() => [
@@ -185,7 +202,7 @@ function openPage(code) {
 }
 
 function exportCsv() {
-  const list = table.getPrePaginationRowModel().rows.map((row) => row.original);
+  const list = table.getPrePaginatedRowModel().rows.map((row) => row.original);
   const fields = {
     code: (region) => region.code,
     name: (region) => region.name,
