@@ -90,7 +90,7 @@
   "limit_decree": "Perubahan wilayah setelah Juni 2025 belum ada di sini.",
   "sources_more": "Penjelasan lengkap ada di {readme}. Lihat juga {audit}.",
   "sources_audit": "perbandingan dengan cahyadsn/wilayah (bahasa Inggris)",
-  "api_title": "API",
+  "api_title": "API kode wilayah Indonesia",
   "api_lede": "Berkas JSON dan CSV statis untuk formulir alamat dan aplikasi. Tanpa kunci, tanpa login, CORS terbuka.",
   "api_provinces": "Semua provinsi.",
   "api_regencies": "Semua kabupaten dan kota.",

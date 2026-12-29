@@ -83,7 +83,7 @@ a {
   height: 100%;
   padding: 10px 12px;
   border: 1px solid var(--rule);
-  border-radius: 8px;
+  border-radius: var(--r-2);
   background: var(--surface);
   color: var(--ink);
   text-decoration: none;

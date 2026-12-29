@@ -9,3 +9,4 @@ dist/
 .cloudflare/
 src/paraglide/
 test-results/
+project.inlang/cache/

@@ -1,0 +1,170 @@
+/* The select and the combobox (SelectBox.vue and ComboBox.vue). This file is the same in wilayah-id, biaya-hidup, apbd and bencana.
+   Their lists are at the end of the page, outside the components, so these styles are not scoped. */
+.picker {
+  display: grid;
+  gap: var(--s-2);
+  min-width: 0;
+}
+/* The label beside the field, as in a toolbar. */
+.picker.is-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+.picker-label {
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  white-space: nowrap;
+}
+.picker-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.picker-field input {
+  width: 100%;
+  padding-right: 32px;
+  text-overflow: ellipsis;
+}
+.picker-field.has-clear input {
+  padding-right: 60px;
+}
+.picker-field button {
+  position: absolute;
+  right: var(--s-2);
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-1);
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+.picker-field .picker-clear {
+  right: 32px;
+}
+.picker-field button:hover {
+  background: var(--panel);
+  color: var(--ink);
+}
+.picker-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  min-width: 0;
+  height: var(--control-h);
+  padding: 0 var(--s-3);
+  border: 1px solid var(--field);
+  border-radius: var(--r-1);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--fs-sm);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--t-fast) var(--ease);
+}
+.picker-button:hover {
+  border-color: var(--muted);
+}
+.picker-button[aria-expanded='true'],
+.picker-field input[aria-expanded='true'] {
+  border-color: var(--accent);
+}
+.picker-button > :first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.picker-chevron {
+  display: flex;
+  flex: none;
+  color: var(--muted);
+}
+.picker-list {
+  z-index: 100;
+  overflow: auto;
+  max-width: calc(100vw - 16px);
+  padding: var(--s-2);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--r-2);
+  background: var(--surface);
+  box-shadow: var(--shadow-pop);
+  color: var(--ink);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-dense);
+  overscroll-behavior: contain;
+  scrollbar-color: color-mix(in srgb, var(--muted) 58%, transparent) transparent;
+  scrollbar-width: thin;
+}
+/* This part of a select scrolls, and Reka hides its scrollbar. Without one, a mouse without a wheel cannot reach the end. */
+.picker-list [data-reka-select-viewport] {
+  scrollbar-width: thin !important;
+}
+.picker-list [data-reka-select-viewport]::-webkit-scrollbar {
+  display: block !important;
+}
+.picker-list.is-select {
+  min-width: var(--reka-select-trigger-width);
+  max-height: min(368px, var(--reka-select-content-available-height, 60vh));
+}
+.picker-list.is-combo {
+  width: max(var(--reka-combobox-trigger-width), 200px);
+  max-height: min(368px, var(--reka-combobox-content-available-height, 60vh));
+}
+.picker-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  padding: var(--s-2) 32px var(--s-2) var(--s-3);
+  border-radius: var(--r-1);
+  /* For the high contrast mode of Windows, which has no backgrounds and shadows. */
+  outline: 2px solid transparent;
+  outline-offset: -2px;
+  cursor: pointer;
+  user-select: none;
+}
+.picker-option:not([data-highlighted]) {
+  outline: none;
+}
+/* The option that Enter takes, which can be another one than the chosen one. */
+.picker-option[data-highlighted] {
+  background: var(--accent-wash);
+  box-shadow: inset 3px 0 var(--accent);
+}
+.picker-option[data-state='checked'] {
+  font-weight: var(--fw-strong);
+}
+.picker-check {
+  position: absolute;
+  right: var(--s-3);
+  display: flex;
+  color: var(--accent);
+}
+.picker-group {
+  padding: var(--s-3) var(--s-3) var(--s-1);
+  color: var(--muted);
+  font-size: var(--fs-xs);
+}
+.picker-empty {
+  padding: var(--s-4) var(--s-3);
+  color: var(--muted);
+}
+/* A finger needs more space, and below 16px a phone browser zooms in on a focused field. */
+@media (pointer: coarse) {
+  .picker-option {
+    min-height: 44px;
+  }
+}
+@media (max-width: 719px) {
+  .picker-button,
+  .picker-list {
+    font-size: var(--fs-md);
+  }
+}

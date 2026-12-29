@@ -1,6 +1,6 @@
 <script setup>
 import { computed } from 'vue';
-import GridSelect from './GridSelect.vue';
+import SelectBox from './SelectBox.vue';
 
 const props = defineProps({
   // A TanStack Table instance.
@@ -24,11 +24,12 @@ function turn(step) {
 <template>
   <div class="pager flex flex-wrap items-center gap-2">
     <span class="pager-count muted">{{ count }}</span>
-    <GridSelect
+    <SelectBox
       id="size"
       :label="labels.pageSize"
       :options="SIZES"
       :model-value="String(pagination.pageSize)"
+      is-inline
       @update:model-value="table.setPageSize(Number($event))"
     />
     <div class="flex items-center gap-1">

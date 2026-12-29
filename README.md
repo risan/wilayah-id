@@ -111,12 +111,13 @@ Cloudflare Workers Builds deploys `main` as static files, without a Worker scrip
 
 The home page is a map made with [MapLibre](https://maplibre.org/). The roads, rivers and sea under the borders come from [OpenFreeMap](https://openfreemap.org/), with data of OpenStreetMap. Without it, the borders still show.
 
-The colours, the header and the list page have the design of [saham-id](https://github.com/risan/saham-id), [reksadana-id](https://github.com/risan/reksadana-id) and [fx](https://github.com/risan/fx). These files are equal in all four, so change them in all four:
+The colours and the header have the design of [saham-id](https://github.com/risan/saham-id), [reksadana-id](https://github.com/risan/reksadana-id) and [fx](https://github.com/risan/fx). The sister sites [biaya-hidup](https://github.com/risan/biaya-hidup), [apbd](https://github.com/risan/apbd) and [bencana](https://github.com/risan/bencana) look the same. These files are equal in all four, so change them in all four:
 
-- `src/styles/global.css` and `src/styles/grid.css`
-- `src/lib/use-grid.js`
-- `GridIntro`, `StatStrip`, `SegFilter`, `SortPicker`, `GridSelect`, `GridPager` and `SortButton` in `src/components/`
-- `playwright.config.js` and `e2e/fixtures.js`
+- `src/styles/global.css`, `src/styles/pickers.css` and `src/styles/explorer.css`
+- `src/layouts/PageData.astro`
+- `src/components/SelectBox.vue`, and `ComboBox.vue` in biaya-hidup and apbd
+
+The logo is in `public/favicon.svg` and in `src/layouts/Base.astro`. `favicon.ico`, `apple-touch-icon.png` and `og.png`, the picture of a shared link, are made from it.
 
 ### Visits
 

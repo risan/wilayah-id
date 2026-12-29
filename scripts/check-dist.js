@@ -54,6 +54,36 @@ if (!listed.length || String(listed.sort()) !== String(addresses.sort())) {
   process.exit(1);
 }
 
+// A shared link has a picture in the language of its page, and search engines can read the data of the page.
+for (const file of files.filter((name) => name.endsWith('.html'))) {
+  const html = readFileSync(file, 'utf8');
+
+  if (!html.includes('<link rel="canonical"')) {
+    continue;
+  }
+
+  const [, locale] = html.match(/<html lang="(\w+)"/);
+  const [, image] = html.match(/<meta property="og:image" content="([^"]+)"/) ?? [];
+  const picture = path.join(DIST_DIR, locale === 'id' ? 'og.png' : 'og-en.png');
+  const [, data] = html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s) ?? [];
+  const parts = data ? JSON.parse(data)['@graph'] : [];
+  const downloads = parts.flatMap(({ distribution = [] }) => distribution.map(({ contentUrl }) => contentUrl));
+  const size = existsSync(picture) && readFileSync(picture);
+
+  if (
+    !image?.endsWith(`/${path.basename(picture)}`) ||
+    // The width and the height of a PNG file.
+    !size ||
+    size.readUInt32BE(16) !== 1200 ||
+    size.readUInt32BE(20) !== 630 ||
+    parts.length === 0 ||
+    !downloads.every((url) => existsSync(path.join(DIST_DIR, new URL(url).pathname)))
+  ) {
+    console.error(`${file} does not have the right picture or data for a shared link and for search engines.`);
+    process.exit(1);
+  }
+}
+
 // PagePatrol counts each page once, without holding up the other scripts, and lists the broken links that lead to a 404 page.
 for (const file of files.filter((name) => name.endsWith('.html'))) {
   const html = readFileSync(file, 'utf8');

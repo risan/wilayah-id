@@ -1,110 +1,13 @@
-/* This file is the same in saham-id, reksadana-id and fx: change all three together. */
+/* The list of all regions. It comes from grid.css of saham-id, reksadana-id and fx. The selects are in pickers.css. */
 
 @layer theme, utilities;
 @import 'tailwindcss/theme.css' layer(theme);
 @import 'tailwindcss/utilities.css' layer(utilities) source(none);
 @source "../components";
 
-.grid-explorer .table-scroll,
-.combo-menu,
-.columns-pop,
-.grid-select__viewport {
+.grid-explorer .table-scroll {
   scrollbar-width: thin;
   scrollbar-color: color-mix(in srgb, var(--muted) 58%, transparent) transparent;
-}
-
-/* Reka portals render outside the components' scoped styles. */
-.combo-menu {
-  z-index: 100;
-  min-width: var(--reka-combobox-trigger-width);
-  max-width: calc(100vw - 16px);
-  max-height: min(370px, var(--reka-combobox-content-available-height, 60vh));
-  padding: 5px;
-  overflow: auto;
-  overscroll-behavior: contain;
-  border: 1px solid var(--rule-strong);
-  border-radius: var(--r-2);
-  box-shadow: var(--shadow-pop);
-  background: var(--surface);
-  color: var(--ink);
-  font-size: var(--fs-sm);
-}
-.combo-option {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 34px;
-  padding: 6px 9px;
-  border-radius: var(--r-1);
-  outline: none;
-  cursor: pointer;
-}
-.combo-option[data-highlighted] {
-  background: var(--panel);
-}
-.combo-empty {
-  padding: 12px;
-  color: var(--muted);
-}
-
-.combo-anchor {
-  position: relative;
-  display: flex;
-  align-items: center;
-}
-.combo-anchor .lens,
-.combo-anchor button {
-  display: grid;
-  place-items: center;
-  position: absolute;
-  color: var(--muted);
-}
-.combo-anchor .lens {
-  left: 10px;
-  pointer-events: none;
-}
-.combo-anchor .combo-search {
-  height: 36px;
-  width: 100%;
-  padding: 0 60px 0 32px;
-}
-.combo-anchor .combo-pick {
-  width: 100%;
-  padding: 0 30px 0 10px;
-  text-overflow: ellipsis;
-}
-.combo-anchor .combo-pick:has(+ .combo-clear) {
-  padding-right: 56px;
-}
-.combo-anchor button {
-  background: transparent;
-  border: 0;
-  cursor: pointer;
-  padding: 0;
-  right: 3px;
-  width: 26px;
-  height: 26px;
-  border-radius: var(--r-1);
-}
-.combo-anchor .combo-clear {
-  right: 30px;
-}
-/* A search field has the key that focuses it where a picker has its arrow. */
-.combo-anchor kbd {
-  position: absolute;
-  right: 8px;
-  pointer-events: none;
-}
-.combo-search:focus ~ kbd,
-.combo-clear ~ kbd {
-  display: none;
-}
-.combo-anchor:has(kbd) .combo-clear {
-  right: 5px;
-}
-.combo-anchor button:hover {
-  background: var(--panel);
-  color: var(--ink);
 }
 
 /* The top of the grid: the search, a line of facts, and the strip. */
@@ -140,6 +43,8 @@
   color: var(--ink-2);
 }
 .intro-stats > * + *::before {
+  /* The line under a link does not go under the dot. */
+  display: inline-block;
   content: '·';
   margin: 0 var(--s-3);
   color: var(--faint);
@@ -152,6 +57,7 @@
 .intro-stats a {
   display: inline-flex;
   align-items: center;
+  min-height: 24px;
   font-weight: var(--fw-label);
 }
 .intro-stats a .icon {
@@ -183,17 +89,6 @@
   font-weight: var(--fw-strong);
   white-space: nowrap;
 }
-.quick-filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--s-2);
-}
-.chip .icon {
-  color: var(--muted);
-}
-.chip[aria-pressed='true'] .icon {
-  color: inherit;
-}
 .toolbar-actions {
   display: flex;
   gap: var(--s-3);
@@ -201,44 +96,6 @@
 }
 .toolbar-actions span {
   display: flex;
-}
-
-.columns-pop {
-  z-index: 100;
-  overflow-y: auto;
-  width: min(680px, calc(100vw - 20px));
-  max-width: none;
-  max-height: min(460px, var(--reka-popover-content-available-height));
-  background: var(--surface);
-  color: var(--ink);
-  border: 1px solid var(--rule);
-  border-radius: var(--r-2);
-  padding: 5px;
-  font-size: var(--fs-sm);
-  box-shadow: var(--shadow-pop);
-}
-.columns-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-}
-.column-group {
-  min-width: 0;
-  padding: 6px;
-}
-.column-group h3 {
-  margin: 2px 4px 6px;
-  color: var(--muted);
-  font-size: var(--fs-xs);
-  font-weight: 600;
-}
-.columns-pop label {
-  padding: 6px 10px;
-  cursor: pointer;
-  border-radius: var(--r-1);
-}
-.columns-pop label:hover {
-  background: var(--panel);
 }
 
 .grid-explorer .table-scroll {
@@ -286,7 +143,7 @@
 /* A second, smaller line under a figure. */
 .grid-explorer .tbl td .sub {
   color: var(--muted);
-  font-size: var(--fs-2xs);
+  font-size: var(--fs-xs);
   font-weight: var(--fw-body);
 }
 .sort-pair-group {
@@ -317,18 +174,6 @@
   width: 32px;
   min-width: 32px;
   padding: 0;
-}
-.compare-hit {
-  display: grid;
-  place-items: center;
-  width: 100%;
-  min-height: 44px;
-  padding-left: var(--s-3);
-  cursor: pointer;
-}
-.compare-hit:has(:disabled),
-.grid-explorer .tbl input.compare-checkbox:disabled {
-  cursor: not-allowed;
 }
 
 /* The first column: a tile, a name, and a line below it. */
@@ -392,19 +237,7 @@
   text-overflow: ellipsis;
 }
 .item-sub .mono {
-  font-size: var(--fs-2xs);
-}
-.item-tags {
-  display: inline-flex;
-  flex-wrap: wrap;
-  min-width: 0;
-  gap: var(--s-2);
-}
-.item-tags .tag {
-  display: block;
-  max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  font-size: var(--fs-xs);
 }
 .card-main,
 .card-line,
@@ -415,8 +248,8 @@
   align-items: center;
   gap: var(--s-2);
 }
-.sort-picker select {
-  max-width: 150px;
+.sort-picker .picker {
+  max-width: 160px;
 }
 
 .grid-explorer .tbl .sort {
@@ -460,24 +293,9 @@
 .sort[aria-pressed='true'] .sort-indicator {
   color: var(--check);
 }
-
-.waiting-bar {
-  display: block;
-  width: 60%;
-  min-width: 48px;
-  height: 12px;
-  border-radius: var(--r-1);
-  background: var(--panel);
-  animation: waiting 1.4s ease-in-out infinite;
-}
 @keyframes waiting {
   50% {
     opacity: 0.5;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .waiting-bar {
-    animation: none;
   }
 }
 
@@ -485,7 +303,7 @@
   margin: 12px 0;
 }
 .grid-explorer .pager .btn {
-  border-radius: 7px;
+  border-radius: var(--r-2);
 }
 .grid-explorer .pager-count {
   margin-right: auto;
@@ -493,50 +311,10 @@
 .grid-explorer .pager .mono {
   margin: 0 8px;
 }
-.grid-explorer .pager .btn:not(.grid-select__trigger) {
+.grid-explorer .pager .btn {
   width: 32px;
   font-size: 18px;
   padding: 0;
-}
-
-/* The compare bar is fixed, so the pager keeps room below it to scroll clear. */
-.compare-actions {
-  position: fixed;
-  bottom: calc(16px + var(--tabbar-h));
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 10;
-  padding: 10px;
-  background: color-mix(in srgb, var(--surface) 85%, transparent);
-  backdrop-filter: blur(8px);
-  border: 1px solid var(--rule-strong);
-  border-radius: 12px;
-  box-shadow: var(--shadow-pop);
-}
-.compare-actions .btn {
-  height: calc(var(--control-h) + 4px);
-  padding-inline: 14px;
-  font-size: 0.875rem;
-}
-.compare-actions span {
-  display: flex;
-}
-.compare-actions + .pager {
-  margin-bottom: calc(80px + env(safe-area-inset-bottom));
-}
-.compare-bar-enter-active,
-.compare-bar-leave-active {
-  transition:
-    transform var(--t-base) var(--ease),
-    opacity var(--t-base) var(--ease);
-}
-.compare-bar-leave-active {
-  pointer-events: none;
-}
-.compare-bar-enter-from,
-.compare-bar-leave-to {
-  transform: translate(-50%, 16px);
-  opacity: 0;
 }
 
 @media (min-width: 720px) and (max-width: 899px) {
@@ -559,9 +337,6 @@
   .intro-bar .search {
     flex-basis: 100%;
   }
-  .combo-anchor kbd {
-    display: none;
-  }
   .intro-stats {
     margin-left: 0;
     font-size: var(--fs-xs);
@@ -583,17 +358,7 @@
     order: 3;
     margin-left: 0;
   }
-  .toolbar > .quick-filters {
-    order: 4;
-    flex: 1 1 100%;
-    flex-wrap: nowrap;
-    margin: 0 calc(var(--gutter) * -1);
-    padding: 0 var(--gutter);
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-  .toolbar > .seg,
-  .toolbar > .toolbar-item {
+  .toolbar > .seg {
     order: 5;
   }
   .toolbar > .seg {
@@ -602,8 +367,7 @@
   .toolbar-actions .btn {
     padding: 0 var(--s-3);
   }
-  .grid-explorer .toolbar .btn-label,
-  .grid-explorer .toolbar .btn-columns {
+  .grid-explorer .toolbar .btn-label {
     display: none;
   }
 
@@ -651,10 +415,6 @@
     padding: 0;
     background: none;
   }
-  .compare-hit {
-    height: 100%;
-    padding: 0;
-  }
   .grid-explorer .tbl tbody td.c-main {
     position: static;
     display: grid;
@@ -687,11 +447,6 @@
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
   }
-  .item-tags {
-    flex-wrap: wrap;
-    align-self: flex-start;
-    margin-top: var(--s-2);
-  }
   .card-main {
     display: grid;
     grid-area: main;
@@ -715,15 +470,6 @@
   .card-line b {
     font-weight: var(--fw-strong);
   }
-  .card-tags {
-    display: inline-flex;
-    gap: var(--s-2);
-  }
-
-  .compare-actions .btn {
-    padding-inline: 8px;
-    gap: 5px;
-  }
   .grid-explorer .pager {
     justify-content: center;
   }
@@ -737,18 +483,8 @@
     order: 3;
     flex: 1 1 100%;
   }
-  .sort-picker select {
+  .sort-picker .picker {
     flex: 1;
     max-width: none;
-  }
-}
-@media (max-width: 560px) {
-  .columns-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-@media (max-width: 360px) {
-  .columns-grid {
-    grid-template-columns: minmax(0, 1fr);
   }
 }

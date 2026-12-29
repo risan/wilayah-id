@@ -29,3 +29,54 @@ export const test = base.extend({
 export const PHONE = { width: 390, height: 844 };
 
 export { expect };
+
+// Picks from a SelectBox or a ComboBox. These are lists of their own, and not a <select>.
+export async function choose(box, name) {
+  const page = box.page();
+
+  // Some parts start when the reader scrolls to them.
+  await box.scrollIntoViewIfNeeded();
+  await expect(page.locator('astro-island[ssr]', { has: box })).toHaveCount(0);
+  await box.click();
+  await page.getByRole('option', { name, exact: true }).click();
+  await expect.poll(() => box.evaluate((field) => field.value || field.textContent.trim())).toBe(name);
+}
+
+// What a SelectBox must do for a reader without a mouse: open by a click of a screen reader, have a name, and show where
+// the arrow keys are.
+export async function checkSelect(box, label) {
+  const page = box.page();
+  const list = page.getByRole('listbox', { name: label, exact: true });
+
+  await box.scrollIntoViewIfNeeded();
+  await expect(page.locator('astro-island[ssr]', { has: box })).toHaveCount(0);
+
+  const options = list.getByRole('option');
+  const active = list.locator('[data-highlighted]');
+  const moveUpFromEnd = async () => {
+    // The list moves a moment after each key.
+    await expect(active).toBeFocused();
+    await page.keyboard.press('End');
+    await expect(options.last()).toBeFocused();
+    await page.keyboard.press('ArrowUp');
+    await expect(options.nth(-2)).toBeFocused();
+  };
+
+  // A click with no pointer before it.
+  await box.evaluate((button) => button.click());
+  await moveUpFromEnd();
+  await expect(active).toHaveCSS('box-shadow', /inset/);
+  await expect(active).toBeInViewport();
+  await page.keyboard.press('Escape');
+  await expect(list).toHaveCount(0);
+  await expect(box).toBeFocused();
+
+  await page.keyboard.press('Enter');
+  await moveUpFromEnd();
+
+  const name = (await active.textContent()).trim();
+
+  await page.keyboard.press('Enter');
+  await expect(list).toHaveCount(0);
+  await expect(box).toHaveText(name);
+}

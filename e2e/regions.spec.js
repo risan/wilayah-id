@@ -87,7 +87,7 @@ test('words that the browser restores with the address do not open the menu', as
   });
   await start();
   await expect(firstRow(page)).toHaveText(/Sebatik/);
-  await expect(page.locator('.search-menu')).toHaveCount(0);
+  await expect(page.locator('.picker-list')).toHaveCount(0);
 });
 
 test('a failed download of the villages can be tried again', async ({ page }) => {
