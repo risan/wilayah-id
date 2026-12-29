@@ -65,7 +65,7 @@ export async function checkSelect(box, label) {
   // A click with no pointer before it.
   await box.evaluate((button) => button.click());
   await moveUpFromEnd();
-  await expect(active).toHaveCSS('box-shadow', /inset/);
+  await expect(active).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
   await expect(active).toBeInViewport();
   await page.keyboard.press('Escape');
   await expect(list).toHaveCount(0);

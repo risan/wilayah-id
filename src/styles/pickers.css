@@ -121,10 +121,10 @@
   position: relative;
   display: flex;
   align-items: center;
-  min-height: 32px;
-  padding: var(--s-2) 32px var(--s-2) var(--s-3);
+  min-height: 30px;
+  padding: var(--s-1) 32px var(--s-1) var(--s-3);
   border-radius: var(--r-1);
-  /* For the high contrast mode of Windows, which has no backgrounds and shadows. */
+  /* For the high contrast mode of Windows, which has no backgrounds. */
   outline: 2px solid transparent;
   outline-offset: -2px;
   cursor: pointer;
@@ -135,8 +135,7 @@
 }
 /* The option that Enter takes, which can be another one than the chosen one. */
 .picker-option[data-highlighted] {
-  background: var(--accent-wash);
-  box-shadow: inset 3px 0 var(--accent);
+  background: var(--option-active);
 }
 .picker-option[data-state='checked'] {
   font-weight: var(--fw-strong);
@@ -159,7 +158,7 @@
 /* A finger needs more space, and below 16px a phone browser zooms in on a focused field. */
 @media (pointer: coarse) {
   .picker-option {
-    min-height: 44px;
+    min-height: 40px;
   }
 }
 @media (max-width: 719px) {

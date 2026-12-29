@@ -18,6 +18,8 @@
   --accent: #2e3a8c;
   --accent-strong: #212a6b;
   --accent-wash: #e6e7f2;
+  /* The option of a menu that the keys or the pointer are on. */
+  --option-active: #d2d4e2;
   --on-accent: #fbfaf7;
   --soga: #8e4e24;
   --soga-wash: #f3e6db;
@@ -103,6 +105,7 @@
     --accent: #a3abf0;
     --accent-strong: #c4c9fa;
     --accent-wash: #24274a;
+    --option-active: #3c3e52;
     --on-accent: #121315;
     --soga: #dc9a66;
     --soga-wash: #2e2219;
@@ -139,6 +142,7 @@
   --accent: #a3abf0;
   --accent-strong: #c4c9fa;
   --accent-wash: #24274a;
+  --option-active: #3c3e52;
   --on-accent: #121315;
   --soga: #dc9a66;
   --soga-wash: #2e2219;

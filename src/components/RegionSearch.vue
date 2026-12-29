@@ -159,6 +159,9 @@ input:focus ~ kbd,
   color: var(--muted);
   font-size: var(--fs-xs);
 }
+.picker-option[data-highlighted] :is(.option-detail, .option-side) {
+  color: var(--ink-2);
+}
 .option-side {
   display: grid;
   flex: none;
