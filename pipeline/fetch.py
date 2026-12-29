@@ -1,6 +1,7 @@
 """Download every source into raw/. Files that are already there are kept, so an interrupted run can continue."""
 
 import html
+import http.client
 import io
 import json
 import re
@@ -35,7 +36,8 @@ def request(url, data=None, timeout=60, tries=4):
     for attempt in range(tries):
         try:
             return urllib.request.urlopen(urllib.request.Request(url, body, AGENT), timeout=timeout).read()
-        except OSError:
+        # A download that stops halfway is an HTTPException, which is no OSError.
+        except (OSError, http.client.HTTPException):
             if attempt == tries - 1:
                 raise
 
@@ -112,6 +114,15 @@ def fetch_dukcapil(folder, first, geometry):
     write_json(path, result['features'])
 
 
+def check_dukcapil():
+    """The ids are written above, so later rows at the source would be missed without a message."""
+    result = json.loads(request(DUKCAPIL, {'where': '1=1', 'returnCountOnly': 'true', 'f': 'json'}, timeout=600))
+    expected = DUKCAPIL_LAST - DUKCAPIL_IDS.start + 1
+
+    if result.get('count') != expected:
+        raise RuntimeError(f'Dukcapil has {result.get("count")} villages, not {expected}: change DUKCAPIL_IDS')
+
+
 def fetch_villages(first):
     """The people of the villages, with a rough shape that is enough to find a point inside."""
     fetch_dukcapil('dukcapil', first, {'maxAllowableOffset': '0.002', 'geometryPrecision': 5})
@@ -152,6 +163,7 @@ def main():
 
     run(fetch_postal, range(10, 100), 2)
     run(fetch_bps, (RAW.parent / 'pipeline' / 'bps-regencies.txt').read_text().split(), 3)
+    check_dukcapil()
     run(fetch_villages, DUKCAPIL_IDS, 3)
     run(fetch_borders, DUKCAPIL_IDS, 3)
 
