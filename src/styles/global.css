@@ -1,4 +1,5 @@
-/* This file is the same in saham-id, reksadana-id and fx: change all three together. Styles of one site go in its own files. */
+/* This file is the same in wilayah-id, biaya-hidup, apbd and bencana, and comes from saham-id, reksadana-id and fx: change all together.
+   Styles of one site go in its own files. */
 
 /* Tokens. The palette is "nila and soga": indigo and the brown of soga bark on unbleached cotton. */
 
@@ -12,6 +13,8 @@
   --faint: #a29c91;
   --rule: #e0dcd3;
   --rule-strong: #c8c2b5;
+  /* The border of a field that a reader fills in. It is the only sign of the field, so it has a contrast of 3:1. */
+  --field: #8a8377;
   --accent: #2e3a8c;
   --accent-strong: #212a6b;
   --accent-wash: #e6e7f2;
@@ -19,36 +22,17 @@
   --soga: #8e4e24;
   --soga-wash: #f3e6db;
   --up: #17734a;
-  --up-wash: #e0eee5;
   --down: #b2361f;
-  --down-wash: #f5e2dc;
-  --warn: #875b00;
-  --warn-wash: #f6ead0;
   /* The ticked checkbox and the arrow of the sorted column. One value for both themes, so it is not repeated below. */
   --check: light-dark(#aa450c, #f39550);
 
-  --alloc-equity: var(--type-equity);
-  --alloc-bonds: var(--type-bond);
-  --alloc-money: var(--type-money);
-  --alloc-other: var(--type-other);
-  --series-1: #2e3a8c;
-  --series-2: #c0662a;
-  --series-3: #2d8a7c;
-  --series-4: #9a3e6c;
-  --series-5: #9c8420;
 
   --type-money: #2d7a80;
   --type-money-wash: #dfeeee;
   --type-bond: #3b4f9e;
   --type-bond-wash: #e5e8f4;
-  --type-equity: #b04a22;
-  --type-equity-wash: #f5e3da;
   --type-mixed: #7b4a87;
   --type-mixed-wash: #efe5f1;
-  --type-global: #2a6c93;
-  --type-global-wash: #e0ecf3;
-  --type-protected: #56606b;
-  --type-protected-wash: #e7e9eb;
   --type-other: #7d6b35;
   --type-other-wash: #efeadb;
 
@@ -57,8 +41,7 @@
   --sans: 'Schibsted Grotesk Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'Fragment Mono', ui-monospace, Menlo, Consolas, monospace;
 
-  /* rem, so the reader's font-size setting still counts: 1rem is 16px. */
-  --fs-2xs: 0.6875rem;
+  /* rem, so the reader's font-size setting still counts: 1rem is 16px. No text is smaller than 12px. */
   --fs-xs: 0.75rem;
   --fs-sm: 0.8125rem;
   --fs-base: 0.875rem;
@@ -66,6 +49,13 @@
   --fs-lg: 1.25rem;
   --fs-xl: 1.5rem;
   --fs-2xl: 1.75rem;
+  /* Long text of more than a few lines. */
+  --fs-prose: 0.9375rem;
+  /* The longer the line, the more space the eye needs to find the next one. */
+  --lh-title: 1.2;
+  --lh-dense: 1.35;
+  --lh-body: 1.5;
+  --lh-prose: 1.6;
 
   --fw-body: 400;
   --fw-label: 500;
@@ -93,7 +83,6 @@
 
   --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
   --t-fast: 120ms;
-  --t-base: 180ms;
 
   color-scheme: light;
 }
@@ -110,6 +99,7 @@
     --faint: #605c55;
     --rule: #2a2c30;
     --rule-strong: #3b3e44;
+    --field: #706c64;
     --accent: #a3abf0;
     --accent-strong: #c4c9fa;
     --accent-wash: #24274a;
@@ -117,30 +107,15 @@
     --soga: #dc9a66;
     --soga-wash: #2e2219;
     --up: #57c48e;
-    --up-wash: #16271e;
     --down: #f07c64;
-    --down-wash: #2e1a16;
-    --warn: #e7bd62;
-    --warn-wash: #2b2415;
 
-    --series-1: #a3abf0;
-    --series-2: #e79a62;
-    --series-3: #5cc2b1;
-    --series-4: #d17fa6;
-    --series-5: #d4bb55;
 
     --type-money: #5fb8bd;
     --type-money-wash: #233033;
     --type-bond: #8f9fe8;
     --type-bond-wash: #2a2d39;
-    --type-equity: #e98a63;
-    --type-equity-wash: #362a27;
     --type-mixed: #c497cf;
     --type-mixed-wash: #312c36;
-    --type-global: #73b3d8;
-    --type-global-wash: #262f37;
-    --type-protected: #a3acb6;
-    --type-protected-wash: #2c2e32;
     --type-other: #c9b475;
     --type-other-wash: #323029;
 
@@ -160,6 +135,7 @@
   --faint: #605c55;
   --rule: #2a2c30;
   --rule-strong: #3b3e44;
+  --field: #706c64;
   --accent: #a3abf0;
   --accent-strong: #c4c9fa;
   --accent-wash: #24274a;
@@ -167,30 +143,15 @@
   --soga: #dc9a66;
   --soga-wash: #2e2219;
   --up: #57c48e;
-  --up-wash: #16271e;
   --down: #f07c64;
-  --down-wash: #2e1a16;
-  --warn: #e7bd62;
-  --warn-wash: #2b2415;
 
-  --series-1: #a3abf0;
-  --series-2: #e79a62;
-  --series-3: #5cc2b1;
-  --series-4: #d17fa6;
-  --series-5: #d4bb55;
 
   --type-money: #5fb8bd;
   --type-money-wash: #233033;
   --type-bond: #8f9fe8;
   --type-bond-wash: #2a2d39;
-  --type-equity: #e98a63;
-  --type-equity-wash: #362a27;
   --type-mixed: #c497cf;
   --type-mixed-wash: #312c36;
-  --type-global: #73b3d8;
-  --type-global-wash: #262f37;
-  --type-protected: #a3acb6;
-  --type-protected-wash: #2c2e32;
   --type-other: #c9b475;
   --type-other-wash: #323029;
 
@@ -217,7 +178,6 @@
 @media (prefers-reduced-motion: reduce) {
   :root {
     --t-fast: 0ms;
-    --t-base: 0ms;
   }
 
   html {
@@ -251,7 +211,7 @@ body {
   color: var(--ink);
   font-family: var(--sans);
   font-size: var(--fs-base);
-  line-height: 1.45;
+  line-height: var(--lh-body);
   font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
 }
@@ -264,6 +224,15 @@ a {
 a:hover {
   text-decoration: underline;
   text-underline-offset: 2px;
+}
+/* Inside a sentence, colour alone does not show a link to everybody. */
+:is(p, dd, figcaption, .prose li, .notice) a:not([class]) {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentcolor 45%, transparent);
+  text-underline-offset: 2px;
+}
+:is(p, dd, figcaption, .prose li, .notice) a:not([class]):hover {
+  text-decoration-color: currentcolor;
 }
 
 :focus-visible {
@@ -373,32 +342,6 @@ pre code {
   font-size: 0.78125rem;
 }
 
-/* The copy button sits in its own column beside the scrolling code, so long lines never slide under it. */
-.code-block {
-  display: flex;
-  align-items: flex-start;
-  background: var(--panel);
-  border: 1px solid var(--rule);
-  border-radius: var(--r-1);
-}
-
-.code-block pre {
-  flex: 1;
-  min-width: 0;
-  padding-right: var(--s-3);
-  background: none;
-  border: 0;
-}
-
-.code-block .code-copy {
-  flex: none;
-  margin: var(--s-2) var(--s-2) 0 var(--s-3);
-  width: 24px;
-  height: 24px;
-  background: var(--surface);
-  border: 1px solid var(--rule);
-}
-
 kbd {
   display: inline-block;
   min-width: 18px;
@@ -407,7 +350,7 @@ kbd {
   border-radius: var(--r-1);
   background: var(--surface);
   color: var(--muted);
-  font-size: var(--fs-2xs);
+  font-size: var(--fs-xs);
   line-height: 16px;
   text-align: center;
 }
@@ -603,9 +546,19 @@ main.wrap {
   flex-wrap: wrap;
   gap: var(--s-1) var(--s-4);
 }
+.footer-credits a {
+  display: inline-block;
+  padding: var(--s-1) 0;
+}
 
 .site-footer a {
   color: var(--ink-2);
+}
+/* A finger needs 24px. */
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
 }
 
 @media (max-width: 719px) {
@@ -642,7 +595,7 @@ main.wrap {
     justify-content: center;
     gap: var(--s-1);
     color: var(--muted);
-    font-size: var(--fs-2xs);
+    font-size: var(--fs-xs);
     font-weight: var(--fw-label);
   }
 
@@ -667,7 +620,7 @@ main.wrap {
 }
 
 /* Between the tab bar and a full header the nav and the actions only just fit, so the nav drops its icons. */
-@media (min-width: 720px) and (max-width: 799px) {
+@media (min-width: 720px) and (max-width: 959px) {
   .site-header .wrap {
     gap: var(--s-4);
   }
@@ -685,7 +638,7 @@ main.wrap {
 
 .page-title {
   font-size: var(--fs-xl);
-  line-height: 1.2;
+  line-height: var(--lh-title);
   font-variant-numeric: normal;
 }
 
@@ -709,23 +662,6 @@ main.wrap {
   font-size: var(--fs-base);
 }
 
-.section-title {
-  display: flex;
-  align-items: baseline;
-  gap: var(--s-4);
-  margin-bottom: var(--s-3);
-  font-size: var(--fs-md);
-  font-weight: 650;
-  line-height: 1.25;
-}
-
-.section-title .aside {
-  margin-left: auto;
-  color: var(--muted);
-  font-size: var(--fs-xs);
-  font-weight: var(--fw-body);
-}
-
 .section {
   margin-top: var(--section-gap);
 }
@@ -740,7 +676,8 @@ main.wrap {
 
 .prose {
   max-width: 70ch;
-  line-height: 1.55;
+  font-size: var(--fs-prose);
+  line-height: var(--lh-prose);
 }
 
 .prose p + p,
@@ -788,10 +725,6 @@ main.wrap {
   color: var(--down);
 }
 
-.nil {
-  color: var(--muted);
-}
-
 /* Surfaces */
 
 .card {
@@ -799,22 +732,6 @@ main.wrap {
   border: 1px solid var(--rule);
   border-radius: var(--r-2);
   background: var(--surface);
-}
-
-.card-title {
-  font-size: var(--fs-md);
-  font-weight: var(--fw-strong);
-}
-
-.empty-state {
-  display: grid;
-  justify-items: center;
-  gap: var(--s-4);
-  padding: var(--s-7) var(--s-5);
-  border: 1px solid var(--rule);
-  border-radius: var(--r-2);
-  background: var(--surface);
-  text-align: center;
 }
 
 /* Tables */
@@ -830,7 +747,7 @@ main.wrap {
   width: 100%;
   border-collapse: collapse;
   font-size: var(--fs-sm);
-  line-height: 1.25;
+  line-height: var(--lh-dense);
 }
 
 .tbl th,
@@ -852,7 +769,7 @@ main.wrap {
   border-bottom: 1px solid var(--rule-strong);
   background: var(--panel);
   color: var(--muted);
-  font-size: var(--fs-2xs);
+  font-size: var(--fs-xs);
   font-weight: var(--fw-strong);
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -879,7 +796,7 @@ input[type='number'],
 select {
   height: var(--control-h);
   padding: 0 var(--s-3);
-  border: 1px solid var(--rule-strong);
+  border: 1px solid var(--field);
   border-radius: var(--r-1);
   background: var(--surface);
   color: var(--ink);
@@ -896,7 +813,7 @@ input[type='search']:hover,
 input[type='text']:hover,
 input[type='number']:hover,
 select:hover {
-  border-color: var(--faint);
+  border-color: var(--muted);
 }
 
 input[type='search']:focus,
@@ -978,11 +895,6 @@ select:focus {
   background: var(--accent-strong);
 }
 
-.btn-sm {
-  height: 28px;
-  padding: 0 var(--s-3);
-}
-
 .icon-btn {
   display: inline-flex;
   align-items: center;
@@ -1055,35 +967,6 @@ select:focus {
   cursor: default;
 }
 
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--s-3);
-  min-height: 28px;
-  padding: 0 var(--s-3);
-  border: 1px solid transparent;
-  border-radius: var(--r-1);
-  background: var(--panel);
-  color: var(--ink-2);
-  font: inherit;
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-label);
-  white-space: nowrap;
-  cursor: pointer;
-  transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
-}
-
-.chip:hover {
-  border-color: var(--rule-strong);
-}
-
-.chip[aria-pressed='true'],
-.chip:has(input:checked) {
-  border-color: color-mix(in srgb, var(--accent) 35%, transparent);
-  background: var(--accent-wash);
-  color: var(--accent);
-}
-
 .tag {
   display: inline-flex;
   align-items: center;
@@ -1092,16 +975,10 @@ select:focus {
   border: 1px solid var(--rule-strong);
   border-radius: var(--r-1);
   color: var(--muted);
-  font-size: var(--fs-2xs);
+  font-size: var(--fs-xs);
   font-weight: var(--fw-label);
   line-height: 14px;
   white-space: nowrap;
-}
-
-.tag-stale {
-  border-color: color-mix(in srgb, var(--warn) 45%, transparent);
-  background: var(--warn-wash);
-  color: var(--warn);
 }
 
 .icon-tile {
@@ -1121,19 +998,9 @@ select:focus {
   color: color-mix(in srgb, var(--type-fg) 78%, var(--ink));
 }
 
-.type-money {
-  --type-fg: var(--type-money);
-  --type-bg: var(--type-money-wash);
-}
-
 .type-bond {
   --type-fg: var(--type-bond);
   --type-bg: var(--type-bond-wash);
-}
-
-.type-equity {
-  --type-fg: var(--type-equity);
-  --type-bg: var(--type-equity-wash);
 }
 
 .type-mixed {
@@ -1141,14 +1008,9 @@ select:focus {
   --type-bg: var(--type-mixed-wash);
 }
 
-.type-global {
-  --type-fg: var(--type-global);
-  --type-bg: var(--type-global-wash);
-}
-
-.type-protected {
-  --type-fg: var(--type-protected);
-  --type-bg: var(--type-protected-wash);
+.type-money {
+  --type-fg: var(--type-money);
+  --type-bg: var(--type-money-wash);
 }
 
 .type-other {
@@ -1220,7 +1082,7 @@ dialog::backdrop {
   height: 16px;
   margin: 0;
   border-radius: 8px;
-  background: var(--rule-strong);
+  background: var(--field);
   appearance: none;
   cursor: pointer;
   transition: background var(--t-fast) var(--ease);
@@ -1249,69 +1111,13 @@ dialog::backdrop {
 
 /* The info button beside a label, and the popover it opens (see info-popover.js) */
 
-.info-btn {
-  display: inline-grid;
-  flex: none;
-  place-items: center;
-  width: 20px;
-  height: 20px;
-  padding: 0;
-  border: 0;
-  border-radius: var(--r-1);
-  background: none;
-  color: var(--faint);
-  cursor: pointer;
-}
-
-.info-btn:hover,
-.info-btn[aria-expanded='true'] {
-  color: var(--ink);
-}
-
-.info-pop {
-  position: fixed;
-  inset: auto;
-  margin: 0;
-  width: 280px;
-  line-height: 1.5;
-}
-
 /* Key/value lists */
-
-.kv {
-  display: grid;
-  grid-template-columns: minmax(110px, auto) 1fr;
-  margin: 0;
-  font-size: var(--fs-sm);
-  line-height: 20px;
-}
-
-.kv dt,
-.kv dd {
-  margin: 0;
-  padding: var(--s-2) 0;
-  border-bottom: 1px solid var(--rule);
-}
-
-.kv dt {
-  padding-right: var(--s-4);
-  color: var(--muted);
-}
-
-.kv dd {
-  overflow-wrap: anywhere;
-}
 
 /* Charts */
 
 .chart {
   position: relative;
   min-height: 60px;
-}
-
-.chart-empty {
-  padding: var(--s-5) 0;
-  color: var(--muted);
 }
 
 .chart .u-legend {
@@ -1379,50 +1185,12 @@ dialog::backdrop {
   font-weight: var(--fw-strong);
 }
 
-.chart-tip .tip-change {
-  min-width: 60px;
-  margin-left: auto;
-  text-align: right;
-}
-
-.chart-tip .tip-note {
-  margin-top: var(--s-1);
-  color: var(--muted);
-  font-size: var(--fs-xs);
-}
-
-.key-line {
-  display: inline-block;
-  width: 12px;
-  height: 2px;
-  vertical-align: middle;
-}
-
 .chart-tip .tip-row > span:last-child:not(.tip-label, .tip-change) {
   margin-left: auto;
   padding-left: 10px;
 }
 
-.key-box {
-  display: inline-block;
-  flex: none;
-  width: 8px;
-  height: 8px;
-  border-radius: var(--r-1);
-  vertical-align: 0;
-}
-
 /* The "Include dividends" checkbox of the fund and compare pages */
-
-.dividend-toggle {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--s-2) var(--s-3);
-  margin-top: var(--s-3);
-  color: var(--ink-2);
-  cursor: pointer;
-}
 
 /* Text with a NAV and a total-return version; the "Include dividends" setting picks one. */
 

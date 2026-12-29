@@ -1,5 +1,5 @@
 // The browser tests of the lists in saham-id, reksadana-id and fx, for the list of this site.
-import { PHONE, expect, test } from './fixtures.js';
+import { choose, expect, PHONE, test } from './fixtures.js';
 
 const edges = (page) =>
   page.evaluate(() => {
@@ -63,12 +63,12 @@ test('the select of a phone sorts the cards', async ({ page, open }) => {
 
   const first = page.locator('tbody .item-line a').first();
 
-  await page.selectOption('#sort-select', 'name');
+  await choose(page.locator('#sort-select'), 'Nama');
   await expect(page).toHaveURL(/sort=name/);
 
   const before = await first.textContent();
 
-  await page.locator('.sort-picker button').click();
+  await page.locator('.sort-picker .icon-btn').click();
   await expect(first).not.toHaveText(before);
 });
 

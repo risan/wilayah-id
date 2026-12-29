@@ -148,9 +148,9 @@ test('a search says when its data did not load, also when only one file failed',
   await page.route('**/explorer/villages.json', (route) => route.abort());
   await page.goto('/');
   await page.locator('#q').fill('40135');
-  await expect(page.locator('.search-menu')).toContainText('Data tidak dapat dimuat.');
+  await expect(page.locator('.picker-list')).toContainText('Data tidak dapat dimuat.');
   await page.unroute('**/explorer/villages.json');
-  await page.locator('.search-menu').getByRole('button', { name: 'Coba lagi' }).click();
+  await page.locator('.picker-list').getByRole('button', { name: 'Coba lagi' }).click();
   await expect(page.getByRole('option').first()).toContainText('40135');
 });
 

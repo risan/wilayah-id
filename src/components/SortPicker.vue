@@ -1,5 +1,6 @@
 <script setup>
 import { computed } from 'vue';
+import SelectBox from './SelectBox.vue';
 import { icon } from '../lib/icons.js';
 
 // Sorts the list on a phone, where the table has no head.
@@ -13,16 +14,25 @@ const props = defineProps({
 
 const sorting = computed(() => props.table.atoms.sorting.get()[0] ?? { id: '', desc: false });
 
+// The list accepts no empty value.
+const NONE = 'none';
+const choices = computed(() => props.options.map(({ id, label }) => ({ value: id || NONE, label })));
+
 function choose(id) {
-  props.table.setSorting(id ? [{ id, desc: Boolean(props.table.getColumn(id).columnDef.sortDescFirst) }] : []);
+  props.table.setSorting(id !== NONE ? [{ id, desc: Boolean(props.table.getColumn(id).columnDef.sortDescFirst) }] : []);
 }
 </script>
 
 <template>
   <div class="sort-picker">
-    <select id="sort-select" :aria-label="labels.sortBy" :value="sorting.id" @change="choose($event.target.value)">
-      <option v-for="option in options" :key="option.id" :value="option.id">{{ option.label }}</option>
-    </select>
+    <SelectBox
+      id="sort-select"
+      :model-value="sorting.id || NONE"
+      :label="labels.sortBy"
+      :options="choices"
+      is-label-hidden
+      @update:model-value="choose"
+    />
     <button
       v-if="sorting.id"
       type="button"

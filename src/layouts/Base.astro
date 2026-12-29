@@ -8,14 +8,16 @@ import { formatDate } from '../lib/format.js';
 import { LOCALES, localizeHref, unlocalizedPath } from '../lib/i18n.js';
 import { icon } from '../lib/icons.js';
 import { buildRelease } from '../vendor/ooops/upload-maps.mjs';
+import PageData from './PageData.astro';
 import * as m from '../paraglide/messages.js';
 
-const { title, description = m.site_description(), section, indexable = true, isWide = false, missing = false, alternatePath } = Astro.props;
+const { title, description = m.site_description(), section, indexable = true, isWide = false, missing = false, alternatePath, zips } = Astro.props;
 
 const locale = Astro.currentLocale ?? 'id';
 const pagePath = unlocalizedPath(Astro.url.pathname);
 const switchPath = alternatePath ?? pagePath;
 const absoluteUrl = (targetLocale) => new URL(localizeHref(pagePath, targetLocale), Astro.site).href;
+const pageTitle = `${title} · ${m.site_name()}`;
 
 const NAV_LINKS = [
   ['map', '/', m.nav_map(), 'map-pin'],
@@ -35,10 +37,8 @@ const CREDITS = [
   ['cahyadsn/wilayah', 'https://github.com/cahyadsn/wilayah'],
 ];
 
-// Four ellipses around a point: the kawung motif, drawn on a 24 x 24 grid.
-const KAWUNG_SHAPES = '<ellipse cx="12" cy="6.5" rx="3.6" ry="5"/><ellipse cx="12" cy="17.5" rx="3.6" ry="5"/><ellipse cx="6.5" cy="12" rx="5" ry="3.6"/><ellipse cx="17.5" cy="12" rx="5" ry="3.6"/>';
-const logoMark = `<svg class="logo-mark" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">${KAWUNG_SHAPES}<circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/></svg>`;
-const faviconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="4" fill="#2e3a8c"/><g transform="translate(4 4)" fill="none" stroke="#dc9a66" stroke-width="1.7">${KAWUNG_SHAPES}<circle cx="12" cy="12" r="1.4" fill="#dc9a66" stroke="none"/></g></svg>`;
+// Three regions of a map, made of leaves of the kawung motif. favicon.svg, favicon.ico, apple-touch-icon.png and og.png in public/ have the same shape.
+const logoMark = '<svg class="logo-mark" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--accent)" d="M2 22V7a5 5 0 0 1 5-5h6v15a5 5 0 0 1-5 5z"/><path fill="var(--accent)" d="M15 2h3a4 4 0 0 1 4 4v5h-3a4 4 0 0 1-4-4z"/><path fill="var(--soga)" d="M15 22V17a4 4 0 0 1 4-4h3v5a4 4 0 0 1-4 4z"/></svg>';
 
 const themeLabel = (mode) => m.theme_label({ mode });
 ---
@@ -69,9 +69,12 @@ const themeLabel = (mode) => m.theme_label({ mode });
     {indexable && LOCALES.map((alternate) => <link rel="alternate" hreflang={alternate} href={absoluteUrl(alternate)} />)}
     {indexable && <link rel="alternate" hreflang="x-default" href={absoluteUrl('id')} />}
     {!indexable && <meta name="robots" content="noindex" />}
-    <link rel="icon" href={`data:image/svg+xml,${encodeURIComponent(faviconSvg)}`} />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href={mainFont} as="font" type="font/woff2" crossorigin />
-    <title>{title === undefined ? m.site_name() : `${title} · ${m.site_name()}`}</title>
+    <title>{pageTitle}</title>
+    {indexable && <PageData siteName={m.site_name()} title={pageTitle} pageName={title} description={description} url={absoluteUrl(locale)} homeUrl={new URL(localizeHref('/', locale), Astro.site).href} zips={zips} />}
     {
       // Not `defer`: the scripts of the page would then wait for it.
       import.meta.env.PROD && (

@@ -196,7 +196,7 @@ watch(value, async () => {
 .strip-figure small {
   margin-left: var(--s-3);
   color: var(--muted);
-  font-size: var(--fs-2xs);
+  font-size: var(--fs-xs);
   font-weight: var(--fw-body);
 }
 .strip-note {

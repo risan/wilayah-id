@@ -19,7 +19,7 @@ const ENDPOINTS = [
   ['/download/wilayah.zip', m.api_zip()],
 ];
 const CONVENTIONS = [m.api_conv_text(), m.api_conv_null(), m.api_conv_type(), m.api_conv_postal(), m.api_conv_missing()];
-const CODE_THEMES = { light: 'github-light', dark: 'github-dark' };
+const CODE_THEMES = { light: 'github-light-default', dark: 'github-dark' };
 
 const EXAMPLE = `const load = async (path) => {
   const response = await fetch(new URL(path, 'https://wilayah.risanb.com'));
@@ -42,7 +42,7 @@ const JSON_EXAMPLE = JSON.stringify(groupTable('villages').get('32.73.02').slice
   <p class="lede">{m.api_lede()}</p>
 
   <h2 id="api-endpoints-title">{m.api_endpoints()}</h2>
-  <div class="table-scroll">
+  <div class="table-scroll" tabindex="0" role="region" aria-labelledby="api-endpoints-title">
     <table class="tbl">
       <thead>
         <tr>

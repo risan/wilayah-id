@@ -1,0 +1,265 @@
+/* The map with a panel beside it. This file is the same in wilayah-id, biaya-hidup, apbd and bencana. */
+.map-page {
+  display: grid;
+  grid-template-columns: 384px minmax(0, 1fr);
+  height: calc(100svh - var(--header-h));
+  border-bottom: 1px solid var(--rule);
+}
+.map-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  grid-column: 1;
+  grid-row: 1;
+  overflow-y: auto;
+  padding: var(--s-5) var(--gutter);
+  border-right: 1px solid var(--rule);
+  background: var(--paper);
+}
+.map-panel > * {
+  flex: none;
+  margin: 0;
+}
+.map-panel .page-title {
+  margin: 0 0 var(--s-2);
+}
+.map-panel .lede {
+  margin: 0;
+}
+.map-view {
+  position: relative;
+  grid-column: 2;
+  overflow: hidden;
+  background: var(--panel);
+}
+/* The styles of the map can load later, and give it another position. */
+.map-view .map-canvas {
+  position: absolute;
+  inset: 0;
+}
+.map-message {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  margin: 0;
+  padding: var(--s-5);
+  color: var(--muted);
+}
+.map-card,
+.map-tip,
+.map-legend {
+  position: absolute;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-2);
+  background: var(--surface);
+}
+.map-card {
+  top: var(--s-4);
+  left: var(--s-4);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-4);
+  max-width: calc(100% - 72px);
+  padding: var(--s-3) var(--s-4);
+  font-size: var(--fs-sm);
+}
+.map-tip {
+  z-index: 2;
+  display: grid;
+  max-width: 240px;
+  padding: var(--s-3) var(--s-4);
+  box-shadow: var(--shadow-pop);
+  font-size: var(--fs-xs);
+  pointer-events: none;
+  transform: translate(var(--tip-x, calc(-100% - 12px)), var(--tip-y, 12px));
+}
+.map-tip.is-right {
+  --tip-x: 12px;
+}
+.map-tip.is-above {
+  --tip-y: calc(-100% - 12px);
+}
+.map-tip strong {
+  font-size: var(--fs-md);
+}
+.map-legend {
+  bottom: var(--s-4);
+  left: var(--s-4);
+  padding: var(--s-3) var(--s-4);
+  font-size: var(--fs-xs);
+}
+.map-legend p {
+  margin: 0 0 var(--s-2);
+  color: var(--muted);
+}
+.map-legend ol {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.map-legend li {
+  display: grid;
+  grid-template-rows: 10px 14px;
+  gap: 2px;
+  width: 42px;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+  /* A number stands under the border between two colours. */
+  text-indent: -50%;
+}
+.period {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2) var(--s-3);
+  font-size: var(--fs-xs);
+}
+.group-title {
+  margin: 0 0 var(--s-2);
+  font-size: var(--fs-sm);
+}
+/* Numbers with a bar, and one of them is the subject of the page. */
+.compared {
+  margin: 0 0 var(--s-2);
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-sm);
+}
+.compared li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px var(--s-3);
+  margin-bottom: var(--s-2);
+}
+.compared b {
+  font-weight: var(--fw-body);
+  font-variant-numeric: tabular-nums;
+}
+.compared .is-ours > :not(.bar) {
+  font-weight: var(--fw-strong);
+}
+.compared :is(.bar, small) {
+  grid-column: 1 / -1;
+}
+.compared .bar > span {
+  display: block;
+  height: 8px;
+  border-radius: 0 var(--r-1) var(--r-1) 0;
+  background: var(--muted);
+}
+.compared .is-ours .bar > span {
+  background: var(--accent);
+}
+.food-list {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-2);
+  background: var(--surface);
+  list-style: none;
+}
+.food-list li {
+  display: flex;
+}
+.food-list li + li {
+  border-top: 1px solid var(--rule);
+}
+.food-list li:hover,
+.food-list .is-selected {
+  background: var(--accent-wash);
+}
+.food-list .is-selected {
+  box-shadow: inset 3px 0 var(--accent);
+}
+.food-list button {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) auto 58px;
+  gap: var(--s-3);
+  align-items: center;
+  min-height: 36px;
+  padding: var(--s-2) var(--s-4);
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--fs-sm);
+  text-align: left;
+  cursor: pointer;
+}
+.food-list a {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 38px;
+  margin-left: -12px;
+  color: var(--muted);
+}
+.food-list a:hover {
+  color: var(--accent);
+}
+.food-price,
+.food-list .change {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.food-price {
+  font-weight: var(--fw-strong);
+}
+.map-view .maplibregl-ctrl-group {
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  box-shadow: none;
+}
+.map-view .maplibregl-ctrl-group button + button {
+  border-color: var(--rule);
+}
+.map-view .maplibregl-ctrl-icon {
+  filter: var(--map-icon-filter);
+}
+.map-view .maplibregl-ctrl-attrib {
+  background: var(--surface);
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: var(--fs-xs);
+}
+.map-view .maplibregl-ctrl-attrib a {
+  color: inherit;
+}
+.map-view .maplibregl-ctrl-attrib-button {
+  background-color: transparent;
+  filter: var(--map-icon-filter);
+}
+@media (max-width: 759px) {
+  .map-page {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+  }
+  .map-view {
+    height: 56svh;
+    border-bottom: 1px solid var(--rule);
+  }
+  .map-panel {
+    overflow: visible;
+    border-right: 0;
+  }
+  .map-card {
+    top: var(--s-3);
+    left: var(--s-3);
+  }
+  /* The credits of the map are at the bottom, over the whole width and two lines. */
+  .map-legend {
+    bottom: 60px;
+    left: var(--s-3);
+  }
+  .map-legend li {
+    width: 38px;
+  }
+}

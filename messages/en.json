@@ -90,7 +90,7 @@
   "limit_decree": "Changes after June 2025 are not included.",
   "sources_more": "The {readme} has all the details. See also the {audit}.",
   "sources_audit": "comparison with cahyadsn/wilayah",
-  "api_title": "API",
+  "api_title": "API of Indonesian region codes",
   "api_lede": "Static JSON and CSV files for address forms and apps. No key, no login, open CORS.",
   "api_provinces": "All provinces.",
   "api_regencies": "All regencies and cities.",

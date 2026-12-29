@@ -9,6 +9,7 @@ import { codeLevel } from '../lib/regions.js';
 import { hasSites } from '../lib/sites.js';
 import { boundsOf, childShapes, CHILD_LENGTH, containerOf, contextShapes } from '../lib/shapes.js';
 import { pageHref, useRegions } from '../lib/use-regions.js';
+import '../styles/explorer.css';
 
 const { packed, labels } = defineProps({
   packed: { type: Object, required: true },
@@ -344,7 +345,7 @@ onUnmounted(() => {
 
 <template>
   <div class="map-page" :style="{ '--map-icon-filter': theme === 'dark' ? 'invert(1)' : 'none' }">
-    <section class="map-view" :aria-label="labels.mapLabel">
+    <div class="map-view">
       <div ref="canvas" class="map-canvas"></div>
       <p v-if="noMap" class="map-message">{{ labels.noMap }}</p>
       <div
@@ -363,11 +364,11 @@ onUnmounted(() => {
         <ol>
           <li v-for="step in legend" :key="step.from">
             <span class="swatch" :style="{ background: step.color, opacity }"></span
-            >{{ formatCompact(step.from, locale) }}
+            >{{ step.from ? formatCompact(step.from, locale) : '' }}
           </li>
         </ol>
       </div>
-    </section>
+    </div>
     <aside class="map-panel">
       <RegionSearch
         v-model="query"
@@ -385,8 +386,10 @@ onUnmounted(() => {
           › <a :href="hrefOf(crumb.code)" @click="follow($event, crumb.code)">{{ crumb.name }}</a>
         </template>
       </nav>
-      <h1 class="page-title">{{ code ? (selected?.name ?? code) : labels.title }}</h1>
-      <p v-if="!code" class="lede">{{ labels.lede }}</p>
+      <header>
+        <h1 class="page-title">{{ code ? (selected?.name ?? code) : labels.title }}</h1>
+        <p v-if="!code" class="lede">{{ labels.lede }}</p>
+      </header>
       <dl v-if="facts.length" class="facts">
         <div v-for="[label, value] in facts" :key="label">
           <dt>{{ label }}</dt>
@@ -429,99 +432,6 @@ onUnmounted(() => {
 </template>
 
 <style scoped>
-.map-page {
-  display: grid;
-  grid-template-columns: 380px minmax(0, 1fr);
-  height: calc(100svh - var(--header-h));
-  border-bottom: 1px solid var(--rule);
-}
-.map-panel {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s-4);
-  grid-column: 1;
-  grid-row: 1;
-  overflow-y: auto;
-  padding: var(--s-5) var(--gutter);
-  border-right: 1px solid var(--rule);
-  background: var(--paper);
-}
-.map-panel > * {
-  flex: none;
-  margin: 0;
-}
-.map-view {
-  position: relative;
-  grid-column: 2;
-  overflow: hidden;
-  background: var(--panel);
-}
-.map-canvas {
-  position: absolute;
-  inset: 0;
-}
-.map-message {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-content: center;
-  margin: 0;
-  padding: var(--s-5);
-  color: var(--muted);
-}
-.map-tip {
-  position: absolute;
-  z-index: 2;
-  display: grid;
-  max-width: 240px;
-  padding: var(--s-3) var(--s-4);
-  border: 1px solid var(--rule);
-  border-radius: var(--r-2);
-  background: var(--surface);
-  box-shadow: var(--shadow-pop);
-  font-size: var(--fs-xs);
-  pointer-events: none;
-  transform: translate(var(--tip-x, calc(-100% - 12px)), var(--tip-y, 12px));
-}
-.map-tip.is-right {
-  --tip-x: 12px;
-}
-.map-tip.is-above {
-  --tip-y: calc(-100% - 12px);
-}
-.map-tip strong {
-  font-size: var(--fs-sm);
-}
-.map-legend {
-  position: absolute;
-  bottom: var(--s-4);
-  left: var(--s-4);
-  padding: var(--s-3) var(--s-4);
-  border: 1px solid var(--rule);
-  border-radius: var(--r-2);
-  background: var(--surface);
-  font-size: var(--fs-2xs);
-}
-.map-legend p {
-  margin: 0 0 var(--s-2);
-  color: var(--muted);
-}
-.map-legend ol {
-  display: flex;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.map-legend li {
-  display: grid;
-  gap: 2px;
-  width: 40px;
-  color: var(--ink-2);
-  font-variant-numeric: tabular-nums;
-}
-.swatch {
-  height: 10px;
-}
 .crumbs {
   color: var(--muted);
   font-size: var(--fs-xs);
@@ -532,11 +442,11 @@ onUnmounted(() => {
   gap: 1px;
   overflow: hidden;
   border: 1px solid var(--rule);
-  border-radius: 8px;
+  border-radius: var(--r-2);
   background: var(--rule);
 }
 .facts > div {
-  padding: 7px 12px;
+  padding: var(--s-2) var(--s-4);
   background: var(--surface);
 }
 .facts > div:last-child:nth-child(odd) {
@@ -565,7 +475,7 @@ onUnmounted(() => {
 .region-list {
   padding: 0;
   border: 1px solid var(--rule);
-  border-radius: 8px;
+  border-radius: var(--r-2);
   background: var(--surface);
   list-style: none;
 }
@@ -576,7 +486,7 @@ onUnmounted(() => {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 0 var(--s-4);
-  padding: 6px 12px;
+  padding: var(--s-2) var(--s-4);
   color: var(--ink);
   text-decoration: none;
 }
@@ -593,7 +503,7 @@ onUnmounted(() => {
 .list-code {
   grid-row: 2;
   color: var(--muted);
-  font-size: var(--fs-2xs);
+  font-size: var(--fs-xs);
 }
 .list-value {
   grid-row: 1 / 3;
@@ -601,52 +511,5 @@ onUnmounted(() => {
   align-self: center;
   font-size: var(--fs-sm);
   font-variant-numeric: tabular-nums;
-}
-.map-view :deep(.maplibregl-ctrl-group) {
-  border: 1px solid var(--rule);
-  background: var(--surface);
-  box-shadow: none;
-}
-.map-view :deep(.maplibregl-ctrl-group button + button) {
-  border-color: var(--rule);
-}
-.map-view :deep(.maplibregl-ctrl-icon) {
-  filter: var(--map-icon-filter);
-}
-.map-view :deep(.maplibregl-ctrl-attrib) {
-  background: var(--surface);
-  color: var(--muted);
-  font-family: var(--sans);
-  font-size: var(--fs-2xs);
-}
-.map-view :deep(.maplibregl-ctrl-attrib a) {
-  color: inherit;
-}
-.map-view :deep(.maplibregl-ctrl-attrib-button) {
-  background-color: transparent;
-  filter: var(--map-icon-filter);
-}
-@media (max-width: 759px) {
-  .map-page {
-    display: block;
-    height: auto;
-  }
-  .map-view {
-    height: 52svh;
-    border-bottom: 1px solid var(--rule);
-  }
-  .map-panel {
-    overflow: visible;
-    border-right: 0;
-  }
-  /* The credits of the map are at the bottom, over the whole width. */
-  .map-legend {
-    top: var(--s-3);
-    bottom: auto;
-    left: var(--s-3);
-  }
-  .map-legend li {
-    width: 34px;
-  }
 }
 </style>

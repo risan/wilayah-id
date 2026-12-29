@@ -2,6 +2,7 @@
 import { nextTick, onMounted } from 'vue';
 import { ComboboxAnchor, ComboboxContent, ComboboxInput, ComboboxItem, ComboboxPortal, ComboboxRoot } from 'reka-ui';
 import { icon } from '../lib/icons.js';
+import '../styles/pickers.css';
 
 defineProps({
   // The best matches in every level: code, name, detail and tag.
@@ -49,11 +50,10 @@ function pick(code) {
     :reset-model-value-on-clear="false"
     @update:model-value="pick"
   >
-    <ComboboxAnchor class="combo-anchor">
+    <ComboboxAnchor class="picker-field is-search">
       <span class="lens" v-html="icon('search', { size: 16 })"></span>
       <ComboboxInput
         id="q"
-        class="combo-search"
         type="text"
         :aria-label="labels.search"
         :placeholder="labels.placeholder"
@@ -66,33 +66,33 @@ function pick(code) {
       <button
         v-if="query"
         type="button"
-        class="combo-clear"
+        class="picker-clear"
         :aria-label="labels.clearSearch"
         @mousedown.prevent
         @click="query = ''"
-        v-html="icon('x', { size: 15 })"
+        v-html="icon('x', { size: 14 })"
       ></button>
       <kbd aria-hidden="true">/</kbd>
     </ComboboxAnchor>
     <ComboboxPortal>
       <ComboboxContent
         v-if="query.trim()"
-        class="combo-menu search-menu"
+        class="picker-list is-combo"
         position="popper"
-        :side-offset="5"
+        :side-offset="4"
         :collision-padding="8"
       >
-        <div v-if="hasFailed" class="combo-empty" role="status">
+        <div v-if="hasFailed" class="picker-empty" role="status">
           {{ labels.failed }}
           <button type="button" class="btn" @mousedown.prevent @click="emit('wake')">{{ labels.retry }}</button>
         </div>
-        <div v-else-if="!matches.length" class="combo-empty" role="status">
+        <div v-else-if="!matches.length" class="picker-empty" role="status">
           {{ isLoading ? labels.loading : labels.noMatches }}
         </div>
         <ComboboxItem
           v-for="match in matches"
           :key="match.code"
-          class="combo-option"
+          class="picker-option"
           :value="match.code"
           :text-value="match.name"
         >
@@ -110,13 +110,40 @@ function pick(code) {
   </ComboboxRoot>
 </template>
 
-<style>
-.search-menu {
-  width: var(--reka-combobox-trigger-width);
-}
-</style>
-
 <style scoped>
+.is-search input {
+  height: 36px;
+  padding: 0 36px 0 32px;
+}
+.lens {
+  position: absolute;
+  left: var(--s-3);
+  display: flex;
+  color: var(--muted);
+  pointer-events: none;
+}
+.is-search .picker-clear {
+  right: var(--s-2);
+}
+/* The key that focuses the search, where a picker has its arrow. */
+kbd {
+  position: absolute;
+  right: var(--s-3);
+  pointer-events: none;
+}
+input:focus ~ kbd,
+.picker-clear ~ kbd {
+  display: none;
+}
+@media (max-width: 719px) {
+  kbd {
+    display: none;
+  }
+}
+.picker-option {
+  gap: var(--s-3);
+  padding-right: var(--s-3);
+}
 .option-text {
   display: grid;
   min-width: 0;
