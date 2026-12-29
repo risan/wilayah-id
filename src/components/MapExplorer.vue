@@ -488,8 +488,9 @@ onUnmounted(() => {
   background: var(--accent-wash);
 }
 .region-list a[aria-current] {
-  box-shadow: inset 3px 0 var(--accent);
-  background: var(--accent-wash);
+  --muted: var(--ink-2);
+
+  background: var(--option-active);
 }
 .list-name {
   font-weight: var(--fw-label);

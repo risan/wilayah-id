@@ -173,12 +173,14 @@
 .food-list li + li {
   border-top: 1px solid var(--rule);
 }
-.food-list li:hover,
-.food-list .is-selected {
+.food-list li:hover {
   background: var(--accent-wash);
 }
-.food-list .is-selected {
-  box-shadow: inset 3px 0 var(--accent);
+.food-list li.is-selected {
+  /* The usual grey text is hard to read on this background. */
+  --muted: var(--ink-2);
+
+  background: var(--option-active);
 }
 .food-list button {
   display: grid;

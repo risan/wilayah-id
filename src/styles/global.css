@@ -18,7 +18,7 @@
   --accent: #2e3a8c;
   --accent-strong: #212a6b;
   --accent-wash: #e6e7f2;
-  /* The option of a menu that the keys or the pointer are on. */
+  /* The option of a menu that the keys or the pointer are on, and the chosen row of a list beside a map. */
   --option-active: #d2d4e2;
   --on-accent: #fbfaf7;
   --soga: #8e4e24;
