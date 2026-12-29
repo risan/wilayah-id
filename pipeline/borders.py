@@ -129,8 +129,11 @@ def main():
             '-i', *(folder / f'regencies-{province}.geojson' for province in provinces), 'combine-files',
             '-merge-layers', 'name=regencies',
             '-clean',
-            '-simplify', f'interval={REGENCY_DETAIL}', 'keep-shapes',
             '-filter-islands', 'min-area=1km2', 'keep-shapes',
+            # As shapes of their own, because `keep-shapes` keeps only the largest island of a shape.
+            '-explode',
+            '-simplify', f'interval={REGENCY_DETAIL}', 'keep-shapes',
+            '-dissolve', 'r',
             '-rename-fields', 'c=r',
             '-o', output / 'regencies.json', 'format=topojson', 'quantization=50000',
         )
