@@ -110,7 +110,7 @@ def build_province(folder, output, province):
         '-simplify', f'interval={VILLAGE_DETAIL}', 'keep-shapes', 'target=1',
         '-split', 'r',
         '-each', 'delete this.properties.r', 'target=*',
-        '-o', output, 'format=topojson', 'extension=json', 'singles', 'quantization=20000', 'target=*',
+        '-o', output, 'format=topojson', 'extension=json', 'singles', 'quantization=20000', 'fix-geometry', 'target=*',
     )
 
 
@@ -135,7 +135,7 @@ def main():
             '-simplify', f'interval={REGENCY_DETAIL}', 'keep-shapes',
             '-dissolve', 'r',
             '-rename-fields', 'c=r',
-            '-o', output / 'regencies.json', 'format=topojson', 'quantization=50000',
+            '-o', output / 'regencies.json', 'format=topojson', 'quantization=50000', 'fix-geometry',
         )
 
         # Only a complete result replaces the files that are there.

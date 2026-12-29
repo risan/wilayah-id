@@ -72,6 +72,12 @@ test('the select of a phone sorts the cards', async ({ page, open }) => {
   await expect(first).not.toHaveText(before);
 });
 
+test('a name with a number comes after the other names', async ({ page, open }) => {
+  await open('/daftar/?level=district&sort=name');
+
+  await expect(page.locator('tbody .item-line a').first()).toHaveText('Abab');
+});
+
 test('sorting by a column marks it and goes back to the first row', async ({ page, open }) => {
   await open('/daftar/');
   await scrollDown(page);

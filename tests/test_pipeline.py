@@ -4,6 +4,9 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+from shapely import Point, unary_union
+from shapely.geometry import MultiPolygon
+
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'pipeline'))
 
 import borders
@@ -13,11 +16,49 @@ import decree
 import history
 import points
 import postal
-from common import read_table
+from common import DATA, read_json, read_table
 from names import island_area, repair
 
 
+def shapes(path):
+    """The shape of each region in a TopoJSON file, by its code."""
+    topology = read_json(path)
+    (width, height), (left, top) = topology['transform']['scale'], topology['transform']['translate']
+    arcs = []
+
+    for steps in topology['arcs']:
+        x = y = 0
+        arc = []
+
+        for step_x, step_y in steps:
+            x, y = x + step_x, y + step_y
+            arc.append((x * width + left, y * height + top))
+
+        arcs.append(arc)
+
+    def ring(numbers):
+        return [point for number in numbers for point in (arcs[number] if number >= 0 else arcs[~number][::-1])]
+
+    [layer] = topology['objects'].values()
+
+    for region in layer['geometries']:
+        parts = region['arcs'] if region['type'] == 'MultiPolygon' else [region['arcs']]
+        yield region['properties']['c'], MultiPolygon([(ring(area), [ring(hole) for hole in holes]) for area, *holes in parts])
+
+
 class BordersTest(unittest.TestCase):
+    def test_the_borders_join_and_have_the_small_islands(self):
+        regencies = dict(shapes(DATA / 'borders' / 'regencies.json'))
+
+        self.assertEqual(sorted(regencies), sorted(row['code'] for row in read_table('regencies')))
+        self.assertGreater(unary_union(list(regencies.values())).area, 150)
+        # An island of Raja Ampat.
+        self.assertTrue(regencies['96.03'].contains(Point(129.467108, -1.182637)))
+
+        # Before the program repaired the shapes, these villages did not join.
+        for code in ('11.03', '64.03'):
+            self.assertTrue(unary_union([shape for _, shape in shapes(DATA / 'borders' / f'{code}.json')]).area)
+
     def test_a_ring_to_the_left_is_a_hole_in_the_area_around_it(self):
         near = [[0, 0], [0, 9], [9, 9], [9, 0], [0, 0]]
         far = [[20, 0], [20, 9], [29, 9], [29, 0], [20, 0]]

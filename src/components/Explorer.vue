@@ -7,7 +7,6 @@ import {
   rowPaginationFeature,
   rowSortingFeature,
   sortFn_alphanumeric,
-  sortFn_text,
   tableFeatures,
   useTable,
 } from '@tanstack/vue-table';
@@ -106,6 +105,8 @@ const columns = [
 ].map((column) => ({
   sortDescFirst: false,
   sortUndefined: 'last',
+  // By itself, the table chooses from the first ten rows, so the order would depend on the names there.
+  ...(column.meta?.isNumber ? {} : { sortFn: 'alphanumeric' }),
   ...column,
   // The table puts undefined last in both directions, but not null.
   accessorFn: (region) => (column.accessorFn ? column.accessorFn(region) : region[column.accessorKey]) ?? undefined,
@@ -125,7 +126,7 @@ const features = tableFeatures({
   rowPaginationFeature,
   sortedRowModel: createSortedRowModel(),
   paginatedRowModel: createPaginatedRowModel(),
-  sortFns: { alphanumeric: sortFn_alphanumeric, text: sortFn_text },
+  sortFns: { alphanumeric: sortFn_alphanumeric },
 });
 const table = useTable({
   features,

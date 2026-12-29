@@ -70,8 +70,6 @@ export default defineConfig({
       paraglideVitePlugin({
         project: './project.inlang',
         outdir: './src/paraglide',
-        // Real files, because the tests and scripts/check-dist.js read them without Vite.
-        outputStructure: 'message-modules',
         // The locale is set per page at build time (src/middleware.js).
         strategy: ['globalVariable', 'baseLocale'],
       }),
