@@ -5,7 +5,7 @@ export default defineConfig({
   worker: {
     name: 'wilayah-id',
     compatibilityDate: '2026-12-01',
-    domains: ['wilayah.risanb.com'],
+    domains: ['wilayah.datatins.com'],
     workersDev: false,
     assets: { notFoundHandling: '404-page' },
   },
