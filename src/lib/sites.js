@@ -2,9 +2,9 @@
 // a file for each region at `/api/wilayah/<code>.json` on its own site:
 // { code, url: { id, en }, note?: { id, en }, figures: [{ label: { id, en }, value: { id, en } }] }.
 export const SITES = [
-  { id: 'apbd', origin: 'https://apbd.risanb.com' },
-  { id: 'biayahidup', origin: 'https://biayahidup.risanb.com' },
-  { id: 'bencana', origin: 'https://bencana.risanb.com' },
+  { id: 'apbd', origin: 'https://apbd.datatins.com' },
+  { id: 'biayahidup', origin: 'https://biayahidup.datatins.com' },
+  { id: 'bencana', origin: 'https://bencana.datatins.com' },
 ];
 
 export const hasSites = (level) => level === 'province' || level === 'regency';

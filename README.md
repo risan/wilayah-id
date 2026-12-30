@@ -2,7 +2,7 @@
 
 Every province, regency, district, village and island of Indonesia, with official codes, postal codes, BPS codes, coordinates and borders. Plain CSV and TopoJSON files, read directly from the government decree and checked against its own totals.
 
-**[wilayah.risanb.com](https://wilayah.risanb.com)** shows every region on a map, finds it by its name, region code or postal code, and serves the same data as a free JSON API.
+**[wilayah.datatins.com](https://wilayah.datatins.com)** shows every region on a map, finds it by its name, region code or postal code, and serves the same data as a free JSON API.
 
 The codes follow Kepmendagri 300.2.2-2138/2025 (25 April 2025) and its amendment 300.2.2-2430/2025 (23 June 2025).
 
@@ -121,11 +121,11 @@ The logo is in `public/favicon.svg` and in `src/layouts/Base.astro`. `favicon.ic
 
 ### Visits
 
-[PagePatrol](https://github.com/risan/pagepatrol), the site owner's own analytics at `patrol.risanb.com`, counts the visits without cookies, and clicks on the buttons with a name in `data-pagepulse-click`. The script tag is in [`src/layouts/Base.astro`](src/layouts/Base.astro). PagePatrol accepts visits only from `wilayah.risanb.com`, and the script does nothing on localhost.
+[PagePatrol](https://github.com/risan/pagepatrol), the site owner's own analytics at `patrol.risanb.com`, counts the visits without cookies, and clicks on the buttons with a name in `data-pagepulse-click`. The script tag is in [`src/layouts/Base.astro`](src/layouts/Base.astro). PagePatrol accepts visits only from `wilayah.datatins.com`, and the script does nothing on localhost.
 
 ### Error Reports
 
-Errors in the browser go to [PagePatrol](https://github.com/risan/pagepatrol), the site owner's own error tracker at `patrol.risanb.com`. This happens only on `wilayah.risanb.com`, never on localhost or a preview. [`src/lib/errors.js`](src/lib/errors.js) starts it.
+Errors in the browser go to [PagePatrol](https://github.com/risan/pagepatrol), the site owner's own error tracker at `patrol.risanb.com`. This happens only on `wilayah.datatins.com`, never on localhost or a preview. [`src/lib/errors.js`](src/lib/errors.js) starts it.
 
 A report holds the error and its stack, the page address without the part after `?` or `#`, the browser, the screen and window size, and up to 15 recent steps: pages opened, the kind of control clicked, and failed requests. Quoted text, links, email addresses and numbers are removed from error messages, because they can hold what a visitor typed.
 

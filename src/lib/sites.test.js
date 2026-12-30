@@ -2,11 +2,11 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { isGood } from './sites.js';
 
-const site = { origin: 'https://apbd.risanb.com' };
+const site = { origin: 'https://apbd.datatins.com' };
 const both = (text) => ({ id: text, en: text });
 const facts = {
   code: '32.04',
-  url: both('https://apbd.risanb.com/daerah/kab-bandung/'),
+  url: both('https://apbd.datatins.com/daerah/kab-bandung/'),
   figures: [{ label: both('Belanja'), value: both('Rp7') }],
 };
 
@@ -24,7 +24,7 @@ test('any other file is not', () => {
     { ...facts, url: undefined },
     { ...facts, url: both('') },
     { ...facts, url: both('/daerah/') },
-    { ...facts, url: both('https://apbd.risanb.com.example.org/') },
+    { ...facts, url: both('https://apbd.datatins.com.example.org/') },
     { ...facts, url: { id: facts.url.id } },
     { ...facts, note: 'text' },
     { ...facts, figures: undefined },

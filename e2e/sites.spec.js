@@ -1,8 +1,8 @@
 import { PHONE, expect, test } from './fixtures.js';
 
-const APBD = 'apbd.risanb.com';
-const LIVING = 'biayahidup.risanb.com';
-const DISASTERS = 'bencana.risanb.com';
+const APBD = 'apbd.datatins.com';
+const LIVING = 'biayahidup.datatins.com';
+const DISASTERS = 'bencana.datatins.com';
 
 const factsOf = (host, code, value) => ({
   code,
@@ -21,7 +21,7 @@ const factsOf = (host, code, value) => ({
 
 // The real sites are never asked. `answers` has a body, or a function that gives one, for each host and code.
 const serve = (page, answers) =>
-  page.route('https://*.risanb.com/api/wilayah/*.json', async (route) => {
+  page.route('https://*.datatins.com/api/wilayah/*.json', async (route) => {
     const { hostname, pathname } = new URL(route.request().url());
     const answer = answers[`${hostname} ${pathname.slice('/api/wilayah/'.length, -'.json'.length)}`];
     const json = typeof answer === 'function' ? await answer() : answer;
