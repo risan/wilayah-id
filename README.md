@@ -131,7 +131,7 @@ A report holds the error and its stack, the page address without the part after 
 
 The build makes source maps, so that a report shows the original file and line. A build of `main` in Workers Builds uploads them with the build secret `OOOPS_UPLOAD_TOKEN`, which only production builds may have. Every build then deletes the maps from `dist/`, because they are not public.
 
-Do not edit `src/vendor/ooops`: a test compares it with its `manifest.json`. It is the error client of Ooops!, which PagePatrol continues, with the address of PagePatrol in `upload-maps.mjs`.
+Do not edit `src/vendor/pagepatrol`. To update it, run `npm run export -- https://patrol.risanb.com /path/to/wilayah-id/src/vendor/pagepatrol` in the folder `client` of PagePatrol.
 
 ## Sources
 
