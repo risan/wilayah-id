@@ -3,6 +3,7 @@ import { PHONE, expect, test } from './fixtures.js';
 const APBD = 'apbd.datatins.com';
 const LIVING = 'biayahidup.datatins.com';
 const DISASTERS = 'bencana.datatins.com';
+const SCHOOLS = 'sekolah.datatins.com';
 
 const factsOf = (host, code, value) => ({
   code,
@@ -39,6 +40,7 @@ test('the page of a region shows the numbers of each site, in the language of th
     [`${APBD} 32.04`]: factsOf(APBD, '32.04', 'Rp1'),
     [`${LIVING} 32.04`]: factsOf(LIVING, '32.04', 'Rp2'),
     [`${DISASTERS} 32.04`]: factsOf(DISASTERS, '32.04', '89'),
+    [`${SCHOOLS} 32.04`]: factsOf(SCHOOLS, '32.04', '6.930'),
   });
   await page.goto('/kode/32.04/');
   await expect(card(page, 'APBD')).toContainText('Rp1');
@@ -47,6 +49,8 @@ test('the page of a region shows the numbers of each site, in the language of th
   await expect(card(page, 'Biaya Hidup')).toHaveAttribute('href', `https://${LIVING}/32.04/`);
   await expect(card(page, 'Bencana')).toContainText('89');
   await expect(card(page, 'Bencana')).toHaveAttribute('href', `https://${DISASTERS}/32.04/`);
+  await expect(card(page, 'Sekolah')).toContainText('6.930');
+  await expect(card(page, 'Sekolah')).toHaveAttribute('href', `https://${SCHOOLS}/32.04/`);
 
   await page.goto('/en/kode/32.04/');
   await expect(card(page, 'APBD')).toContainText('Rp1 EN');

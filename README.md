@@ -111,7 +111,7 @@ Cloudflare Workers Builds deploys `main` as static files, without a Worker scrip
 
 The home page is a map made with [MapLibre](https://maplibre.org/). The roads, rivers and sea under the borders come from [OpenFreeMap](https://openfreemap.org/), with data of OpenStreetMap. Without it, the borders still show.
 
-The colours and the header have the design of [saham-id](https://github.com/risan/saham-id), [reksadana-id](https://github.com/risan/reksadana-id) and [fx](https://github.com/risan/fx). The sister sites [biaya-hidup](https://github.com/risan/biaya-hidup), [apbd](https://github.com/risan/apbd) and [bencana](https://github.com/risan/bencana) look the same. These files are equal in all four, so change them in all four:
+The colours and the header have the design of [saham-id](https://github.com/risan/saham-id), [reksadana-id](https://github.com/risan/reksadana-id) and [fx](https://github.com/risan/fx). The sister sites [biaya-hidup](https://github.com/risan/biaya-hidup), [apbd](https://github.com/risan/apbd), [bencana](https://github.com/risan/bencana) and [sekolah](https://github.com/risan/sekolah) look the same. These files are equal in all five, so change them in all five:
 
 - `src/styles/global.css`, `src/styles/pickers.css` and `src/styles/explorer.css`
 - `src/layouts/PageData.astro`
