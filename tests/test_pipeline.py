@@ -14,6 +14,7 @@ import bps
 import check
 import decree
 import history
+import news
 import points
 import postal
 from common import DATA, read_json, read_table
@@ -44,6 +45,16 @@ def shapes(path):
     for region in layer['geometries']:
         parts = region['arcs'] if region['type'] == 'MultiPolygon' else [region['arcs']]
         yield region['properties']['c'], MultiPolygon([(ring(area), [ring(hole) for hole in holes]) for area, *holes in parts])
+
+
+class News(unittest.TestCase):
+    def test_finds_every_other_decree_of_the_current_data(self):
+        old = '- **db/archive/pulau_2025.sql** sesuai Kepmendagri No 300.2.2-2138 Tahun 2025'
+        page = f'{old}\n- **db/wilayah.sql** sesuai dengan Kepmendagri No. {{}}'
+
+        self.assertIsNone(news.find_news(page.format('300.2.2-2430 Tahun 2025')))
+        self.assertIn('99/2027', news.find_news(page.format('300.2.2-99/2027')))
+        self.assertIn('no longer', news.find_news(old))
 
 
 class BordersTest(unittest.TestCase):
