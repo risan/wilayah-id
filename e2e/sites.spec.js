@@ -42,8 +42,9 @@ test('the page of a region shows the numbers of each site, in the language of th
     [`${DISASTERS} 32.04`]: factsOf(DISASTERS, '32.04', '89'),
     // As the site gives it: its pages have a name in the address, and not the code.
     [`${SCHOOLS} 32.04`]: {
-      ...factsOf(SCHOOLS, '32.04', '6.044'),
+      code: '32.04',
       url: { id: `https://${SCHOOLS}/daerah/kab-bandung/`, en: `https://${SCHOOLS}/en/daerah/kab-bandung/` },
+      figures: [{ label: { id: 'Jumlah sekolah', en: 'Schools' }, value: { id: '6.044', en: '6,044' } }],
     },
   });
   await page.goto('/kode/32.04/');
@@ -53,19 +54,22 @@ test('the page of a region shows the numbers of each site, in the language of th
   await expect(card(page, 'Biaya Hidup')).toHaveAttribute('href', `https://${LIVING}/32.04/`);
   await expect(card(page, 'Bencana')).toContainText('89');
   await expect(card(page, 'Bencana')).toHaveAttribute('href', `https://${DISASTERS}/32.04/`);
-  await expect(card(page, 'Sekolah')).toContainText('6.044');
+  await expect(card(page, 'Sekolah')).toContainText('Jumlah sekolah6.044');
   await expect(card(page, 'Sekolah')).toHaveAttribute('href', `https://${SCHOOLS}/daerah/kab-bandung/`);
 
   await page.goto('/en/kode/32.04/');
   await expect(card(page, 'APBD')).toContainText('Rp1 EN');
   await expect(card(page, 'APBD')).toHaveAttribute('href', `https://${APBD}/en/32.04/`);
-  await expect(card(page, 'Sekolah')).toContainText('6.044 EN');
+  await expect(card(page, 'Sekolah')).toContainText('Schools6,044');
   await expect(card(page, 'Sekolah')).toHaveAttribute('href', `https://${SCHOOLS}/en/daerah/kab-bandung/`);
 
   // This site has no numbers of a province.
+  const none = page.waitForResponse(`https://${SCHOOLS}/api/wilayah/32.json`);
+
   await page.goto('/en/kode/32/');
+  await (await none).finished();
   await expect(card(page, 'Sekolah')).toHaveAttribute('href', `https://${SCHOOLS}/en/`);
-  await expect(card(page, 'Sekolah')).not.toContainText('EN');
+  await expect(card(page, 'Sekolah').locator('dl')).toHaveCount(0);
 });
 
 test('the map opens each site, and never shows the numbers of the region before', async ({ page }) => {
