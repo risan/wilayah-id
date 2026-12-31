@@ -18,6 +18,7 @@ export const siteLabels = (locale) => ({
     apbd: { name: 'APBD', hint: m.site_apbd() },
     biayahidup: { name: 'Biaya Hidup', hint: m.site_biayahidup() },
     bencana: { name: 'Bencana', hint: m.site_bencana() },
+    sekolah: { name: 'Sekolah', hint: m.site_sekolah() },
   },
 });
 

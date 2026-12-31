@@ -5,6 +5,7 @@ export const SITES = [
   { id: 'apbd', origin: 'https://apbd.datatins.com' },
   { id: 'biayahidup', origin: 'https://biayahidup.datatins.com' },
   { id: 'bencana', origin: 'https://bencana.datatins.com' },
+  { id: 'sekolah', origin: 'https://sekolah.datatins.com' },
 ];
 
 export const hasSites = (level) => level === 'province' || level === 'regency';
