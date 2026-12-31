@@ -48,14 +48,13 @@ def shapes(path):
 
 
 class News(unittest.TestCase):
-    def test_finds_only_decrees_that_the_data_does_not_follow(self):
-        known = 'No 300.2.2-2430 Tahun 2025, before that No. 100.1.1-6117 Tahun 2022.'
+    def test_finds_every_other_decree_of_the_current_data(self):
+        old = '- **db/archive/pulau_2025.sql** sesuai Kepmendagri No 300.2.2-2138 Tahun 2025'
+        page = f'{old}\n- **db/wilayah.sql** sesuai dengan Kepmendagri No. {{}}'
 
-        self.assertEqual(news.new_decrees(known), [])
-        self.assertEqual(news.new_decrees(f'{known} Now No 300.2.2-99  Tahun 2027'), ['300.2.2-99 Tahun 2027'])
-
-        with self.assertRaises(RuntimeError):
-            news.new_decrees('Not found')
+        self.assertIsNone(news.find_news(page.format('300.2.2-2430 Tahun 2025')))
+        self.assertIn('99/2027', news.find_news(page.format('300.2.2-99/2027')))
+        self.assertIn('no longer', news.find_news(old))
 
 
 class BordersTest(unittest.TestCase):
