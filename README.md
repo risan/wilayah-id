@@ -93,7 +93,7 @@ npm ci && .venv/bin/python pipeline/borders.py
 .venv/bin/python -m unittest discover -s tests
 ```
 
-`pipeline/news.py` tells whether a source has something newer: a decree, a period of the BPS codes, or other villages at Dukcapil. A weekly job of [sekolah](https://github.com/risan/sekolah/blob/main/.github/workflows/update.yml) runs it and fails when there is, because GitHub stops the schedule of a repository that rarely changes. On 31 December 2026 there was nothing newer. After an update, change the decrees and the period in that file too.
+`pipeline/news.py` tells whether there is a newer decree. A weekly job of [sekolah](https://github.com/risan/sekolah/blob/main/.github/workflows/update.yml) runs it and fails when there is, because GitHub stops the schedule of a repository that rarely changes. BPS and Dukcapil do not answer GitHub, so look there from Indonesia. On 31 December 2026 none of the three had anything newer. After an update, change the decrees in that file too.
 
 `fetch.py` keeps the files that are already in `raw/`. Remove that folder first to get new data.
 

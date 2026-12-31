@@ -57,9 +57,6 @@ class News(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             news.new_decrees('Not found')
 
-    def test_asks_for_every_later_period(self):
-        self.assertEqual(news.later_periods('2025_1', 2026), ['2025_2', '2026_1', '2026_2'])
-
 
 class BordersTest(unittest.TestCase):
     def test_the_borders_join_and_have_the_small_islands(self):
