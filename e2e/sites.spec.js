@@ -40,7 +40,11 @@ test('the page of a region shows the numbers of each site, in the language of th
     [`${APBD} 32.04`]: factsOf(APBD, '32.04', 'Rp1'),
     [`${LIVING} 32.04`]: factsOf(LIVING, '32.04', 'Rp2'),
     [`${DISASTERS} 32.04`]: factsOf(DISASTERS, '32.04', '89'),
-    [`${SCHOOLS} 32.04`]: factsOf(SCHOOLS, '32.04', '6.930'),
+    // As the site gives it: its pages have a name in the address, and not the code.
+    [`${SCHOOLS} 32.04`]: {
+      ...factsOf(SCHOOLS, '32.04', '6.044'),
+      url: { id: `https://${SCHOOLS}/daerah/kab-bandung/`, en: `https://${SCHOOLS}/en/daerah/kab-bandung/` },
+    },
   });
   await page.goto('/kode/32.04/');
   await expect(card(page, 'APBD')).toContainText('Rp1');
@@ -49,12 +53,19 @@ test('the page of a region shows the numbers of each site, in the language of th
   await expect(card(page, 'Biaya Hidup')).toHaveAttribute('href', `https://${LIVING}/32.04/`);
   await expect(card(page, 'Bencana')).toContainText('89');
   await expect(card(page, 'Bencana')).toHaveAttribute('href', `https://${DISASTERS}/32.04/`);
-  await expect(card(page, 'Sekolah')).toContainText('6.930');
-  await expect(card(page, 'Sekolah')).toHaveAttribute('href', `https://${SCHOOLS}/32.04/`);
+  await expect(card(page, 'Sekolah')).toContainText('6.044');
+  await expect(card(page, 'Sekolah')).toHaveAttribute('href', `https://${SCHOOLS}/daerah/kab-bandung/`);
 
   await page.goto('/en/kode/32.04/');
   await expect(card(page, 'APBD')).toContainText('Rp1 EN');
   await expect(card(page, 'APBD')).toHaveAttribute('href', `https://${APBD}/en/32.04/`);
+  await expect(card(page, 'Sekolah')).toContainText('6.044 EN');
+  await expect(card(page, 'Sekolah')).toHaveAttribute('href', `https://${SCHOOLS}/en/daerah/kab-bandung/`);
+
+  // This site has no numbers of a province.
+  await page.goto('/en/kode/32/');
+  await expect(card(page, 'Sekolah')).toHaveAttribute('href', `https://${SCHOOLS}/en/`);
+  await expect(card(page, 'Sekolah')).not.toContainText('EN');
 });
 
 test('the map opens each site, and never shows the numbers of the region before', async ({ page }) => {

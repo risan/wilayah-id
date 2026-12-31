@@ -113,7 +113,7 @@ The home page is a map made with [MapLibre](https://maplibre.org/). The roads, r
 
 The colours and the header have the design of [saham-id](https://github.com/risan/saham-id), [reksadana-id](https://github.com/risan/reksadana-id) and [fx](https://github.com/risan/fx). The sister sites [biaya-hidup](https://github.com/risan/biaya-hidup), [apbd](https://github.com/risan/apbd), [bencana](https://github.com/risan/bencana) and [sekolah](https://github.com/risan/sekolah) look the same. These files are equal in all five, so change them in all five:
 
-- `src/styles/global.css`, `src/styles/pickers.css` and `src/styles/explorer.css`
+- `src/styles/global.css`, `src/styles/pickers.css` and `src/styles/explorer.css` (in bencana and sekolah with one more rule, for the buttons on a phone)
 - `src/layouts/PageData.astro`
 - `src/components/SelectBox.vue`, and `ComboBox.vue` in biaya-hidup and apbd
 
