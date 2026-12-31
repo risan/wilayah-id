@@ -77,7 +77,7 @@ The fields have the names of the CSV columns. An empty value is `null`, `inhabit
 
 ## Not Included
 
-- Changes after June 2025. No newer decree was found on 25 December 2026.
+- Changes after June 2025. No newer decree was found on 31 December 2026.
 
 ## Rebuild the Data
 
@@ -92,6 +92,8 @@ python3 -m venv .venv
 npm ci && .venv/bin/python pipeline/borders.py
 .venv/bin/python -m unittest discover -s tests
 ```
+
+`pipeline/news.py` tells whether a source has something newer: a decree, a period of the BPS codes, or other villages at Dukcapil. A weekly job of [sekolah](https://github.com/risan/sekolah/blob/main/.github/workflows/update.yml) runs it and fails when there is, because GitHub stops the schedule of a repository that rarely changes. On 31 December 2026 there was nothing newer. After an update, change the decrees and the period in that file too.
 
 `fetch.py` keeps the files that are already in `raw/`. Remove that folder first to get new data.
 

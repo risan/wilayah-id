@@ -113,8 +113,14 @@
 /* A table that is wider than the page scrolls in its own frame, and its head sticks to the frame. */
 .grid-explorer .table-scroll[data-wide='true'] {
   overflow: auto;
-  max-height: calc(100dvh - var(--header-h) - var(--toolbar-h, 0px) - var(--s-3));
+  max-height: calc(100vh - var(--header-h) - var(--toolbar-h, 0px) - var(--s-3));
   overscroll-behavior-x: contain;
+}
+/* Chrome before 108 has no dvh. */
+@supports (height: 1dvh) {
+  .grid-explorer .table-scroll[data-wide='true'] {
+    max-height: calc(100dvh - var(--header-h) - var(--toolbar-h, 0px) - var(--s-3));
+  }
 }
 .grid-explorer .tbl {
   border-collapse: separate;

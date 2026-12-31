@@ -2,8 +2,14 @@
 .map-page {
   display: grid;
   grid-template-columns: 384px minmax(0, 1fr);
-  height: calc(100svh - var(--header-h));
+  height: calc(100vh - var(--header-h));
   border-bottom: 1px solid var(--rule);
+}
+/* Chrome before 108 has no svh. A second height above does not help it, because of the var(). */
+@supports (height: 1svh) {
+  .map-page {
+    height: calc(100svh - var(--header-h));
+  }
 }
 .map-panel {
   display: flex;
@@ -260,6 +266,7 @@
   }
   .map-view {
     /* A phone on its side is low, and the legend may not cover the middle. */
+    height: max(56vh, 300px);
     height: max(56svh, 300px);
     border-bottom: 1px solid var(--rule);
   }

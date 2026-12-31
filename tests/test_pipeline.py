@@ -14,6 +14,7 @@ import bps
 import check
 import decree
 import history
+import news
 import points
 import postal
 from common import DATA, read_json, read_table
@@ -44,6 +45,20 @@ def shapes(path):
     for region in layer['geometries']:
         parts = region['arcs'] if region['type'] == 'MultiPolygon' else [region['arcs']]
         yield region['properties']['c'], MultiPolygon([(ring(area), [ring(hole) for hole in holes]) for area, *holes in parts])
+
+
+class News(unittest.TestCase):
+    def test_finds_only_decrees_that_the_data_does_not_follow(self):
+        known = 'No 300.2.2-2430 Tahun 2025, before that No. 100.1.1-6117 Tahun 2022.'
+
+        self.assertEqual(news.new_decrees(known), [])
+        self.assertEqual(news.new_decrees(f'{known} Now No 300.2.2-99  Tahun 2027'), ['300.2.2-99 Tahun 2027'])
+
+        with self.assertRaises(RuntimeError):
+            news.new_decrees('Not found')
+
+    def test_asks_for_every_later_period(self):
+        self.assertEqual(news.later_periods('2025_1', 2026), ['2025_2', '2026_1', '2026_2'])
 
 
 class BordersTest(unittest.TestCase):
