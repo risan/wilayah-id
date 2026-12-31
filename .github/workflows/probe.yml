@@ -1,0 +1,17 @@
+name: Probe
+on:
+  push:
+    branches: [old-chrome]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - run: |
+          for h in sig.bps.go.id gis.dukcapil.kemendagri.go.id; do
+            echo "== $h"; getent ahosts $h | awk '{print $1}' | sort -u
+            timeout 20 openssl s_client -connect $h:443 -servername $h </dev/null 2>/dev/null | grep -E '^ *[0-9] s:|^ *i:|Verify return' || true
+            curl -s -m 40 -o /dev/null -w "curl %{http_code} %{ssl_verify_result} %{errormsg}\n" "https://$h/" || true
+          done
