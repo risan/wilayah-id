@@ -6,6 +6,7 @@ import mainFont from '@fontsource-variable/schibsted-grotesk/files/schibsted-gro
 import { DATA_DATE } from '../lib/data.js';
 import { formatDate } from '../lib/format.js';
 import { LOCALES, localizeHref, unlocalizedPath } from '../lib/i18n.js';
+import SiteFamily from '../components/SiteFamily.astro';
 import { icon } from '../lib/icons.js';
 import { buildRelease } from '../vendor/pagepatrol/upload-maps.mjs';
 import PageData from './PageData.astro';
@@ -37,8 +38,8 @@ const CREDITS = [
   ['cahyadsn/wilayah', 'https://github.com/cahyadsn/wilayah'],
 ];
 
-// Three regions of a map, made of leaves of the kawung motif. favicon.svg, favicon.ico, apple-touch-icon.png and og.png in public/ have the same shape.
-const logoMark = '<svg class="logo-mark" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--accent)" d="M2 22V7a5 5 0 0 1 5-5h6v15a5 5 0 0 1-5 5z"/><path fill="var(--accent)" d="M15 2h3a4 4 0 0 1 4 4v5h-3a4 4 0 0 1-4-4z"/><path fill="var(--soga)" d="M15 22V17a4 4 0 0 1 4-4h3v5a4 4 0 0 1-4 4z"/></svg>';
+// A pin that stands on a piece of land. favicon.svg, favicon.ico, apple-touch-icon.png and og.png in public/ have the same shape.
+const logoMark = '<svg class="logo-mark" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--accent)" d="M12 1.5a7 7 0 0 1 7 7c0 4.3-3.6 8-7 11.3C8.6 16.5 5 12.8 5 8.5a7 7 0 0 1 7-7zM12 5.7a2.8 2.8 0 1 0 0 5.6a2.8 2.8 0 0 0 0-5.6z"/><path fill="var(--soga)" d="M2 22v-1.5a5 5 0 0 1 3.6-4.8c1.2 2 2.8 4 4.6 6.3zM22 22v-1.5a5 5 0 0 0-3.6-4.8c-1.2 2-2.8 4-4.6 6.3z"/></svg>';
 
 const themeLabel = (mode) => m.theme_label({ mode });
 ---
@@ -133,6 +134,7 @@ const themeLabel = (mode) => m.theme_label({ mode });
     </main>
     <footer class="site-footer">
       <div class="wrap footer-body">
+        <SiteFamily host="wilayah.datatins.com" locale={locale} />
         <div class="footer-top">
           <p>{m.footer_disclaimer()}</p>
           <nav class="footer-links" aria-label={m.nav_footer()}>
