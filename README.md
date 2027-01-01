@@ -18,7 +18,7 @@ The codes follow Kepmendagri 300.2.2-2138/2025 (25 April 2025) and its amendment
 | `data/links.csv` | 552 | Wikipedia and Wikidata links, and the logo path for every province and regency |
 | `data/stats.csv` | 552 | 2026 minimum wage and its kind (`ump` or `umk`), 2025 HDI, 2026 poverty rate |
 | `data/neighbours.csv` | 552 | Land neighbours of every province and regency, as space-separated codes |
-| `public/logos/` | 552 files | Emblem of each province and regency as a 320-pixel PNG |
+| `public/logos/` | 1,104 files | Emblem of each province and regency: a 320-pixel PNG and a 160-pixel WebP |
 | `data/code-changes.csv` | 12,834 | Codes that were added, removed, renamed or replaced by each decree since 2017 |
 | `data/notes.csv` | 30,226 | The remark that the decree gives for a region: a new name, a split, the law behind it |
 | `data/corrections.csv` | 105 | Every value that differs from the printed decree, with the original |
@@ -61,7 +61,7 @@ The fields have the names of the CSV columns. An empty value is `null`, `inhabit
   - The BPS table has some crossed rows, such as Katoi with the code of Tolala. The codes follow the name that BPS gives. Unclear cases are empty.
 - **`capital`** is copied from the decree, which sometimes gives an old capital or the name of a district.
 - **`abbreviation`, `iso_3166_2` and `island_group`** are on every province. The abbreviation is a common short name, not an official code. `island_group` is one of `sumatera`, `jawa`, `nusa_tenggara`, `kalimantan`, `sulawesi`, `maluku` or `papua`.
-- **`links.csv`** gives a Wikipedia article and Wikidata item for every province and regency. `logo` points to `public/logos/<code>.png`. The emblems come from Wikimedia Commons or Wikipedia and are resized to 320 pixels wide.
+- **`links.csv`** gives a Wikipedia article and Wikidata item for every province and regency. `logo` points to `public/logos/<code>.png`. The emblems come from Wikimedia Commons or Wikipedia and are resized to 320 pixels wide; `public/logos/<code>.webp` is a 160-pixel WebP of the same emblem for the site.
 - **`stats.csv`** has one row per province and regency. `wage_2026` is the 2026 minimum wage in rupiah. `wage_kind` is `ump` for a province or a regency without its own minimum wage, and `umk` for a regency or city with one. `hdi_2025` is the 2025 Human Development Index and `poverty_2026` is the 2026 poverty headcount ratio (P0). Province poverty is from March 2026.
 - **`neighbours.csv`** lists the codes of regions that share a land border, derived from `data/borders/regencies.json`. Island provinces and regencies without a shared border have an empty value.
 - **56 islands belong to a province only.** Their code has `00` for the regency, such as `35.00.40001`, so a foreign key to `regencies.csv` fails.
@@ -105,7 +105,7 @@ npm ci && .venv/bin/python pipeline/borders.py
 .venv/bin/python -m unittest discover -s tests
 ```
 
-`pipeline/build.py` also writes the PNG logos from the downloaded thumbnails, so it needs Pillow from `requirements.txt`. The province abbreviations, ISO codes and island groups are in `pipeline/provinces-meta.csv`; the March 2026 province poverty rates are in `pipeline/province-poverty-2026.csv`. `pipeline/neighbours.py` runs after `pipeline/borders.py`, because it reads `data/borders/regencies.json`.
+`pipeline/build.py` also writes the PNG and WebP logos from the downloaded thumbnails, so it needs Pillow from `requirements.txt`. The province abbreviations, ISO codes and island groups are in `pipeline/provinces-meta.csv`; the March 2026 province poverty rates are in `pipeline/province-poverty-2026.csv`. `pipeline/neighbours.py` runs after `pipeline/borders.py`, because it reads `data/borders/regencies.json`.
 
 `pipeline/news.py` tells whether there is a newer decree. A weekly job of [sekolah](https://github.com/risan/sekolah/blob/main/.github/workflows/update.yml) runs it and fails when there is, because GitHub stops the schedule of a repository that rarely changes. BPS and Dukcapil do not answer GitHub, so look there from Indonesia. On 31 December 2026 none of the three had anything newer. After an update, change the decree in that file too.
 

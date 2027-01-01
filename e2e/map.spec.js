@@ -33,6 +33,30 @@ async function clickMap(page, address) {
   }).toPass();
 }
 
+test('the panel shows the emblem of a province or regency, and none for the country', async ({ page }) => {
+  const asked = [];
+
+  page.on('request', (request) => {
+    const { pathname } = new URL(request.url());
+
+    if (pathname.startsWith('/logos/')) {
+      asked.push(pathname);
+    }
+  });
+
+  await page.goto('/');
+  await expect(page.locator('.map-panel .panel-logo')).toHaveCount(0);
+  expect(asked).toEqual([]);
+
+  await page.goto('/?kode=32');
+  await expect(page.locator('.map-panel .panel-logo')).toHaveAttribute('src', '/logos/32.png');
+  await expect(page.locator('.map-panel .panel-logo')).toHaveAttribute('alt', 'Lambang Jawa Barat');
+  await expect.poll(() => asked).toEqual(['/logos/32.webp']);
+
+  await page.goto('/?kode=32.73.02');
+  await expect(page.locator('.map-panel .panel-logo')).toHaveCount(0);
+});
+
 test('a click on the map opens the region under the pointer', async ({ page }) => {
   // A click while the map still moves would stop it halfway.
   await page.emulateMedia({ reducedMotion: 'reduce' });

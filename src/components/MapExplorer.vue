@@ -52,6 +52,20 @@ const byCode = computed(
 );
 const selected = computed(() => byCode.value.get(code.value));
 const isLoading = computed(() => Boolean(code.value) && !selected.value && !failed.value);
+const logo = computed(() => {
+  const target = code.value;
+  const kind = target ? codeLevel(target) : null;
+
+  if (kind !== 'province' && kind !== 'regency') {
+    return null;
+  }
+
+  return {
+    webp: `/logos/${target}.webp`,
+    png: `/logos/${target}.png`,
+    name: baseByCode.get(target)?.name ?? target,
+  };
+});
 
 // The region that the list and the map show the inside of.
 const parent = computed(() => containerOf(code.value));
@@ -380,9 +394,23 @@ onUnmounted(() => {
           › <a :href="hrefOf(crumb.code)" @click="follow($event, crumb.code)">{{ crumb.name }}</a>
         </template>
       </nav>
-      <header>
-        <h1 class="page-title">{{ code ? (selected?.name ?? code) : labels.title }}</h1>
-        <p v-if="!code" class="lede">{{ labels.lede }}</p>
+      <header class="panel-head">
+        <picture v-if="logo">
+          <source :srcset="logo.webp" type="image/webp" />
+          <img
+            class="panel-logo"
+            :src="logo.png"
+            :alt="labels.emblemAlt.replace('{name}', logo.name)"
+            width="48"
+            height="48"
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
+        <div>
+          <h1 class="page-title">{{ code ? (selected?.name ?? code) : labels.title }}</h1>
+          <p v-if="!code" class="lede">{{ labels.lede }}</p>
+        </div>
       </header>
       <dl v-if="facts.length" class="facts">
         <div v-for="[label, value] in facts" :key="label">
@@ -429,6 +457,21 @@ onUnmounted(() => {
 .crumbs {
   color: var(--muted);
   font-size: var(--fs-xs);
+}
+.panel-head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-3);
+}
+.panel-head > div {
+  min-width: 0;
+}
+.panel-logo {
+  display: block;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
 }
 .facts {
   display: grid;

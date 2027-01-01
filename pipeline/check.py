@@ -216,7 +216,7 @@ def link_problems(tables, logos=None):
         if row['logo'] != f'/logos/{code}.png':
             yield f'links: {code} has a bad logo path {row["logo"]!r}'
 
-        if logos is not None and not (logos / f'{code}.png').is_file():
+        if logos is not None and not all((logos / f'{code}.{ext}').is_file() for ext in ('png', 'webp')):
             yield f'links: {code} has no logo file'
 
 

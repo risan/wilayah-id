@@ -335,6 +335,23 @@ class Links(unittest.TestCase):
                 self.assertEqual(links.logo_path('11').name, '11.png')
                 self.assertEqual(links.logo_path('11.01').name, '11.01.png')
 
+    def test_writes_a_png_and_a_smaller_webp(self):
+        from PIL import Image
+
+        with tempfile.TemporaryDirectory() as name:
+            folder = Path(name)
+            (folder / 'logos').mkdir()
+            Image.new('RGBA', (400, 400), (46, 58, 140, 255)).save(folder / 'logos' / '11.png')
+
+            with patch.object(links, 'RAW', folder), patch.object(links, 'PUBLIC_LOGOS', folder / 'out'):
+                links.write_logos({'11'})
+
+            with Image.open(folder / 'out' / '11.png') as png:
+                self.assertEqual(png.width, links.LOGO_WIDTH)
+
+            with Image.open(folder / 'out' / '11.webp') as webp:
+                self.assertEqual(webp.width, links.WEBP_WIDTH)
+
 
 class Stats(unittest.TestCase):
     def test_parses_indonesian_numbers_and_rounds_rupiah(self):

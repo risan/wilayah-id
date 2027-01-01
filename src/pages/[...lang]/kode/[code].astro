@@ -96,7 +96,10 @@ const description = isProvince
     {province && <> › <a href={localizeHref(`/kode/${province.code}/`, locale)}>{province.name}</a></>}
   </nav>
   <div class="region-head">
-    <img class="emblem" src={link.logo} alt={m.emblem_alt({ name: region.name })} width="96" height="96" decoding="async" />
+    <picture class="emblem-picture">
+      <source srcset={`/logos/${code}.webp`} type="image/webp" />
+      <img class="emblem" src={link.logo} alt={m.emblem_alt({ name: region.name })} width="96" height="96" decoding="async" />
+    </picture>
     <div>
       <h1 class="page-title">{region.name}</h1>
       <p class="lede">{description}</p>
@@ -277,8 +280,12 @@ const description = isProvince
     gap: var(--s-4);
   }
 
-  .emblem {
+  .emblem-picture {
     flex: none;
+  }
+
+  .emblem {
+    display: block;
     width: 96px;
     height: 96px;
     object-fit: contain;

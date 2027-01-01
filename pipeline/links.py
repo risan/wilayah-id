@@ -8,6 +8,8 @@ from common import RAW, ROOT, read_json
 
 PUBLIC_LOGOS = ROOT / 'public' / 'logos'
 LOGO_WIDTH = 320
+WEBP_WIDTH = 160
+WEBP_QUALITY = 82
 
 # These articles are named differently from the Kemendagri name.
 TITLE_OVERRIDES = {
@@ -115,14 +117,24 @@ def write_logos(regions):
 
     for code in sorted(regions):
         source = logo_path(code)
-        target = PUBLIC_LOGOS / f'{code}.png'
 
         with Image.open(source) as image:
             if image.mode not in ('RGB', 'RGBA'):
                 image = image.convert('RGBA')
 
-            if image.width > LOGO_WIDTH:
-                height = round(image.height * LOGO_WIDTH / image.width)
-                image = image.resize((LOGO_WIDTH, height), Image.Resampling.LANCZOS)
+            png = image
 
-            image.save(target, 'PNG', optimize=True)
+            if png.width > LOGO_WIDTH:
+                png = png.resize((LOGO_WIDTH, round(png.height * LOGO_WIDTH / png.width)), Image.Resampling.LANCZOS)
+
+            png.save(PUBLIC_LOGOS / f'{code}.png', 'PNG', optimize=True)
+
+            webp = image
+
+            if webp.width > WEBP_WIDTH:
+                webp = webp.resize(
+                    (WEBP_WIDTH, round(webp.height * WEBP_WIDTH / webp.width)),
+                    Image.Resampling.LANCZOS,
+                )
+
+            webp.save(PUBLIC_LOGOS / f'{code}.webp', 'WEBP', quality=WEBP_QUALITY, method=4)
