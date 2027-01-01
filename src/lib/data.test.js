@@ -13,6 +13,24 @@ test('codes stay text and missing values are null', () => {
   assert.equal(island.inhabited, false);
 });
 
+test('links, stats and neighbours are typed and complete', () => {
+  const province = loadTable('provinces').find((row) => row.code === '11');
+  const link = loadTable('links').find((row) => row.code === '11');
+  const stats = loadTable('stats');
+  const neighbour = loadTable('neighbours').find((row) => row.code === '11');
+
+  assert.equal(province.abbreviation, 'Aceh');
+  assert.equal(province.iso_3166_2, 'ID-AC');
+  assert.equal(province.island_group, 'sumatera');
+  assert.equal(link.logo, '/logos/11.png');
+  assert.equal(loadTable('links').length, 552);
+  assert.equal(stats.length, 552);
+  assert.ok(stats.every((row) => typeof row.wage_2026 === 'number' && typeof row.hdi_2025 === 'number'));
+  assert.ok(stats.every((row) => typeof row.poverty_2026 === 'number' && ['ump', 'umk'].includes(row.wage_kind)));
+  assert.equal(neighbour.neighbours, '12');
+  assert.equal(loadTable('neighbours').length, 552);
+});
+
 test('every village has a district, and every district a regency', () => {
   const districts = new Set(loadTable('districts').map((row) => row.code));
   const regencies = new Set(loadTable('regencies').map((row) => row.code));

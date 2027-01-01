@@ -14,11 +14,14 @@ const ENDPOINTS = [
   ['/api/districts/<PP.RR>.json', m.api_districts()],
   ['/api/villages/<PP.RR.DD>.json', m.api_villages()],
   ['/api/islands/<PP.RR>.json', m.api_islands()],
+  ['/api/links.json', m.api_links()],
+  ['/api/stats.json', m.api_stats()],
+  ['/api/neighbours.json', m.api_neighbours()],
   ['/api/borders/<PP.RR>.json', m.api_borders()],
   ['/csv/<table>.csv', m.api_csv()],
   ['/download/wilayah.zip', m.api_zip()],
 ];
-const CONVENTIONS = [m.api_conv_text(), m.api_conv_null(), m.api_conv_type(), m.api_conv_postal(), m.api_conv_missing()];
+const CONVENTIONS = [m.api_conv_text(), m.api_conv_null(), m.api_conv_type(), m.api_conv_postal(), m.api_conv_wage(), m.api_conv_missing()];
 const CODE_THEMES = { light: 'github-light-default', dark: 'github-dark' };
 
 const EXAMPLE = `const load = async (path) => {

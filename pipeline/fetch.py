@@ -8,11 +8,14 @@ import threading
 import time
 import urllib.parse
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
 import openpyxl
 from curl_cffi import requests as browser_requests
 
-from common import RAW, save, write_json
+import links
+import stats
+from common import RAW, read_table, save, write_json
 
 # The sites that refuse GitHub and plain scripts check the TLS and HTTP/2 fingerprint, so each worker
 # keeps one browser-like session with its cookies. Row-independent downloads can share it safely.
@@ -25,6 +28,12 @@ POS = 'https://kodepos.posindonesia.co.id/CariKodepos'
 BPS = 'https://sig.bps.go.id/api/v1/kode-relasi/download/xlsx?'
 DUKCAPIL = 'https://gis.dukcapil.kemendagri.go.id/arcgis/rest/services/AGR_VISUAL_KEL_FIX/MapServer/0/query'
 ARCHIVE = 'https://raw.githubusercontent.com/cahyadsn/wilayah/6d4cd58/db/archive/'
+IPM_PAGE = 'https://www.bps.go.id/id/publication/2026/04/24/f96755ab0e48765d028c0462/indeks-pembangunan-manusia-2025.html'
+POVERTY = 'https://raw.githubusercontent.com/quarcs-lab/indonesia514/main/sdgs/goal01_no_poverty/poverty_p0.csv'
+WAGES = 'https://hargabbmhariini.com/upah-minimum/'
+WIKIPEDIA = 'https://id.wikipedia.org/w/api.php?'
+WIKIDATA = 'https://www.wikidata.org/w/api.php?'
+COMMONS = 'https://commons.wikimedia.org/w/api.php?'
 
 DUKCAPIL_LAST = 1419313
 DUKCAPIL_PAGE = 5000
@@ -153,6 +162,167 @@ def fetch_borders(first):
     fetch_dukcapil('borders', first, {'geometryPrecision': 7})
 
 
+def fetch_ipm():
+    path = RAW / 'ipm-2025.pdf'
+
+    if path.exists():
+        return
+
+    page = request(IPM_PAGE, timeout=120).decode('utf-8', 'replace')
+    match = re.search(r'https://webapi\.bps\.go\.id/download\.php\?f=[^"\s<>]+', page)
+
+    if not match:
+        raise RuntimeError('No IPM 2025 PDF link on the BPS publication page')
+
+    content = request(html.unescape(match.group(0)), timeout=300)
+
+    if not content.startswith(b'%PDF') or b'%%EOF' not in content[-1024:]:
+        raise RuntimeError('The IPM 2025 file is not a complete PDF')
+
+    save(path, content)
+
+
+def fetch_poverty():
+    path = RAW / 'poverty_p0.csv'
+
+    if path.exists():
+        return
+
+    content = request(POVERTY)
+
+    if b'districtID' not in content[:100] or b'p0_2026' not in content[:500]:
+        raise RuntimeError('The poverty table has no p0_2026 column')
+
+    save(path, content)
+
+
+def fetch_wages(code):
+    path = RAW / 'wages' / f'{code}.html'
+
+    if path.exists():
+        return
+
+    content = request(f'{WAGES}{stats.WAGE_SLUGS[code]}/')
+    text = content.decode('utf-8', 'replace')
+
+    if 'UMP 2026' not in text or 'UMK 2026' not in text:
+        raise RuntimeError(f'The wage page for {code} is not complete')
+
+    save(path, content)
+
+
+def wikidata_p94(qid):
+    query = urllib.parse.urlencode({
+        'action': 'wbgetentities',
+        'ids': qid,
+        'props': 'claims',
+        'format': 'json',
+    })
+    data = json.loads(request(WIKIDATA + query))
+
+    for claim in data['entities'][qid].get('claims', {}).get('P94', []):
+        if claim.get('rank') == 'deprecated':
+            continue
+
+        value = claim.get('mainsnak', {}).get('datavalue', {}).get('value')
+
+        if isinstance(value, str) and value.strip():
+            return value.strip()
+
+    return ''
+
+
+def image_info(filename):
+    query = urllib.parse.urlencode({
+        'action': 'query',
+        'prop': 'imageinfo',
+        'iiprop': 'url|size|mime',
+        'iiurlwidth': links.LOGO_WIDTH,
+        'iilimit': '1',
+        'titles': f'File:{filename}',
+        'redirects': '1',
+        'format': 'json',
+        'formatversion': '2',
+    })
+
+    for api in (COMMONS, WIKIPEDIA):
+        data = json.loads(request(api + query))
+        pages = data.get('query', {}).get('pages', [])
+
+        for page in pages:
+            if page.get('imageinfo'):
+                return page['imageinfo'][0]
+
+    raise RuntimeError(f'No image info for {filename}')
+
+
+def fetch_wikipedia_region(row):
+    code = row['code']
+    path = links.metadata_path(code)
+
+    if path.exists() and links.logo_files(code):
+        return
+
+    title = links.title_for(code, row['name'])
+    query = urllib.parse.urlencode({
+        'action': 'query',
+        'prop': 'revisions|pageprops',
+        'rvslots': 'main',
+        'rvprop': 'content',
+        'redirects': '1',
+        'titles': title,
+        'format': 'json',
+        'formatversion': '2',
+    })
+    data = json.loads(request(WIKIPEDIA + query))
+    page = data['query']['pages'][0]
+
+    if page.get('missing'):
+        raise RuntimeError(f'Wikipedia has no article for {code} {title!r}')
+
+    content = page['revisions'][0]['slots']['main']['content']
+    qid = page.get('pageprops', {}).get('wikibase_item')
+
+    if not qid:
+        raise RuntimeError(f'Wikipedia article {title!r} has no Wikidata item')
+
+    filename = links.clean_filename(links.LOGO_OVERRIDES.get(code) or links.lambang_from_wikitext(content))
+
+    if not filename:
+        filename = wikidata_p94(qid)
+
+    if not filename:
+        raise RuntimeError(f'No logo for {code} {title!r}')
+
+    info = image_info(filename)
+    url = info['thumburl']
+    suffix = Path(urllib.parse.urlparse(url).path).suffix.lower().lstrip('.') or 'png'
+    extension = {'jpeg': 'jpg', 'tiff': 'tif'}.get(suffix, suffix)
+    logo = RAW / 'logos' / f'{code}.{extension}'
+
+    if not logo.exists():
+        image = request(url, timeout=120)
+
+        if len(image) < 100:
+            raise RuntimeError(f'The logo for {code} is empty')
+
+        save(logo, image)
+
+    write_json(path, {
+        'title': page['title'],
+        'qid': qid,
+        'logo_file': filename,
+        'logo_mime': info.get('mime', ''),
+        'logo_ext': extension,
+        'logo_source': url,
+    })
+
+
+def fetch_wikipedia():
+    rows = read_table('provinces') + read_table('regencies')
+    run(fetch_wikipedia_region, rows, 4)
+
+
 def run(task, items, workers):
     with ThreadPoolExecutor(workers) as pool:
         list(pool.map(task, items))
@@ -181,6 +351,10 @@ def main():
         if not path.exists():
             save(path, request(f'{ARCHIVE}wilayah_{year}.sql'))
 
+    fetch_ipm()
+    fetch_poverty()
+    run(fetch_wages, stats.WAGE_SLUGS, 2)
+    fetch_wikipedia()
     run(fetch_postal, range(10, 100), 2)
     run(fetch_bps, (RAW.parent / 'pipeline' / 'bps-regencies.txt').read_text().split(), 3)
     check_dukcapil()

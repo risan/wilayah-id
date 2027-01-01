@@ -6,9 +6,11 @@ from collections import defaultdict
 import bps
 import decree
 import history
+import links
 import points
 import postal
-from common import DATA, RAW, VILLAGE_TYPES, level, parent, write_json
+import stats
+from common import DATA, RAW, ROOT, VILLAGE_TYPES, level, parent, read_table, write_json
 from names import island_area, repair
 
 TIMEZONES = {
@@ -20,6 +22,7 @@ TIMEZONE = {code: zone for zone, codes in TIMEZONES.items() for code in codes.sp
 # The decree puts these islands of Halmahera Selatan near Kalimantan, 1,900 km from the regency.
 MISPLACED_ISLANDS = ('82.04.40451', '82.04.40458', '82.04.40463')
 STATUS = {'BP': 'yes', 'TBP': 'no', '': ''}
+PROVINCE_META = ROOT / 'pipeline' / 'provinces-meta.csv'
 
 
 def write_csv(name, header, rows):
@@ -82,12 +85,16 @@ def main():
     ordered = sorted(regions)
     codes = {depth: [code for code in ordered if level(code) == depth] for depth in range(4)}
 
+    with open(PROVINCE_META, encoding='utf-8', newline='') as file:
+        meta = {row['code']: row for row in csv.DictReader(file)}
+
     write_csv(
         'provinces.csv',
-        ['code', 'name', 'capital', 'timezone', 'area_km2', 'population', 'bps_code', 'lat', 'lng'],
+        ['code', 'name', 'abbreviation', 'iso_3166_2', 'island_group', 'capital', 'timezone', 'area_km2', 'population', 'bps_code', 'lat', 'lng'],
         [
             [
-                code, regions[code]['name'], summary[code]['capital'], TIMEZONE[code],
+                code, regions[code]['name'], meta[code]['abbreviation'], meta[code]['iso_3166_2'],
+                meta[code]['island_group'], summary[code]['capital'], TIMEZONE[code],
                 round(sum(regions[child]['area'] for child in codes[1] if parent(child) == code), 3),
                 summary[code]['population'], bps_province[code], *centre[0].get(code, empty),
             ]
@@ -106,6 +113,18 @@ def main():
             for code in codes[1]
         ],
     )
+
+    province_rows = read_table('provinces')
+    regency_rows = read_table('regencies')
+    region_codes = {row['code'] for row in province_rows + regency_rows}
+    write_csv('links.csv', ['code', 'wikipedia', 'wikidata', 'logo'], links.rows(region_codes))
+    links.write_logos(region_codes)
+    write_csv(
+        'stats.csv',
+        ['code', 'wage_2026', 'wage_kind', 'hdi_2025', 'poverty_2026'],
+        stats.rows(province_rows, regency_rows),
+    )
+
     write_csv(
         'districts.csv',
         ['code', 'regency_code', 'name', 'villages', 'bps_code', 'lat', 'lng'],

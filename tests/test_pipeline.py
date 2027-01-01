@@ -14,10 +14,13 @@ import bps
 import check
 import decree
 import history
+import links
+import neighbours
 import news
 import points
 import postal
-from common import DATA, read_json, read_table
+import stats
+from common import DATA, ROOT, read_json, read_table
 from names import island_area, repair
 
 
@@ -311,14 +314,84 @@ class Points(unittest.TestCase):
         self.assertTrue(0 < lat < 1 or 0 < lng < 1)
 
 
+class Links(unittest.TestCase):
+    def test_reads_a_logo_from_a_formatted_infobox(self):
+        wikitext = '| lambang = <small>[[File:Seal of Blora Regency.svg|thumb|100px]]'
+        self.assertEqual(links.lambang_from_wikitext(wikitext), 'Seal of Blora Regency.svg')
+        self.assertEqual(links.clean_filename('Berkas:Lambang Kabupaten Maluku Tenggara.gif'), 'Lambang Kabupaten Maluku Tenggara.gif')
+
+    def test_skips_a_logo_that_is_only_a_wikidata_property(self):
+        self.assertEqual(links.lambang_from_wikitext('| logo = {{#property:P94}}'), '')
+        self.assertEqual(links.lambang_from_wikitext('| image_shield = Foo.png\n| logo = Bar.png'), 'Foo.png')
+
+    def test_keeps_a_province_logo_apart_from_its_regencies(self):
+        with tempfile.TemporaryDirectory() as name:
+            folder = Path(name)
+            (folder / 'logos').mkdir()
+            (folder / 'logos' / '11.png').write_bytes(b'x')
+            (folder / 'logos' / '11.01.png').write_bytes(b'y')
+
+            with patch.object(links, 'RAW', folder):
+                self.assertEqual(links.logo_path('11').name, '11.png')
+                self.assertEqual(links.logo_path('11.01').name, '11.01.png')
+
+
+class Stats(unittest.TestCase):
+    def test_parses_indonesian_numbers_and_rounds_rupiah(self):
+        self.assertEqual(stats.parse_number('76,23'), 76.23)
+        self.assertEqual(stats.rupiah('Rp 4.431.175'), 4431175)
+        self.assertEqual(stats.rupiah('Rp 3.932.552,50'), 3932553)
+
+    def test_falls_back_to_the_province_wage(self):
+        tables = {name: read_table(name) for name in ('provinces', 'regencies', 'stats')}
+        wages = {row['code']: (int(row['wage_2026']), row['wage_kind']) for row in tables['stats']}
+        for regency in tables['regencies']:
+            province = regency['province_code']
+            self.assertIn(wages[regency['code']][1], ('ump', 'umk'))
+            if wages[regency['code']][1] == 'ump':
+                self.assertEqual(wages[regency['code']], wages[province])
+
+
+class Neighbours(unittest.TestCase):
+    def test_joins_regions_that_share_an_arc_and_adds_their_provinces(self):
+        topology = {
+            'objects': {
+                'regencies': {
+                    'geometries': [
+                        {'properties': {'c': '11.01'}, 'arcs': [[[0]]]},
+                        {'properties': {'c': '11.02'}, 'arcs': [[[0], [1]]]},
+                        {'properties': {'c': '12.01'}, 'arcs': [[[-1]]]},
+                    ]
+                }
+            }
+        }
+        codes = ['11', '11.01', '11.02', '12', '12.01']
+        self.assertEqual(neighbours.from_topology(topology, codes), [
+            ['11', '12'],
+            ['11.01', '11.02'],
+            ['11.02', '11.01 12.01'],
+            ['12', '11'],
+            ['12.01', '11.02'],
+        ])
+
+
 class Data(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.tables = {name: read_table(name) for name in check.TOTALS}
+        cls.tables = {name: read_table(name) for name in (*check.TOTALS, *check.NEW_TABLES)}
 
     def test_has_no_problems(self):
-        for find in (check.problems, check.bps_problems, check.island_problems):
+        for find in (
+            check.problems,
+            check.bps_problems,
+            check.island_problems,
+            check.province_meta_problems,
+            check.stats_problems,
+            check.neighbour_problems,
+        ):
             self.assertEqual(list(find(self.tables)), [])
+
+        self.assertEqual(list(check.link_problems(self.tables, ROOT / 'public' / 'logos')), [])
 
     def test_keeps_the_last_zero_of_a_code(self):
         self.assertIn('11.10', {row['code'] for row in self.tables['regencies']})
@@ -343,6 +416,10 @@ class Data(unittest.TestCase):
     def test_check_finds_an_island_near_another_region(self):
         islands = [{'code': '82.04.40451', 'lat': '-0.002972', 'lng': '109.914842'}]
         self.assertEqual(len(list(check.island_problems(self.tables | {'islands': islands}))), 1)
+
+    def test_check_finds_an_unknown_neighbour(self):
+        rows = [row | {'neighbours': '12 99'} if row['code'] == '11' else row for row in self.tables['neighbours']]
+        self.assertTrue(any('unknown code 99' in problem for problem in check.neighbour_problems(self.tables | {'neighbours': rows})))
 
 
 if __name__ == '__main__':

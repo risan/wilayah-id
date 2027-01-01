@@ -25,6 +25,23 @@ const number = (value, digits) => formatNumber(value, locale, digits);
 const kinds = kindLabels();
 
 const province = isProvince ? null : loadTable('provinces').find((row) => row.code === region.province_code);
+const link = loadTable('links').find((row) => row.code === code);
+const stat = loadTable('stats').find((row) => row.code === code);
+const neighbourCodes = (loadTable('neighbours').find((row) => row.code === code)?.neighbours ?? '')
+  .split(' ')
+  .filter(Boolean);
+const regionNames = new Map(
+  [...loadTable('provinces'), ...loadTable('regencies')].map((row) => [row.code, row.name]),
+);
+const groupNames = {
+  sumatera: m.group_sumatera(),
+  jawa: m.group_jawa(),
+  nusa_tenggara: m.group_nusa_tenggara(),
+  kalimantan: m.group_kalimantan(),
+  sulawesi: m.group_sulawesi(),
+  maluku: m.group_maluku(),
+  papua: m.group_papua(),
+};
 const villageTotals = new Map(
   Object.values(packBase()).flatMap((rows) => rows.map(([rowCode, , total]) => [rowCode, total])),
 );
@@ -34,6 +51,7 @@ const islands = groupTable('islands').get(isProvince ? `${code}.00` : code) ?? [
 const former = formerCodes(code);
 const density = region.population / region.area_km2;
 const villageCount = villageTotals.get(code);
+const wageKind = stat.wage_kind === 'umk' ? m.wage_kind_umk() : m.wage_kind_ump();
 
 const figures = [
   [m.fact_code(), code, true],
@@ -46,6 +64,16 @@ const figures = [
     ? [m.level_regency(), number(regencies.length)]
     : [m.level_district(), number(districts.length)],
   [m.level_village(), number(villageCount)],
+  [m.fact_wage({ kind: wageKind }), `Rp ${number(stat.wage_2026)}`],
+  [m.fact_hdi(), number(stat.hdi_2025, 2)],
+  [m.fact_poverty(), `${number(stat.poverty_2026, 2)}%`],
+  ...(isProvince
+    ? [
+        [m.fact_abbreviation(), region.abbreviation],
+        [m.fact_iso(), region.iso_3166_2, true],
+        [m.group_label(), groupNames[region.island_group]],
+      ]
+    : []),
 ];
 
 const mapHref = ({ lat, lng }) => `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=14/${lat}/${lng}`;
@@ -67,8 +95,13 @@ const description = isProvince
     <a href={localizeHref('/', locale)}>Indonesia</a>
     {province && <> › <a href={localizeHref(`/kode/${province.code}/`, locale)}>{province.name}</a></>}
   </nav>
-  <h1 class="page-title">{region.name}</h1>
-  <p class="lede">{description}</p>
+  <div class="region-head">
+    <img class="emblem" src={link.logo} alt={m.emblem_alt({ name: region.name })} width="96" height="96" decoding="async" />
+    <div>
+      <h1 class="page-title">{region.name}</h1>
+      <p class="lede">{description}</p>
+    </div>
+  </div>
 
   <p class="actions">
     <a class="btn" href={localizeHref(`/?kode=${code}`, locale)}>
@@ -83,6 +116,8 @@ const description = isProvince
       <Fragment set:html={icon('download', { size: 15 })} />
       {m.home_download()}
     </a>
+    <a class="btn" href={link.wikipedia} rel="noopener">{m.link_wikipedia()}</a>
+    <a class="btn" href={link.wikidata} rel="noopener">{m.link_wikidata()}</a>
   </p>
 
   <dl class="figures">
@@ -95,6 +130,23 @@ const description = isProvince
       {former.map((step) => m.former_code({ code: step.code, decree: step.decree })).join(' ')}
     </p>
   )}
+
+  <section class="neighbours">
+    <h2>{m.neighbours_title()}</h2>
+    {neighbourCodes.length > 0 ? (
+      <ul class="neighbour-list">
+        {neighbourCodes.map((neighbourCode) => (
+          <li>
+            <a href={localizeHref(`/kode/${neighbourCode}/`, locale)}>
+              <span class="mono">{neighbourCode}</span> {regionNames.get(neighbourCode)}
+            </a>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p class="muted">{m.neighbours_none()}</p>
+    )}
+  </section>
 
   <SisterSites client:load code={code} labels={siteLabels(locale)} />
 
@@ -219,6 +271,47 @@ const description = isProvince
     margin-bottom: var(--s-2);
   }
 
+  .region-head {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--s-4);
+  }
+
+  .emblem {
+    flex: none;
+    width: 96px;
+    height: 96px;
+    object-fit: contain;
+  }
+
+  .neighbours {
+    margin: var(--s-4) 0;
+  }
+
+  .neighbours h2 {
+    margin: 0 0 var(--s-2);
+    font-size: var(--fs-md);
+  }
+
+  .neighbour-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .neighbour-list a {
+    display: inline-flex;
+    gap: var(--s-2);
+    padding: 4px 8px;
+    border: 1px solid var(--rule);
+    border-radius: var(--r-1);
+    background: var(--surface);
+    font-size: var(--fs-sm);
+  }
+
   .actions {
     display: flex;
     flex-wrap: wrap;
@@ -278,6 +371,11 @@ const description = isProvince
   @media (max-width: 759px) {
     .figures {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .emblem {
+      width: 64px;
+      height: 64px;
     }
   }
 </style>

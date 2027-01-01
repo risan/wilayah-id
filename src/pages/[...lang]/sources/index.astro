@@ -19,10 +19,27 @@ const SOURCES = [
   ],
   ['Pos Indonesia', 'https://kodepos.posindonesia.co.id/', m.source_postal()],
   ['BPS, Kode Relasi', 'https://sig.bps.go.id/kode-relasi', m.source_bps()],
+  ['BPS, IPM 2025', 'https://www.bps.go.id/id/publication/2026/04/24/f96755ab0e48765d028c0462/indeks-pembangunan-manusia-2025.html', m.source_ipm()],
+  ['BPS, Profil Kemiskinan Maret 2026', 'https://www.bps.go.id/id/pressrelease/2026/08/05/2594/persentase-penduduk-miskin-maret-2026-turun-menjadi-8-07-persen-.html', m.source_poverty_province()],
+  ['quarcs-lab/indonesia514', 'https://github.com/quarcs-lab/indonesia514', m.source_poverty_district()],
+  ['hargabbmhariini', 'https://hargabbmhariini.com/upah-minimum/', m.source_wages()],
+  ['Wikipedia & Wikidata', 'https://id.wikipedia.org/', m.source_wikipedia()],
+  ['Wikimedia Commons', 'https://commons.wikimedia.org/', m.source_wikipedia()],
   ['Dukcapil', 'https://gis.dukcapil.kemendagri.go.id/', m.source_dukcapil()],
   ['cahyadsn/wilayah', 'https://github.com/cahyadsn/wilayah', m.source_archive()],
 ];
-const LIMITS = [m.limit_postal(), m.limit_population(), m.limit_point(), m.limit_borders(), m.limit_capital(), m.limit_islands(), m.limit_decree()];
+const LIMITS = [
+  m.limit_postal(),
+  m.limit_population(),
+  m.limit_point(),
+  m.limit_borders(),
+  m.limit_capital(),
+  m.limit_islands(),
+  m.limit_stats(),
+  m.limit_neighbours(),
+  m.limit_logos(),
+  m.limit_decree(),
+];
 ---
 
 <Base title={m.sources_title()} description={m.sources_lede()} section="sources">

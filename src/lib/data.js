@@ -7,7 +7,7 @@ export const DATA_DIR = path.resolve('data');
 // The date of Kepmendagri 300.2.2-2430/2025, the newest decree in the data.
 export const DATA_DATE = '2025-06-23';
 
-const NUMBERS = new Set(['area_km2', 'population', 'villages', 'lat', 'lng']);
+const NUMBERS = new Set(['area_km2', 'population', 'villages', 'lat', 'lng', 'wage_2026', 'hdi_2025', 'poverty_2026']);
 const FLAGS = new Set(['inhabited', 'outermost']);
 
 const typed = (name, value) => {

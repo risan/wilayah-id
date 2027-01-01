@@ -4,7 +4,7 @@ import re
 import sys
 from collections import Counter, defaultdict
 
-from common import RAW, VILLAGE_TYPES, level, parent, read_json, read_table
+from common import RAW, ROOT, VILLAGE_TYPES, level, parent, read_json, read_table
 from points import distance
 
 # The totals in part A of Kepmendagri 300.2.2-2430/2025. Its 17,380 islands include 6 main islands without a code.
@@ -14,6 +14,10 @@ POPULATION = 284973643
 AREA = 1890179.784
 # These files have no total in the decree. A rebuild with fewer rows has lost something.
 LEAST = {'notes': 30000, 'corrections': 90, 'code-changes': 12000}
+ISLAND_GROUPS = {'sumatera', 'jawa', 'nusa_tenggara', 'kalimantan', 'sulawesi', 'maluku', 'papua'}
+GROUP_BY_DIGIT = {'1': 'sumatera', '2': 'sumatera', '3': 'jawa', '5': 'nusa_tenggara', '6': 'kalimantan', '7': 'sulawesi', '8': 'maluku', '9': 'papua'}
+WAGE_KINDS = {'ump', 'umk'}
+NEW_TABLES = ('links', 'stats', 'neighbours')
 MINIMUM = {'postal_code': 0.99, 'population': 0.98, 'bps_code': 0.999, 'lat': 0.99}
 
 # A small island can be far from the villages of its regency. Only this one is farther than FAR_ISLAND_KM.
@@ -157,9 +161,136 @@ def summary_problems(tables, summary):
                 yield f'{code}: {counted[(code, kind)]} {kind}, the decree says {stated[kind]}'
 
 
+def region_codes(tables):
+    return sorted(row['code'] for name in ('provinces', 'regencies') for row in tables[name])
+
+
+def province_meta_problems(tables):
+    abbreviations, isos = set(), set()
+
+    for row in tables['provinces']:
+        code = row['code']
+        abbreviation = row.get('abbreviation', '')
+        iso = row.get('iso_3166_2', '')
+        group = row.get('island_group', '')
+
+        if not abbreviation or abbreviation != ' '.join(abbreviation.split()):
+            yield f'provinces: {code} has a bad abbreviation {abbreviation!r}'
+
+        if abbreviation in abbreviations:
+            yield f'provinces: abbreviation {abbreviation!r} is used twice'
+
+        abbreviations.add(abbreviation)
+
+        if not re.fullmatch(r'ID-[A-Z]{2}', iso):
+            yield f'provinces: {code} has a bad ISO code {iso!r}'
+
+        if iso in isos:
+            yield f'provinces: ISO code {iso!r} is used twice'
+
+        isos.add(iso)
+
+        if group not in ISLAND_GROUPS:
+            yield f'provinces: {code} has a bad island group {group!r}'
+        elif group != GROUP_BY_DIGIT.get(code[0]):
+            yield f'provinces: {code} is in {group}, not {GROUP_BY_DIGIT.get(code[0])}'
+
+
+def link_problems(tables, logos=None):
+    expected = region_codes(tables)
+    rows = tables['links']
+    codes = [row['code'] for row in rows]
+
+    if codes != expected:
+        yield f'links: {len(codes)} rows, expected {len(expected)} in code order'
+
+    for row in rows:
+        code = row['code']
+
+        if not row['wikipedia'].startswith('https://id.wikipedia.org/wiki/'):
+            yield f'links: {code} has a bad Wikipedia link {row["wikipedia"]!r}'
+
+        if not row['wikidata'].startswith('https://www.wikidata.org/wiki/Q'):
+            yield f'links: {code} has a bad Wikidata link {row["wikidata"]!r}'
+
+        if row['logo'] != f'/logos/{code}.png':
+            yield f'links: {code} has a bad logo path {row["logo"]!r}'
+
+        if logos is not None and not (logos / f'{code}.png').is_file():
+            yield f'links: {code} has no logo file'
+
+
+def stats_problems(tables):
+    expected = region_codes(tables)
+    rows = tables['stats']
+    codes = [row['code'] for row in rows]
+
+    if codes != expected:
+        yield f'stats: {len(codes)} rows, expected {len(expected)} in code order'
+
+    for row in rows:
+        code = row['code']
+
+        if not re.fullmatch(r'[1-9]\d*', row['wage_2026']):
+            yield f'stats: {code} has a bad wage {row["wage_2026"]!r}'
+
+        if row['wage_kind'] not in WAGE_KINDS:
+            yield f'stats: {code} has a bad wage kind {row["wage_kind"]!r}'
+
+        if level(code) == 0 and row['wage_kind'] != 'ump':
+            yield f'stats: province {code} has wage kind {row["wage_kind"]!r}'
+
+        for column in ('hdi_2025', 'poverty_2026'):
+            value = row[column]
+
+            if not re.fullmatch(r'\d+\.\d{2}', value) or not 0 <= float(value) <= 100:
+                yield f'stats: {code} has a bad {column} {value!r}'
+
+
+def neighbour_problems(tables):
+    expected = region_codes(tables)
+    rows = tables['neighbours']
+    codes = [row['code'] for row in rows]
+
+    if codes != expected:
+        yield f'neighbours: {len(codes)} rows, expected {len(expected)} in code order'
+
+    known = set(expected)
+    adjacency = {}
+
+    for row in rows:
+        code = row['code']
+        values = row['neighbours'].split()
+
+        if values != sorted(set(values)):
+            yield f'neighbours: {code} is not sorted or has duplicates'
+
+        if code in values:
+            yield f'neighbours: {code} lists itself'
+
+        for value in values:
+            if value not in known:
+                yield f'neighbours: {code} lists unknown code {value}'
+
+        adjacency[code] = set(values)
+
+    for code, values in adjacency.items():
+        for other in values:
+            if code not in adjacency.get(other, set()):
+                yield f'neighbours: {code} lists {other} but not the reverse'
+
+
 def main():
-    tables = {name: read_table(name) for name in TOTALS}
-    found = [*problems(tables), *bps_problems(tables), *island_problems(tables)]
+    tables = {name: read_table(name) for name in (*TOTALS, *NEW_TABLES)}
+    found = [
+        *problems(tables),
+        *bps_problems(tables),
+        *island_problems(tables),
+        *province_meta_problems(tables),
+        *link_problems(tables, ROOT / 'public' / 'logos'),
+        *stats_problems(tables),
+        *neighbour_problems(tables),
+    ]
 
     for name, least in LEAST.items():
         if (count := len(read_table(name))) < least:
