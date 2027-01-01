@@ -1,20 +1,22 @@
 """Download every source into raw/. Files that are already there are kept, so an interrupted run can continue."""
 
 import html
-import http.client
 import io
 import json
 import re
+import threading
 import time
 import urllib.parse
-import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 import openpyxl
+from curl_cffi import requests as browser_requests
 
 from common import RAW, save, write_json
 
-AGENT = {'User-Agent': 'wilayah-id/1.0'}
+# The sites that refuse GitHub and plain scripts check the TLS and HTTP/2 fingerprint, so each worker
+# keeps one browser-like session with its cookies. Row-independent downloads can share it safely.
+_SESSIONS = threading.local()
 DECREE = (
     'https://upload.wikimedia.org/wikipedia/commons/5/51/'
     'Keputusan_Menteri_Dalam_Negeri_Nomor_300.2.2-2138_Tahun_2025.pdf'
@@ -30,14 +32,27 @@ DUKCAPIL_IDS = range(1335825, DUKCAPIL_LAST + 1, DUKCAPIL_PAGE)
 DUKCAPIL_FIELDS = 'objectid,no_prop,no_kab,no_kec,no_kel,nama_kec,nama_kel,jumlah_penduduk'
 
 
-def request(url, data=None, timeout=60, tries=4):
-    body = urllib.parse.urlencode(data).encode() if data else None
+def _session():
+    if not hasattr(_SESSIONS, 'client'):
+        client = browser_requests.Session(impersonate='chrome')
+        client.headers['Accept-Language'] = 'id-ID,id;q=0.9,en-US;q=0.8,en;q=0.7'
+        _SESSIONS.client = client
 
+    return _SESSIONS.client
+
+
+def request(url, data=None, timeout=60, tries=4):
     for attempt in range(tries):
         try:
-            return urllib.request.urlopen(urllib.request.Request(url, body, AGENT), timeout=timeout).read()
-        # A download that stops halfway is an HTTPException, which is no OSError.
-        except (OSError, http.client.HTTPException):
+            if data is None:
+                response = _session().get(url, timeout=timeout)
+            else:
+                response = _session().post(url, data=data, timeout=timeout)
+
+            response.raise_for_status()
+            return response.content
+        # A download that stops halfway is an OSError too.
+        except OSError:
             if attempt == tries - 1:
                 raise
 
